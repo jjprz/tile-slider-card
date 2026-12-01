@@ -12,7 +12,7 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
 ## Features
 
 - **Built-in look.** It uses Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`), so icons, colors, badges, fonts and spacing match the Tile card and follow your theme.
-- **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are included in 27 languages. Values are formatted in your language and units.
+- **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are translated into every language Home Assistant offers (65). Values are formatted in your language and units.
 - **Same editor as the Tile card**, including **features** (buttons, mode selectors… under the card): name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
 - **A better slider:**
   - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.

@@ -2,7 +2,7 @@ import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './a
 import { stateActive, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
-import { languageOf, ownString } from './i18n';
+import { languageOf, t } from './i18n';
 import {
   entityPictureUrl,
   formatSliderValue,
@@ -261,7 +261,7 @@ export class TileSliderCard extends HTMLElement {
 
     setProp(el.icon, 'interactive', iconInteractive);
     setAttr(el.icon, 'interactive', iconInteractive ? '' : null);
-    setProp(el.icon, 'accessibleLabel', `${name}: ${ownString(hass, 'icon_action')}`);
+    setProp(el.icon, 'accessibleLabel', `${name}: ${t(hass, 'icon_action')}`);
     setProp(el.icon, 'imageUrl', picture);
     if (el.icon.classList.contains('image') !== !!picture) el.icon.classList.toggle('image', !!picture);
     setAttr(el.icon, 'data-domain', domainOf(entity.entity_id));

@@ -90,13 +90,21 @@ test('timestamp content shows the time format option', () => {
 });
 
 test('every language has every text, and Home Assistant texts are preferred', () => {
-  const keys = Object.keys(m.STRINGS.en).sort();
-  for (const [lang, texts] of Object.entries(m.STRINGS)) assert.deepEqual(Object.keys(texts).sort(), keys, lang);
+  // Texts Home Assistant translates itself are only kept in English, as a fallback.
+  const keys = Object.keys(m.STRINGS.en).filter((k) => !(k in m.HA_KEYS)).sort();
+  for (const [lang, texts] of Object.entries(m.STRINGS)) {
+    assert.deepEqual(Object.keys(texts).filter((k) => !(k in m.HA_KEYS)).sort(), keys, lang);
+  }
+  // Every Home Assistant language is covered (en-GB and es-419 use en and es).
+  const haLanguages = ['af','ar','bg','bn','bs','ca','cs','cy','da','de','el','en','eo','es','et','eu','fa','fi','fr','fy','ga','gl','gsw','he','hi','hr','hu','hy','id','is','it','ja','ka','ko','lb','lt','lv','mk','ml','ms','nb','nl','nn','pl','pt','pt-br','ro','ru','sk','sl','sq','sr','sr-latn','sv','ta','te','th','tr','uk','ur','vi','zh-hans','zh-hant'];
+  assert.deepEqual(Object.keys(m.STRINGS).sort(), haLanguages.sort());
   const hass = { locale: { language: 'es' }, localize: (k) => (k === m.HA_KEYS.name ? 'Nombre' : '') };
   assert.equal(m.t(hass, 'name'), 'Nombre');
-  assert.equal(m.t(hass, 'step'), 'Paso');
-  assert.equal(m.t({ locale: { language: 'zh-Hant' } }, 'step'), '間距');
-  assert.equal(m.t({ locale: { language: 'xx' } }, 'step'), 'Step');
+  assert.equal(m.t(hass, 'mode_slide'), 'Se puede deslizar');
+  assert.equal(m.t({ locale: { language: 'zh-Hant' } }, 'mode_slide'), '可滑動');
+  assert.equal(m.t({ locale: { language: 'pt-BR' } }, 'hide_slider_when_off'), 'Controle deslizante sem cor quando desligado');
+  assert.equal(m.t({ locale: { language: 'es-419' } }, 'mode_slide'), 'Se puede deslizar');
+  assert.equal(m.t({ locale: { language: 'xx' } }, 'mode_slide'), 'Can slide');
 });
 
 test('service calls, custom action and climate range', () => {

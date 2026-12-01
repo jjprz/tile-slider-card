@@ -12,7 +12,7 @@ Una tarjeta para Home Assistant que se ve y funciona como la tarjeta **Tile** de
 ## Qué ofrece
 
 - **Aspecto de serie.** Usa las piezas de la tarjeta Tile de Home Assistant (`ha-tile-icon`, `ha-tile-info`, `state-display`), así que iconos, colores, avisos, letras y márgenes son los mismos y siguen tu tema.
-- **Tu idioma.** Los textos que ya existen en Home Assistant se toman de Home Assistant, así que el editor sale en todos sus idiomas. Los pocos textos propios de la tarjeta están en 27 idiomas. Los valores se escriben con el formato y las unidades de tu idioma.
+- **Tu idioma.** Los textos que ya existen en Home Assistant se toman de Home Assistant, así que el editor sale en todos sus idiomas. Los pocos textos propios de la tarjeta están traducidos a todos los idiomas de Home Assistant (65). Los valores se escriben con el formato y las unidades de tu idioma.
 - **El mismo editor que la tarjeta Tile**, incluidas las **funciones** (botones, selectores de modo… debajo de la tarjeta): nombre, icono, color, imagen, contenido del estado, formato de hora, diseño vertical y las seis acciones de tocar, mantener y doble toque de la tarjeta y del icono. La acción por defecto del icono es la de la tarjeta Tile (encender y apagar luces, ventiladores, interruptores…; nada en el resto).
 - **Un deslizador mejor:**
   - Sigue al dedo: el valor se mueve desde donde estaba, nunca salta al punto que tocaste.

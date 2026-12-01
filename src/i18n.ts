@@ -29,8 +29,10 @@ export const HA_KEYS: Record<string, string> = {
   state: `${EDITOR}.generic.state`,
   min: `${EDITOR}.generic.minimum`,
   max: `${EDITOR}.generic.maximum`,
-  slider_mode: 'ui.components.selectors.selector.mode',
-  value_source: 'ui.card.common.value',
+  slider: 'ui.dialogs.helper_settings.input_number.slider',
+  step: 'ui.dialogs.helper_settings.input_number.step',
+  service_data: 'ui.components.service-control.action_data',
+  icon_action: 'ui.components.selectors.selector.types.icon',
 };
 
 // Only the texts that exist in this card and not in Home Assistant, in src/strings.json.

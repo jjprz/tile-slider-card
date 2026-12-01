@@ -1,6 +1,6 @@
 import { OPTIONAL_ACTION_KEYS, defaultIconAction, domainOf } from './const';
 import { SliderEditorData } from './editor-config';
-import { ownString, t } from './i18n';
+import { t } from './i18n';
 import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardEditorData } from './types';
 
@@ -147,7 +147,7 @@ export function editorSchema(
               mode: 'dropdown',
               options: (slidable ? ['slide', 'show', 'hidden'] : ['show', 'hidden']).map((value) => ({
                 value,
-                label: ownString(hass, `mode_${value}`) || value,
+                label: t(hass, `mode_${value}`),
               })),
             },
           },

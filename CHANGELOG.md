@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- The card's own texts are now in every language Home Assistant offers (65, with Brazilian Portuguese, Serbian in Latin script and Norwegian Nynorsk as their own).
+- More labels taken from Home Assistant itself (Slider, Step size, Action data, Icon), so they follow its translations.
+- Labels Home Assistant only has in its settings pages (not loaded in dashboards) are no longer used.
+
 ## 1.3.1
 
 - Space before the percent sign only in the languages that use it, with the same rule as Home Assistant (`0%` in English, `0 %` in French).
