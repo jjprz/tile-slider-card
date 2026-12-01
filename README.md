@@ -77,11 +77,12 @@ Extra options:
 | --- | --- | --- |
 | `hide_state_when_off` | `false` | Hides the state while the entity is off. |
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
-| `slider.controllable` | `true` | `false` shows the value without letting you change it. |
+| `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
+| `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
 | `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
-| `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider. |
+| `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider, in the entity's unit (brightness 0–255, volume 0–1). The editor shows brightness and volume in %. |
 | `slider.service` | – | Action called instead of the default one, as `domain.action`. |
 | `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
 

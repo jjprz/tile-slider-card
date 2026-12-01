@@ -1,12 +1,7 @@
 // src/strings.json
 var strings_default = {
   en: {
-    slider: "Slider",
-    controllable: "Allow sliding",
-    controllable_helper: "Change the value by dragging across the card. Sensors are always read-only.",
     value_source: "Slider value",
-    attribute_source: "Attribute",
-    attribute: "Slider attribute",
     step: "Step",
     service: "Custom action",
     service_helper: "Optional, as domain.action. It receives the value instead of the default action.",
@@ -17,15 +12,15 @@ var strings_default = {
     entity_required: "Select an entity",
     icon_action: "icon",
     vertical_slider: "Slide up and down",
-    vertical_slider_helper: "Only with the vertical layout. Dragging on the card will not scroll the page sideways."
+    vertical_slider_helper: "Only with the vertical layout. Dragging on the card will not scroll the page sideways.",
+    slider: "Slider",
+    slider_mode: "Slider",
+    mode_slide: "Can slide",
+    mode_show: "Show only",
+    mode_hidden: "Hidden"
   },
   es: {
-    slider: "Deslizador",
-    controllable: "Permitir deslizar",
-    controllable_helper: "Cambia el valor arrastrando sobre la tarjeta. Los sensores son siempre de solo lectura.",
     value_source: "Valor del deslizador",
-    attribute_source: "Atributo",
-    attribute: "Atributo del deslizador",
     step: "Paso",
     service: "Acci\xF3n personalizada",
     service_helper: "Opcional, como dominio.acci\xF3n. Recibe el valor en lugar de la acci\xF3n predeterminada.",
@@ -36,15 +31,15 @@ var strings_default = {
     entity_required: "Selecciona una entidad",
     icon_action: "icono",
     vertical_slider: "Deslizar de arriba abajo",
-    vertical_slider_helper: "Solo con el dise\xF1o vertical. Arrastrar sobre la tarjeta no desplaza la p\xE1gina en horizontal."
+    vertical_slider_helper: "Solo con el dise\xF1o vertical. Arrastrar sobre la tarjeta no desplaza la p\xE1gina en horizontal.",
+    slider: "Deslizador",
+    slider_mode: "Deslizador",
+    mode_slide: "Se puede deslizar",
+    mode_show: "Solo mostrar",
+    mode_hidden: "Oculto"
   },
   ca: {
-    slider: "Control lliscant",
-    controllable: "Permet lliscar",
-    controllable_helper: "Canvia el valor arrossegant sobre la targeta. Els sensors s\xF3n sempre de nom\xE9s lectura.",
     value_source: "Valor del control lliscant",
-    attribute_source: "Atribut",
-    attribute: "Atribut del control lliscant",
     step: "Pas",
     service: "Acci\xF3 personalitzada",
     service_helper: "Opcional, com a domini.acci\xF3. Rep el valor en lloc de l'acci\xF3 predeterminada.",
@@ -55,15 +50,15 @@ var strings_default = {
     entity_required: "Selecciona una entitat",
     icon_action: "icona",
     vertical_slider: "Llisca de dalt a baix",
-    vertical_slider_helper: "Nom\xE9s amb el disseny vertical. Arrossegar sobre la targeta no despla\xE7a la p\xE0gina en horitzontal."
+    vertical_slider_helper: "Nom\xE9s amb el disseny vertical. Arrossegar sobre la targeta no despla\xE7a la p\xE0gina en horitzontal.",
+    slider: "Control lliscant",
+    slider_mode: "Control lliscant",
+    mode_slide: "Es pot lliscar",
+    mode_show: "Nom\xE9s mostrar",
+    mode_hidden: "Amagat"
   },
   fr: {
-    slider: "Curseur",
-    controllable: "Autoriser le glissement",
-    controllable_helper: "Modifiez la valeur en glissant sur la carte. Les capteurs sont toujours en lecture seule.",
     value_source: "Valeur du curseur",
-    attribute_source: "Attribut",
-    attribute: "Attribut du curseur",
     step: "Pas",
     service: "Action personnalis\xE9e",
     service_helper: "Facultatif, sous la forme domaine.action. Elle re\xE7oit la valeur \xE0 la place de l'action par d\xE9faut.",
@@ -74,15 +69,15 @@ var strings_default = {
     entity_required: "S\xE9lectionnez une entit\xE9",
     icon_action: "ic\xF4ne",
     vertical_slider: "Glisser de haut en bas",
-    vertical_slider_helper: "Uniquement avec la disposition verticale. Glisser sur la carte ne fait pas d\xE9filer la page horizontalement."
+    vertical_slider_helper: "Uniquement avec la disposition verticale. Glisser sur la carte ne fait pas d\xE9filer la page horizontalement.",
+    slider: "Curseur",
+    slider_mode: "Curseur",
+    mode_slide: "Peut glisser",
+    mode_show: "Afficher seulement",
+    mode_hidden: "Masqu\xE9"
   },
   de: {
-    slider: "Schieberegler",
-    controllable: "Schieben erlauben",
-    controllable_helper: "Wert durch Ziehen \xFCber die Karte \xE4ndern. Sensoren sind immer schreibgesch\xFCtzt.",
     value_source: "Wert des Schiebereglers",
-    attribute_source: "Attribut",
-    attribute: "Attribut des Schiebereglers",
     step: "Schrittweite",
     service: "Eigene Aktion",
     service_helper: "Optional, als domain.aktion. Sie erh\xE4lt den Wert anstelle der Standardaktion.",
@@ -93,15 +88,15 @@ var strings_default = {
     entity_required: "W\xE4hle eine Entit\xE4t",
     icon_action: "Symbol",
     vertical_slider: "Von oben nach unten schieben",
-    vertical_slider_helper: "Nur mit dem vertikalen Layout. Ziehen auf der Karte scrollt die Seite nicht seitw\xE4rts."
+    vertical_slider_helper: "Nur mit dem vertikalen Layout. Ziehen auf der Karte scrollt die Seite nicht seitw\xE4rts.",
+    slider: "Schieberegler",
+    slider_mode: "Schieberegler",
+    mode_slide: "Verschiebbar",
+    mode_show: "Nur anzeigen",
+    mode_hidden: "Ausgeblendet"
   },
   it: {
-    slider: "Cursore",
-    controllable: "Consenti scorrimento",
-    controllable_helper: "Cambia il valore trascinando sulla scheda. I sensori sono sempre di sola lettura.",
     value_source: "Valore del cursore",
-    attribute_source: "Attributo",
-    attribute: "Attributo del cursore",
     step: "Passo",
     service: "Azione personalizzata",
     service_helper: "Facoltativo, come dominio.azione. Riceve il valore al posto dell'azione predefinita.",
@@ -112,15 +107,15 @@ var strings_default = {
     entity_required: "Seleziona un'entit\xE0",
     icon_action: "icona",
     vertical_slider: "Scorri dall'alto in basso",
-    vertical_slider_helper: "Solo con il layout verticale. Trascinare sulla scheda non scorre la pagina in orizzontale."
+    vertical_slider_helper: "Solo con il layout verticale. Trascinare sulla scheda non scorre la pagina in orizzontale.",
+    slider: "Cursore",
+    slider_mode: "Cursore",
+    mode_slide: "Si pu\xF2 scorrere",
+    mode_show: "Solo visualizzazione",
+    mode_hidden: "Nascosto"
   },
   pt: {
-    slider: "Controlo deslizante",
-    controllable: "Permitir deslizar",
-    controllable_helper: "Altere o valor arrastando sobre o cart\xE3o. Os sensores s\xE3o sempre s\xF3 de leitura.",
     value_source: "Valor do controlo deslizante",
-    attribute_source: "Atributo",
-    attribute: "Atributo do controlo deslizante",
     step: "Passo",
     service: "A\xE7\xE3o personalizada",
     service_helper: "Opcional, como dom\xEDnio.a\xE7\xE3o. Recebe o valor em vez da a\xE7\xE3o predefinida.",
@@ -131,15 +126,15 @@ var strings_default = {
     entity_required: "Selecione uma entidade",
     icon_action: "\xEDcone",
     vertical_slider: "Deslizar de cima para baixo",
-    vertical_slider_helper: "S\xF3 com o esquema vertical. Arrastar sobre o cart\xE3o n\xE3o desloca a p\xE1gina na horizontal."
+    vertical_slider_helper: "S\xF3 com o esquema vertical. Arrastar sobre o cart\xE3o n\xE3o desloca a p\xE1gina na horizontal.",
+    slider: "Controlo deslizante",
+    slider_mode: "Controlo deslizante",
+    mode_slide: "Pode deslizar",
+    mode_show: "S\xF3 mostrar",
+    mode_hidden: "Oculto"
   },
   nl: {
-    slider: "Schuifregelaar",
-    controllable: "Schuiven toestaan",
-    controllable_helper: "Wijzig de waarde door over de kaart te slepen. Sensoren zijn altijd alleen-lezen.",
     value_source: "Waarde van de schuifregelaar",
-    attribute_source: "Attribuut",
-    attribute: "Attribuut van de schuifregelaar",
     step: "Stap",
     service: "Aangepaste actie",
     service_helper: "Optioneel, als domein.actie. Krijgt de waarde in plaats van de standaardactie.",
@@ -150,15 +145,15 @@ var strings_default = {
     entity_required: "Selecteer een entiteit",
     icon_action: "pictogram",
     vertical_slider: "Van boven naar beneden schuiven",
-    vertical_slider_helper: "Alleen met de verticale indeling. Slepen op de kaart scrolt de pagina niet zijwaarts."
+    vertical_slider_helper: "Alleen met de verticale indeling. Slepen op de kaart scrolt de pagina niet zijwaarts.",
+    slider: "Schuifregelaar",
+    slider_mode: "Schuifregelaar",
+    mode_slide: "Verschuifbaar",
+    mode_show: "Alleen tonen",
+    mode_hidden: "Verborgen"
   },
   pl: {
-    slider: "Suwak",
-    controllable: "Zezwalaj na przesuwanie",
-    controllable_helper: "Zmie\u0144 warto\u015B\u0107, przeci\u0105gaj\u0105c po karcie. Czujniki s\u0105 zawsze tylko do odczytu.",
     value_source: "Warto\u015B\u0107 suwaka",
-    attribute_source: "Atrybut",
-    attribute: "Atrybut suwaka",
     step: "Krok",
     service: "W\u0142asna akcja",
     service_helper: "Opcjonalnie, w formacie domena.akcja. Otrzymuje warto\u015B\u0107 zamiast domy\u015Blnej akcji.",
@@ -169,15 +164,15 @@ var strings_default = {
     entity_required: "Wybierz encj\u0119",
     icon_action: "ikona",
     vertical_slider: "Przesuwaj w g\xF3r\u0119 i w d\xF3\u0142",
-    vertical_slider_helper: "Tylko w uk\u0142adzie pionowym. Przeci\u0105ganie po karcie nie przewija strony w bok."
+    vertical_slider_helper: "Tylko w uk\u0142adzie pionowym. Przeci\u0105ganie po karcie nie przewija strony w bok.",
+    slider: "Suwak",
+    slider_mode: "Suwak",
+    mode_slide: "Mo\u017Cna przesuwa\u0107",
+    mode_show: "Tylko pokazuj",
+    mode_hidden: "Ukryty"
   },
   sv: {
-    slider: "Reglage",
-    controllable: "Till\xE5t dragning",
-    controllable_helper: "\xC4ndra v\xE4rdet genom att dra \xF6ver kortet. Sensorer \xE4r alltid skrivskyddade.",
     value_source: "Reglagets v\xE4rde",
-    attribute_source: "Attribut",
-    attribute: "Reglagets attribut",
     step: "Steg",
     service: "Egen \xE5tg\xE4rd",
     service_helper: "Valfritt, som dom\xE4n.\xE5tg\xE4rd. Den f\xE5r v\xE4rdet i st\xE4llet f\xF6r standard\xE5tg\xE4rden.",
@@ -188,15 +183,15 @@ var strings_default = {
     entity_required: "V\xE4lj en entitet",
     icon_action: "ikon",
     vertical_slider: "Dra upp och ner",
-    vertical_slider_helper: "Endast med vertikal layout. Att dra p\xE5 kortet rullar inte sidan i sidled."
+    vertical_slider_helper: "Endast med vertikal layout. Att dra p\xE5 kortet rullar inte sidan i sidled.",
+    slider: "Reglage",
+    slider_mode: "Reglage",
+    mode_slide: "Kan dras",
+    mode_show: "Visa endast",
+    mode_hidden: "Dold"
   },
   da: {
-    slider: "Skyder",
-    controllable: "Tillad tr\xE6k",
-    controllable_helper: "Skift v\xE6rdien ved at tr\xE6kke hen over kortet. Sensorer er altid skrivebeskyttede.",
     value_source: "Skyderens v\xE6rdi",
-    attribute_source: "Attribut",
-    attribute: "Skyderens attribut",
     step: "Trin",
     service: "Egen handling",
     service_helper: "Valgfrit, som dom\xE6ne.handling. Den modtager v\xE6rdien i stedet for standardhandlingen.",
@@ -207,15 +202,15 @@ var strings_default = {
     entity_required: "V\xE6lg en enhed",
     icon_action: "ikon",
     vertical_slider: "Tr\xE6k op og ned",
-    vertical_slider_helper: "Kun med lodret layout. Tr\xE6k p\xE5 kortet ruller ikke siden til siden."
+    vertical_slider_helper: "Kun med lodret layout. Tr\xE6k p\xE5 kortet ruller ikke siden til siden.",
+    slider: "Skyder",
+    slider_mode: "Skyder",
+    mode_slide: "Kan tr\xE6kkes",
+    mode_show: "Vis kun",
+    mode_hidden: "Skjult"
   },
   nb: {
-    slider: "Glidebryter",
-    controllable: "Tillat dra",
-    controllable_helper: "Endre verdien ved \xE5 dra over kortet. Sensorer er alltid skrivebeskyttet.",
     value_source: "Glidebryterens verdi",
-    attribute_source: "Attributt",
-    attribute: "Glidebryterens attributt",
     step: "Trinn",
     service: "Egen handling",
     service_helper: "Valgfritt, som domene.handling. Den f\xE5r verdien i stedet for standardhandlingen.",
@@ -226,15 +221,15 @@ var strings_default = {
     entity_required: "Velg en entitet",
     icon_action: "ikon",
     vertical_slider: "Dra opp og ned",
-    vertical_slider_helper: "Bare med vertikal layout. \xC5 dra p\xE5 kortet ruller ikke siden sidelengs."
+    vertical_slider_helper: "Bare med vertikal layout. \xC5 dra p\xE5 kortet ruller ikke siden sidelengs.",
+    slider: "Glidebryter",
+    slider_mode: "Glidebryter",
+    mode_slide: "Kan dras",
+    mode_show: "Bare vis",
+    mode_hidden: "Skjult"
   },
   fi: {
-    slider: "Liukus\xE4\xE4din",
-    controllable: "Salli liu'uttaminen",
-    controllable_helper: "Muuta arvoa vet\xE4m\xE4ll\xE4 korttia pitkin. Anturit ovat aina vain luku -tilassa.",
     value_source: "Liukus\xE4\xE4timen arvo",
-    attribute_source: "Attribuutti",
-    attribute: "Liukus\xE4\xE4timen attribuutti",
     step: "Askel",
     service: "Oma toiminto",
     service_helper: "Valinnainen, muodossa toimialue.toiminto. Se saa arvon oletustoiminnon sijaan.",
@@ -245,15 +240,15 @@ var strings_default = {
     entity_required: "Valitse entiteetti",
     icon_action: "kuvake",
     vertical_slider: "Liu'uta yl\xF6s ja alas",
-    vertical_slider_helper: "Vain pystyasettelussa. Kortilla vet\xE4minen ei vierit\xE4 sivua sivusuunnassa."
+    vertical_slider_helper: "Vain pystyasettelussa. Kortilla vet\xE4minen ei vierit\xE4 sivua sivusuunnassa.",
+    slider: "Liukus\xE4\xE4din",
+    slider_mode: "Liukus\xE4\xE4din",
+    mode_slide: "Voi liu'uttaa",
+    mode_show: "Vain n\xE4yt\xE4",
+    mode_hidden: "Piilotettu"
   },
   cs: {
-    slider: "Posuvn\xEDk",
-    controllable: "Povolit posouv\xE1n\xED",
-    controllable_helper: "Hodnotu zm\u011Bn\xEDte ta\u017Een\xEDm po kart\u011B. Senzory jsou v\u017Edy jen pro \u010Dten\xED.",
     value_source: "Hodnota posuvn\xEDku",
-    attribute_source: "Atribut",
-    attribute: "Atribut posuvn\xEDku",
     step: "Krok",
     service: "Vlastn\xED akce",
     service_helper: "Voliteln\xE9, ve tvaru dom\xE9na.akce. Dostane hodnotu m\xEDsto v\xFDchoz\xED akce.",
@@ -264,15 +259,15 @@ var strings_default = {
     entity_required: "Vyberte entitu",
     icon_action: "ikona",
     vertical_slider: "Posouvat nahoru a dol\u016F",
-    vertical_slider_helper: "Jen se svisl\xFDm rozlo\u017Een\xEDm. Ta\u017Een\xED po kart\u011B neposouv\xE1 str\xE1nku do stran."
+    vertical_slider_helper: "Jen se svisl\xFDm rozlo\u017Een\xEDm. Ta\u017Een\xED po kart\u011B neposouv\xE1 str\xE1nku do stran.",
+    slider: "Posuvn\xEDk",
+    slider_mode: "Posuvn\xEDk",
+    mode_slide: "Lze posouvat",
+    mode_show: "Jen zobrazit",
+    mode_hidden: "Skryt\xFD"
   },
   sk: {
-    slider: "Pos\xFAva\u010D",
-    controllable: "Povoli\u0165 pos\xFAvanie",
-    controllable_helper: "Hodnotu zmen\xEDte \u0165ahan\xEDm po karte. Senzory s\xFA v\u017Edy len na \u010D\xEDtanie.",
     value_source: "Hodnota pos\xFAva\u010Da",
-    attribute_source: "Atrib\xFAt",
-    attribute: "Atrib\xFAt pos\xFAva\u010Da",
     step: "Krok",
     service: "Vlastn\xE1 akcia",
     service_helper: "Volite\u013En\xE9, v tvare dom\xE9na.akcia. Dostane hodnotu namiesto predvolenej akcie.",
@@ -283,15 +278,15 @@ var strings_default = {
     entity_required: "Vyberte entitu",
     icon_action: "ikona",
     vertical_slider: "Pos\xFAva\u0165 hore a dole",
-    vertical_slider_helper: "Len so zvisl\xFDm rozlo\u017Een\xEDm. \u0164ahanie po karte nepos\xFAva str\xE1nku do str\xE1n."
+    vertical_slider_helper: "Len so zvisl\xFDm rozlo\u017Een\xEDm. \u0164ahanie po karte nepos\xFAva str\xE1nku do str\xE1n.",
+    slider: "Pos\xFAva\u010D",
+    slider_mode: "Pos\xFAva\u010D",
+    mode_slide: "D\xE1 sa pos\xFAva\u0165",
+    mode_show: "Len zobrazi\u0165",
+    mode_hidden: "Skryt\xFD"
   },
   hu: {
-    slider: "Cs\xFAszka",
-    controllable: "H\xFAz\xE1s enged\xE9lyez\xE9se",
-    controllable_helper: "Az \xE9rt\xE9ket a k\xE1rty\xE1n h\xFAzva v\xE1ltoztathatod. Az \xE9rz\xE9kel\u0151k mindig csak olvashat\xF3k.",
     value_source: "Cs\xFAszka \xE9rt\xE9ke",
-    attribute_source: "Attrib\xFAtum",
-    attribute: "Cs\xFAszka attrib\xFAtuma",
     step: "L\xE9p\xE9sk\xF6z",
     service: "Egy\xE9ni m\u0171velet",
     service_helper: "Opcion\xE1lis, tartom\xE1ny.m\u0171velet form\xE1ban. Az alap\xE9rtelmezett m\u0171velet helyett ez kapja az \xE9rt\xE9ket.",
@@ -302,15 +297,15 @@ var strings_default = {
     entity_required: "V\xE1lassz entit\xE1st",
     icon_action: "ikon",
     vertical_slider: "H\xFAz\xE1s fel \xE9s le",
-    vertical_slider_helper: "Csak f\xFCgg\u0151leges elrendez\xE9sn\xE9l. A k\xE1rty\xE1n h\xFAz\xE1s nem g\xF6rgeti oldalra az oldalt."
+    vertical_slider_helper: "Csak f\xFCgg\u0151leges elrendez\xE9sn\xE9l. A k\xE1rty\xE1n h\xFAz\xE1s nem g\xF6rgeti oldalra az oldalt.",
+    slider: "Cs\xFAszka",
+    slider_mode: "Cs\xFAszka",
+    mode_slide: "H\xFAzhat\xF3",
+    mode_show: "Csak megjelen\xEDt\xE9s",
+    mode_hidden: "Rejtett"
   },
   ro: {
-    slider: "Glisor",
-    controllable: "Permite glisarea",
-    controllable_helper: "Schimb\u0103 valoarea tr\u0103g\xE2nd pe card. Senzorii sunt mereu doar pentru citire.",
     value_source: "Valoarea glisorului",
-    attribute_source: "Atribut",
-    attribute: "Atributul glisorului",
     step: "Pas",
     service: "Ac\u021Biune personalizat\u0103",
     service_helper: "Op\u021Bional, sub forma domeniu.ac\u021Biune. Prime\u0219te valoarea \xEEn locul ac\u021Biunii implicite.",
@@ -321,15 +316,15 @@ var strings_default = {
     entity_required: "Selecteaz\u0103 o entitate",
     icon_action: "pictogram\u0103",
     vertical_slider: "Gliseaz\u0103 sus \u0219i jos",
-    vertical_slider_helper: "Doar cu aspectul vertical. Tragerea pe card nu deruleaz\u0103 pagina lateral."
+    vertical_slider_helper: "Doar cu aspectul vertical. Tragerea pe card nu deruleaz\u0103 pagina lateral.",
+    slider: "Glisor",
+    slider_mode: "Glisor",
+    mode_slide: "Se poate glisa",
+    mode_show: "Doar afi\u0219are",
+    mode_hidden: "Ascuns"
   },
   ru: {
-    slider: "\u041F\u043E\u043B\u0437\u0443\u043D\u043E\u043A",
-    controllable: "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C \u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u0435",
-    controllable_helper: "\u041C\u0435\u043D\u044F\u0439\u0442\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435, \u043F\u0440\u043E\u0432\u043E\u0434\u044F \u043F\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435. \u0414\u0430\u0442\u0447\u0438\u043A\u0438 \u0432\u0441\u0435\u0433\u0434\u0430 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0447\u0442\u0435\u043D\u0438\u044F.",
     value_source: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u0430",
-    attribute_source: "\u0410\u0442\u0440\u0438\u0431\u0443\u0442",
-    attribute: "\u0410\u0442\u0440\u0438\u0431\u0443\u0442 \u043F\u043E\u043B\u0437\u0443\u043D\u043A\u0430",
     step: "\u0428\u0430\u0433",
     service: "\u0421\u0432\u043E\u0451 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435",
     service_helper: "\u041D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E, \u0432 \u0432\u0438\u0434\u0435 \u0434\u043E\u043C\u0435\u043D.\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435. \u041F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0432\u043C\u0435\u0441\u0442\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E.",
@@ -340,15 +335,15 @@ var strings_default = {
     entity_required: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0431\u044A\u0435\u043A\u0442",
     icon_action: "\u0437\u043D\u0430\u0447\u043E\u043A",
     vertical_slider: "\u041F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u0442\u044C \u0432\u0432\u0435\u0440\u0445 \u0438 \u0432\u043D\u0438\u0437",
-    vertical_slider_helper: "\u0422\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u0438 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0439 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0435. \u041F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u0435 \u043F\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435 \u043D\u0435 \u043F\u0440\u043E\u043A\u0440\u0443\u0447\u0438\u0432\u0430\u0435\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0432\u0431\u043E\u043A."
+    vertical_slider_helper: "\u0422\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u0438 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0439 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0435. \u041F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u0435 \u043F\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435 \u043D\u0435 \u043F\u0440\u043E\u043A\u0440\u0443\u0447\u0438\u0432\u0430\u0435\u0442 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0432\u0431\u043E\u043A.",
+    slider: "\u041F\u043E\u043B\u0437\u0443\u043D\u043E\u043A",
+    slider_mode: "\u041F\u043E\u043B\u0437\u0443\u043D\u043E\u043A",
+    mode_slide: "\u041C\u043E\u0436\u043D\u043E \u0434\u0432\u0438\u0433\u0430\u0442\u044C",
+    mode_show: "\u0422\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C",
+    mode_hidden: "\u0421\u043A\u0440\u044B\u0442"
   },
   uk: {
-    slider: "\u041F\u043E\u0432\u0437\u0443\u043D\u043E\u043A",
-    controllable: "\u0414\u043E\u0437\u0432\u043E\u043B\u0438\u0442\u0438 \u043F\u0435\u0440\u0435\u0442\u044F\u0433\u0443\u0432\u0430\u043D\u043D\u044F",
-    controllable_helper: "\u0417\u043C\u0456\u043D\u044E\u0439\u0442\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044F, \u043F\u0440\u043E\u0432\u043E\u0434\u044F\u0447\u0438 \u043F\u043E \u043A\u0430\u0440\u0442\u0446\u0456. \u0414\u0430\u0442\u0447\u0438\u043A\u0438 \u0437\u0430\u0432\u0436\u0434\u0438 \u043B\u0438\u0448\u0435 \u0434\u043B\u044F \u0447\u0438\u0442\u0430\u043D\u043D\u044F.",
     value_source: "\u0417\u043D\u0430\u0447\u0435\u043D\u043D\u044F \u043F\u043E\u0432\u0437\u0443\u043D\u043A\u0430",
-    attribute_source: "\u0410\u0442\u0440\u0438\u0431\u0443\u0442",
-    attribute: "\u0410\u0442\u0440\u0438\u0431\u0443\u0442 \u043F\u043E\u0432\u0437\u0443\u043D\u043A\u0430",
     step: "\u041A\u0440\u043E\u043A",
     service: "\u0412\u043B\u0430\u0441\u043D\u0430 \u0434\u0456\u044F",
     service_helper: "\u041D\u0435\u043E\u0431\u043E\u0432'\u044F\u0437\u043A\u043E\u0432\u043E, \u0443 \u0432\u0438\u0433\u043B\u044F\u0434\u0456 \u0434\u043E\u043C\u0435\u043D.\u0434\u0456\u044F. \u041E\u0442\u0440\u0438\u043C\u0443\u0454 \u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044F \u0437\u0430\u043C\u0456\u0441\u0442\u044C \u0442\u0438\u043F\u043E\u0432\u043E\u0457 \u0434\u0456\u0457.",
@@ -359,15 +354,15 @@ var strings_default = {
     entity_required: "\u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044C \u043E\u0431'\u0454\u043A\u0442",
     icon_action: "\u0437\u043D\u0430\u0447\u043E\u043A",
     vertical_slider: "\u041F\u0435\u0440\u0435\u0442\u044F\u0433\u0443\u0432\u0430\u0442\u0438 \u0432\u0433\u043E\u0440\u0443 \u0439 \u0443\u043D\u0438\u0437",
-    vertical_slider_helper: "\u041B\u0438\u0448\u0435 \u0437 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0438\u043C \u0440\u043E\u0437\u0442\u0430\u0448\u0443\u0432\u0430\u043D\u043D\u044F\u043C. \u041F\u0435\u0440\u0435\u0442\u044F\u0433\u0443\u0432\u0430\u043D\u043D\u044F \u043F\u043E \u043A\u0430\u0440\u0442\u0446\u0456 \u043D\u0435 \u043F\u0440\u043E\u043A\u0440\u0443\u0447\u0443\u0454 \u0441\u0442\u043E\u0440\u0456\u043D\u043A\u0443 \u0432\u0431\u0456\u043A."
+    vertical_slider_helper: "\u041B\u0438\u0448\u0435 \u0437 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0438\u043C \u0440\u043E\u0437\u0442\u0430\u0448\u0443\u0432\u0430\u043D\u043D\u044F\u043C. \u041F\u0435\u0440\u0435\u0442\u044F\u0433\u0443\u0432\u0430\u043D\u043D\u044F \u043F\u043E \u043A\u0430\u0440\u0442\u0446\u0456 \u043D\u0435 \u043F\u0440\u043E\u043A\u0440\u0443\u0447\u0443\u0454 \u0441\u0442\u043E\u0440\u0456\u043D\u043A\u0443 \u0432\u0431\u0456\u043A.",
+    slider: "\u041F\u043E\u0432\u0437\u0443\u043D\u043E\u043A",
+    slider_mode: "\u041F\u043E\u0432\u0437\u0443\u043D\u043E\u043A",
+    mode_slide: "\u041C\u043E\u0436\u043D\u0430 \u0440\u0443\u0445\u0430\u0442\u0438",
+    mode_show: "\u041B\u0438\u0448\u0435 \u043F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438",
+    mode_hidden: "\u041F\u0440\u0438\u0445\u043E\u0432\u0430\u043D\u0438\u0439"
   },
   tr: {
-    slider: "Kayd\u0131r\u0131c\u0131",
-    controllable: "Kayd\u0131rmaya izin ver",
-    controllable_helper: "De\u011Feri kart\u0131n \xFCzerinde s\xFCr\xFCkleyerek de\u011Fi\u015Ftirin. Sens\xF6rler her zaman salt okunurdur.",
     value_source: "Kayd\u0131r\u0131c\u0131 de\u011Feri",
-    attribute_source: "\xD6znitelik",
-    attribute: "Kayd\u0131r\u0131c\u0131 \xF6zniteli\u011Fi",
     step: "Ad\u0131m",
     service: "\xD6zel eylem",
     service_helper: "\u0130ste\u011Fe ba\u011Fl\u0131, alan.eylem bi\xE7iminde. Varsay\u0131lan eylem yerine de\u011Feri al\u0131r.",
@@ -378,15 +373,15 @@ var strings_default = {
     entity_required: "Bir varl\u0131k se\xE7in",
     icon_action: "simge",
     vertical_slider: "Yukar\u0131 ve a\u015Fa\u011F\u0131 kayd\u0131r",
-    vertical_slider_helper: "Yaln\u0131zca dikey d\xFCzende. Kartta s\xFCr\xFCklemek sayfay\u0131 yana kayd\u0131rmaz."
+    vertical_slider_helper: "Yaln\u0131zca dikey d\xFCzende. Kartta s\xFCr\xFCklemek sayfay\u0131 yana kayd\u0131rmaz.",
+    slider: "Kayd\u0131r\u0131c\u0131",
+    slider_mode: "Kayd\u0131r\u0131c\u0131",
+    mode_slide: "Kayd\u0131r\u0131labilir",
+    mode_show: "Yaln\u0131zca g\xF6ster",
+    mode_hidden: "Gizli"
   },
   el: {
-    slider: "\u03A1\u03C5\u03B8\u03BC\u03B9\u03C3\u03C4\u03B9\u03BA\u03CC",
-    controllable: "\u039D\u03B1 \u03B5\u03C0\u03B9\u03C4\u03C1\u03AD\u03C0\u03B5\u03C4\u03B1\u03B9 \u03B7 \u03BF\u03BB\u03AF\u03C3\u03B8\u03B7\u03C3\u03B7",
-    controllable_helper: "\u0391\u03BB\u03BB\u03AC\u03BE\u03C4\u03B5 \u03C4\u03B7\u03BD \u03C4\u03B9\u03BC\u03AE \u03C3\u03CD\u03C1\u03BF\u03BD\u03C4\u03B1\u03C2 \u03C0\u03AC\u03BD\u03C9 \u03C3\u03C4\u03B7\u03BD \u03BA\u03AC\u03C1\u03C4\u03B1. \u039F\u03B9 \u03B1\u03B9\u03C3\u03B8\u03B7\u03C4\u03AE\u03C1\u03B5\u03C2 \u03B5\u03AF\u03BD\u03B1\u03B9 \u03C0\u03AC\u03BD\u03C4\u03B1 \u03BC\u03CC\u03BD\u03BF \u03B3\u03B9\u03B1 \u03B1\u03BD\u03AC\u03B3\u03BD\u03C9\u03C3\u03B7.",
     value_source: "\u03A4\u03B9\u03BC\u03AE \u03C1\u03C5\u03B8\u03BC\u03B9\u03C3\u03C4\u03B9\u03BA\u03BF\u03CD",
-    attribute_source: "\u03A7\u03B1\u03C1\u03B1\u03BA\u03C4\u03B7\u03C1\u03B9\u03C3\u03C4\u03B9\u03BA\u03CC",
-    attribute: "\u03A7\u03B1\u03C1\u03B1\u03BA\u03C4\u03B7\u03C1\u03B9\u03C3\u03C4\u03B9\u03BA\u03CC \u03C1\u03C5\u03B8\u03BC\u03B9\u03C3\u03C4\u03B9\u03BA\u03BF\u03CD",
     step: "\u0392\u03AE\u03BC\u03B1",
     service: "\u03A0\u03C1\u03BF\u03C3\u03B1\u03C1\u03BC\u03BF\u03C3\u03BC\u03AD\u03BD\u03B7 \u03B5\u03BD\u03AD\u03C1\u03B3\u03B5\u03B9\u03B1",
     service_helper: "\u03A0\u03C1\u03BF\u03B1\u03B9\u03C1\u03B5\u03C4\u03B9\u03BA\u03CC, \u03C9\u03C2 \u03C4\u03BF\u03BC\u03AD\u03B1\u03C2.\u03B5\u03BD\u03AD\u03C1\u03B3\u03B5\u03B9\u03B1. \u039B\u03B1\u03BC\u03B2\u03AC\u03BD\u03B5\u03B9 \u03C4\u03B7\u03BD \u03C4\u03B9\u03BC\u03AE \u03B1\u03BD\u03C4\u03AF \u03B3\u03B9\u03B1 \u03C4\u03B7\u03BD \u03C0\u03C1\u03BF\u03B5\u03C0\u03B9\u03BB\u03B5\u03B3\u03BC\u03AD\u03BD\u03B7 \u03B5\u03BD\u03AD\u03C1\u03B3\u03B5\u03B9\u03B1.",
@@ -397,15 +392,15 @@ var strings_default = {
     entity_required: "\u0395\u03C0\u03B9\u03BB\u03AD\u03BE\u03C4\u03B5 \u03BF\u03BD\u03C4\u03CC\u03C4\u03B7\u03C4\u03B1",
     icon_action: "\u03B5\u03B9\u03BA\u03BF\u03BD\u03AF\u03B4\u03B9\u03BF",
     vertical_slider: "\u03A3\u03CD\u03C1\u03B5\u03C4\u03B5 \u03C0\u03AC\u03BD\u03C9 \u03BA\u03B1\u03B9 \u03BA\u03AC\u03C4\u03C9",
-    vertical_slider_helper: "\u039C\u03CC\u03BD\u03BF \u03BC\u03B5 \u03C4\u03B7\u03BD \u03BA\u03AC\u03B8\u03B5\u03C4\u03B7 \u03B4\u03B9\u03AC\u03C4\u03B1\u03BE\u03B7. \u03A4\u03BF \u03C3\u03CD\u03C1\u03C3\u03B9\u03BC\u03BF \u03C3\u03C4\u03B7\u03BD \u03BA\u03AC\u03C1\u03C4\u03B1 \u03B4\u03B5\u03BD \u03BA\u03C5\u03BB\u03AC \u03C4\u03B7 \u03C3\u03B5\u03BB\u03AF\u03B4\u03B1 \u03C0\u03BB\u03AC\u03B3\u03B9\u03B1."
+    vertical_slider_helper: "\u039C\u03CC\u03BD\u03BF \u03BC\u03B5 \u03C4\u03B7\u03BD \u03BA\u03AC\u03B8\u03B5\u03C4\u03B7 \u03B4\u03B9\u03AC\u03C4\u03B1\u03BE\u03B7. \u03A4\u03BF \u03C3\u03CD\u03C1\u03C3\u03B9\u03BC\u03BF \u03C3\u03C4\u03B7\u03BD \u03BA\u03AC\u03C1\u03C4\u03B1 \u03B4\u03B5\u03BD \u03BA\u03C5\u03BB\u03AC \u03C4\u03B7 \u03C3\u03B5\u03BB\u03AF\u03B4\u03B1 \u03C0\u03BB\u03AC\u03B3\u03B9\u03B1.",
+    slider: "\u03A1\u03C5\u03B8\u03BC\u03B9\u03C3\u03C4\u03B9\u03BA\u03CC",
+    slider_mode: "\u03A1\u03C5\u03B8\u03BC\u03B9\u03C3\u03C4\u03B9\u03BA\u03CC",
+    mode_slide: "\u039C\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03C3\u03CD\u03C1\u03B5\u03C4\u03B1\u03B9",
+    mode_show: "\u039C\u03CC\u03BD\u03BF \u03B5\u03BC\u03C6\u03AC\u03BD\u03B9\u03C3\u03B7",
+    mode_hidden: "\u039A\u03C1\u03C5\u03C6\u03CC"
   },
   ja: {
-    slider: "\u30B9\u30E9\u30A4\u30C0\u30FC",
-    controllable: "\u30B9\u30E9\u30A4\u30C9\u3092\u8A31\u53EF",
-    controllable_helper: "\u30AB\u30FC\u30C9\u4E0A\u3092\u30C9\u30E9\u30C3\u30B0\u3057\u3066\u5024\u3092\u5909\u66F4\u3057\u307E\u3059\u3002\u30BB\u30F3\u30B5\u30FC\u306F\u5E38\u306B\u8AAD\u307F\u53D6\u308A\u5C02\u7528\u3067\u3059\u3002",
     value_source: "\u30B9\u30E9\u30A4\u30C0\u30FC\u306E\u5024",
-    attribute_source: "\u5C5E\u6027",
-    attribute: "\u30B9\u30E9\u30A4\u30C0\u30FC\u306E\u5C5E\u6027",
     step: "\u30B9\u30C6\u30C3\u30D7",
     service: "\u30AB\u30B9\u30BF\u30E0\u30A2\u30AF\u30B7\u30E7\u30F3",
     service_helper: "\u4EFB\u610F\u3002\u30C9\u30E1\u30A4\u30F3.\u30A2\u30AF\u30B7\u30E7\u30F3 \u306E\u5F62\u5F0F\u3002\u65E2\u5B9A\u306E\u30A2\u30AF\u30B7\u30E7\u30F3\u306E\u4EE3\u308F\u308A\u306B\u5024\u3092\u53D7\u3051\u53D6\u308A\u307E\u3059\u3002",
@@ -416,15 +411,15 @@ var strings_default = {
     entity_required: "\u30A8\u30F3\u30C6\u30A3\u30C6\u30A3\u3092\u9078\u629E",
     icon_action: "\u30A2\u30A4\u30B3\u30F3",
     vertical_slider: "\u4E0A\u4E0B\u306B\u30B9\u30E9\u30A4\u30C9",
-    vertical_slider_helper: "\u7E26\u30EC\u30A4\u30A2\u30A6\u30C8\u306E\u307F\u3002\u30AB\u30FC\u30C9\u4E0A\u3067\u30C9\u30E9\u30C3\u30B0\u3057\u3066\u3082\u30DA\u30FC\u30B8\u306F\u6A2A\u306B\u30B9\u30AF\u30ED\u30FC\u30EB\u3057\u307E\u305B\u3093\u3002"
+    vertical_slider_helper: "\u7E26\u30EC\u30A4\u30A2\u30A6\u30C8\u306E\u307F\u3002\u30AB\u30FC\u30C9\u4E0A\u3067\u30C9\u30E9\u30C3\u30B0\u3057\u3066\u3082\u30DA\u30FC\u30B8\u306F\u6A2A\u306B\u30B9\u30AF\u30ED\u30FC\u30EB\u3057\u307E\u305B\u3093\u3002",
+    slider: "\u30B9\u30E9\u30A4\u30C0\u30FC",
+    slider_mode: "\u30B9\u30E9\u30A4\u30C0\u30FC",
+    mode_slide: "\u30B9\u30E9\u30A4\u30C9\u53EF\u80FD",
+    mode_show: "\u8868\u793A\u306E\u307F",
+    mode_hidden: "\u975E\u8868\u793A"
   },
   ko: {
-    slider: "\uC2AC\uB77C\uC774\uB354",
-    controllable: "\uC2AC\uB77C\uC774\uB4DC \uD5C8\uC6A9",
-    controllable_helper: "\uCE74\uB4DC \uC704\uB97C \uB4DC\uB798\uADF8\uD558\uC5EC \uAC12\uC744 \uBCC0\uACBD\uD569\uB2C8\uB2E4. \uC13C\uC11C\uB294 \uD56D\uC0C1 \uC77D\uAE30 \uC804\uC6A9\uC785\uB2C8\uB2E4.",
     value_source: "\uC2AC\uB77C\uC774\uB354 \uAC12",
-    attribute_source: "\uC18D\uC131",
-    attribute: "\uC2AC\uB77C\uC774\uB354 \uC18D\uC131",
     step: "\uB2E8\uACC4",
     service: "\uC0AC\uC6A9\uC790 \uC9C0\uC815 \uB3D9\uC791",
     service_helper: "\uC120\uD0DD \uC0AC\uD56D, \uB3C4\uBA54\uC778.\uB3D9\uC791 \uD615\uC2DD. \uAE30\uBCF8 \uB3D9\uC791 \uB300\uC2E0 \uAC12\uC744 \uBC1B\uC2B5\uB2C8\uB2E4.",
@@ -435,15 +430,15 @@ var strings_default = {
     entity_required: "\uAD6C\uC131\uC694\uC18C\uB97C \uC120\uD0DD\uD558\uC138\uC694",
     icon_action: "\uC544\uC774\uCF58",
     vertical_slider: "\uC704\uC544\uB798\uB85C \uC2AC\uB77C\uC774\uB4DC",
-    vertical_slider_helper: "\uC138\uB85C \uB808\uC774\uC544\uC6C3\uC5D0\uC11C\uB9CC. \uCE74\uB4DC \uC704\uB97C \uB4DC\uB798\uADF8\uD574\uB3C4 \uD398\uC774\uC9C0\uAC00 \uC606\uC73C\uB85C \uC2A4\uD06C\uB864\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    vertical_slider_helper: "\uC138\uB85C \uB808\uC774\uC544\uC6C3\uC5D0\uC11C\uB9CC. \uCE74\uB4DC \uC704\uB97C \uB4DC\uB798\uADF8\uD574\uB3C4 \uD398\uC774\uC9C0\uAC00 \uC606\uC73C\uB85C \uC2A4\uD06C\uB864\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    slider: "\uC2AC\uB77C\uC774\uB354",
+    slider_mode: "\uC2AC\uB77C\uC774\uB354",
+    mode_slide: "\uC2AC\uB77C\uC774\uB4DC \uAC00\uB2A5",
+    mode_show: "\uD45C\uC2DC\uB9CC",
+    mode_hidden: "\uC228\uAE40"
   },
   "zh-hans": {
-    slider: "\u6ED1\u5757",
-    controllable: "\u5141\u8BB8\u6ED1\u52A8",
-    controllable_helper: "\u5728\u5361\u7247\u4E0A\u62D6\u52A8\u4EE5\u66F4\u6539\u6570\u503C\u3002\u4F20\u611F\u5668\u59CB\u7EC8\u4E3A\u53EA\u8BFB\u3002",
     value_source: "\u6ED1\u5757\u6570\u503C",
-    attribute_source: "\u5C5E\u6027",
-    attribute: "\u6ED1\u5757\u5C5E\u6027",
     step: "\u6B65\u957F",
     service: "\u81EA\u5B9A\u4E49\u52A8\u4F5C",
     service_helper: "\u53EF\u9009\uFF0C\u683C\u5F0F\u4E3A \u57DF.\u52A8\u4F5C\u3002\u5B83\u4F1A\u4EE3\u66FF\u9ED8\u8BA4\u52A8\u4F5C\u63A5\u6536\u6570\u503C\u3002",
@@ -454,15 +449,15 @@ var strings_default = {
     entity_required: "\u8BF7\u9009\u62E9\u5B9E\u4F53",
     icon_action: "\u56FE\u6807",
     vertical_slider: "\u4E0A\u4E0B\u6ED1\u52A8",
-    vertical_slider_helper: "\u4EC5\u9650\u5782\u76F4\u5E03\u5C40\u3002\u5728\u5361\u7247\u4E0A\u62D6\u52A8\u4E0D\u4F1A\u6A2A\u5411\u6EDA\u52A8\u9875\u9762\u3002"
+    vertical_slider_helper: "\u4EC5\u9650\u5782\u76F4\u5E03\u5C40\u3002\u5728\u5361\u7247\u4E0A\u62D6\u52A8\u4E0D\u4F1A\u6A2A\u5411\u6EDA\u52A8\u9875\u9762\u3002",
+    slider: "\u6ED1\u5757",
+    slider_mode: "\u6ED1\u5757",
+    mode_slide: "\u53EF\u6ED1\u52A8",
+    mode_show: "\u4EC5\u663E\u793A",
+    mode_hidden: "\u9690\u85CF"
   },
   "zh-hant": {
-    slider: "\u6ED1\u687F",
-    controllable: "\u5141\u8A31\u6ED1\u52D5",
-    controllable_helper: "\u5728\u5361\u7247\u4E0A\u62D6\u66F3\u4EE5\u8B8A\u66F4\u6578\u503C\u3002\u611F\u6E2C\u5668\u4E00\u5F8B\u70BA\u552F\u8B80\u3002",
     value_source: "\u6ED1\u687F\u6578\u503C",
-    attribute_source: "\u5C6C\u6027",
-    attribute: "\u6ED1\u687F\u5C6C\u6027",
     step: "\u9593\u8DDD",
     service: "\u81EA\u8A02\u52D5\u4F5C",
     service_helper: "\u9078\u586B\uFF0C\u683C\u5F0F\u70BA \u7DB2\u57DF.\u52D5\u4F5C\u3002\u5B83\u6703\u53D6\u4EE3\u9810\u8A2D\u52D5\u4F5C\u63A5\u6536\u6578\u503C\u3002",
@@ -473,15 +468,15 @@ var strings_default = {
     entity_required: "\u8ACB\u9078\u64C7\u5BE6\u9AD4",
     icon_action: "\u5716\u793A",
     vertical_slider: "\u4E0A\u4E0B\u6ED1\u52D5",
-    vertical_slider_helper: "\u50C5\u9650\u5782\u76F4\u7248\u9762\u3002\u5728\u5361\u7247\u4E0A\u62D6\u66F3\u4E0D\u6703\u6A6B\u5411\u6372\u52D5\u9801\u9762\u3002"
+    vertical_slider_helper: "\u50C5\u9650\u5782\u76F4\u7248\u9762\u3002\u5728\u5361\u7247\u4E0A\u62D6\u66F3\u4E0D\u6703\u6A6B\u5411\u6372\u52D5\u9801\u9762\u3002",
+    slider: "\u6ED1\u687F",
+    slider_mode: "\u6ED1\u687F",
+    mode_slide: "\u53EF\u6ED1\u52D5",
+    mode_show: "\u50C5\u986F\u793A",
+    mode_hidden: "\u96B1\u85CF"
   },
   gl: {
-    slider: "Control deslizante",
-    controllable: "Permitir esvarar",
-    controllable_helper: "Cambia o valor arrastrando sobre a tarxeta. Os sensores son sempre s\xF3 de lectura.",
     value_source: "Valor do control deslizante",
-    attribute_source: "Atributo",
-    attribute: "Atributo do control deslizante",
     step: "Paso",
     service: "Acci\xF3n personalizada",
     service_helper: "Opcional, como dominio.acci\xF3n. Recibe o valor en lugar da acci\xF3n predeterminada.",
@@ -492,15 +487,15 @@ var strings_default = {
     entity_required: "Selecciona unha entidade",
     icon_action: "icona",
     vertical_slider: "Esvarar de arriba abaixo",
-    vertical_slider_helper: "S\xF3 co dese\xF1o vertical. Arrastrar sobre a tarxeta non despraza a p\xE1xina en horizontal."
+    vertical_slider_helper: "S\xF3 co dese\xF1o vertical. Arrastrar sobre a tarxeta non despraza a p\xE1xina en horizontal.",
+    slider: "Control deslizante",
+    slider_mode: "Control deslizante",
+    mode_slide: "P\xF3dese esvarar",
+    mode_show: "S\xF3 mostrar",
+    mode_hidden: "Oculto"
   },
   eu: {
-    slider: "Graduatzailea",
-    controllable: "Baimendu irristatzea",
-    controllable_helper: "Aldatu balioa txartelaren gainean arrastatuz. Sentsoreak beti dira irakurtzeko soilik.",
     value_source: "Graduatzailearen balioa",
-    attribute_source: "Atributua",
-    attribute: "Graduatzailearen atributua",
     step: "Urratsa",
     service: "Ekintza pertsonalizatua",
     service_helper: "Aukerakoa, domeinua.ekintza moduan. Balioa jasotzen du ekintza lehenetsiaren ordez.",
@@ -511,12 +506,17 @@ var strings_default = {
     entity_required: "Hautatu entitate bat",
     icon_action: "ikonoa",
     vertical_slider: "Irristatu goitik behera",
-    vertical_slider_helper: "Diseinu bertikalarekin soilik. Txartelaren gainean arrastatzeak ez du orria alboetara korritzen."
+    vertical_slider_helper: "Diseinu bertikalarekin soilik. Txartelaren gainean arrastatzeak ez du orria alboetara korritzen.",
+    slider: "Graduatzailea",
+    slider_mode: "Graduatzailea",
+    mode_slide: "Irristatu daiteke",
+    mode_show: "Erakutsi soilik",
+    mode_hidden: "Ezkutatuta"
   }
 };
 
 // src/tile-slider-card.ts
-var VERSION = "1.1.0";
+var VERSION = "1.2.0";
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   "color: pink; background: purple; font-weight: 700;",
@@ -578,7 +578,9 @@ var HA_KEYS = {
   interactions: `${EDITOR}.generic.interactions`,
   state: `${EDITOR}.generic.state`,
   min: `${EDITOR}.generic.minimum`,
-  max: `${EDITOR}.generic.maximum`
+  max: `${EDITOR}.generic.maximum`,
+  slider_mode: "ui.components.selectors.selector.mode",
+  value_source: "ui.card.common.value"
 };
 var STRINGS = strings_default;
 function languageOf(hass) {
@@ -633,13 +635,6 @@ function defaultSliderAttribute(entity) {
       return void 0;
   }
 }
-function sliderValueSourceFromConfig(config, entity) {
-  const slider = config?.slider;
-  if (slider?.value_source) return slider.value_source;
-  if (slider?.attribute === "state") return "state";
-  if (!slider?.attribute && defaultSliderAttribute(entity) === "state") return "state";
-  return "attribute";
-}
 function sliderAttribute(config, entity) {
   const cfg = config?.slider || {};
   if (cfg.enabled === false) return void 0;
@@ -670,7 +665,7 @@ function defaultRange(entity, attribute, value) {
   }
   switch (attribute) {
     case "brightness":
-      return { min: 0, max: 255, step: 1 };
+      return { min: 0, max: 255, step: 2.55 };
     case "color_temp_kelvin":
       return { min: num(attrs.min_color_temp_kelvin, 2e3), max: num(attrs.max_color_temp_kelvin, 6500), step: 50 };
     case "percentage":
@@ -873,15 +868,47 @@ function attributeLabel(hass, entity, attribute) {
   if (attribute === "state") return t(hass, "state");
   return hass?.formatEntityAttributeName?.(entity, attribute) || attribute.replace(/_/g, " ");
 }
-function sliderAttributeOptions(hass, entity) {
+function sliderValueOptions(hass, entity) {
   if (!entity) return [];
   const fallback = defaultSliderAttribute(entity);
-  const attrs = Object.keys(entity.attributes || {}).filter((attr) => typeof entity.attributes[attr] === "number" && Number.isFinite(entity.attributes[attr])).sort((a, b) => a.localeCompare(b));
-  const list = fallback && fallback !== "state" ? [fallback, ...attrs.filter((a) => a !== fallback)] : attrs;
-  return list.map((attr) => ({ value: attr, label: attributeLabel(hass, entity, attr) }));
+  const domain = domainOf(entity.entity_id);
+  const list = [];
+  if (fallback) list.push(fallback);
+  if (num(entity.state) !== void 0 || ["number", "input_number"].includes(domain)) list.push("state");
+  Object.keys(entity.attributes || {}).filter((attr) => typeof entity.attributes[attr] === "number" && Number.isFinite(entity.attributes[attr])).sort((a, b) => a.localeCompare(b)).forEach((attr) => list.push(attr));
+  return [...new Set(list)].map((value) => ({ value, label: attributeLabel(hass, entity, value) }));
+}
+function serviceOptions(hass) {
+  const services = hass?.services || {};
+  const options = [];
+  for (const [domain, list] of Object.entries(services)) {
+    for (const service of Object.keys(list || {})) {
+      const value = `${domain}.${service}`;
+      const key = `component.${domain}.services.${service}.name`;
+      const name = hass?.localize?.(key);
+      options.push({ value, label: name && name !== key ? `${name} (${value})` : value });
+    }
+  }
+  return options.sort((a, b) => a.value.localeCompare(b.value));
+}
+var PERCENT_SCALE = { brightness: 100 / 255, volume_level: 100 };
+function toDisplay(attribute, value) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : void 0;
+  if (value === void 0 || !scale) return value;
+  return Math.round(value * scale * 100) / 100;
+}
+function fromDisplay(attribute, value) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : void 0;
+  if (value === void 0 || !scale) return value;
+  return Number((value / scale).toFixed(4));
+}
+function canWrite(entity, attribute, service) {
+  if (!entity || !attribute || domainOf(entity.entity_id) === "sensor") return false;
+  return !!service || !!VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), 0);
 }
 function editorSchema(hass, entity, data) {
-  const valueSource = data.slider?.value_source || sliderValueSourceFromConfig(data, entity);
+  const ui = data.slider || {};
+  const writable = canWrite(entity, ui.value, ui.service) || canWrite(entity, ui.value, "x");
   const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
   return [
     { name: "entity", selector: { entity: {} } },
@@ -912,8 +939,7 @@ function editorSchema(hass, entity, data) {
           name: "",
           type: "grid",
           schema: [
-            ...data.hide_state ? [] : [{ name: "hide_state_when_off", selector: { boolean: {} } }],
-            { name: "hide_slider_when_off", selector: { boolean: {} } }
+            ...data.hide_state ? [] : [{ name: "hide_state_when_off", selector: { boolean: {} } }]
           ]
         },
         {
@@ -966,34 +992,38 @@ function editorSchema(hass, entity, data) {
       type: "expandable",
       iconPath: ICON_SLIDER,
       schema: [
-        { name: "controllable", default: true, selector: { boolean: {} } },
-        ...data.content_layout === "vertical" ? [{ name: "vertical", label_key: "vertical_slider", selector: { boolean: {} } }] : [],
         {
-          name: "value_source",
-          required: true,
+          name: "mode",
+          label_key: "slider_mode",
           selector: {
             select: {
-              mode: "box",
-              options: [
-                { value: "attribute", label: t(hass, "attribute_source") },
-                { value: "state", label: t(hass, "state") }
-              ]
+              mode: "dropdown",
+              options: (writable && domainOf(entity?.entity_id) !== "sensor" ? ["slide", "show", "hidden"] : ["show", "hidden"]).map((value) => ({
+                value,
+                label: ownString(hass, `mode_${value}`) || value
+              }))
             }
           }
         },
-        ...valueSource === "attribute" ? [{ name: "attribute", selector: { select: { mode: "dropdown", options: sliderAttributeOptions(hass, entity) } } }] : [],
-        {
-          name: "",
-          type: "grid",
-          column_min_width: "100px",
-          schema: [
-            { name: "min", selector: { number: { mode: "box", step: "any" } } },
-            { name: "max", selector: { number: { mode: "box", step: "any" } } },
-            { name: "step", selector: { number: { mode: "box", step: "any", min: 0 } } }
-          ]
-        },
-        { name: "service", selector: { text: {} } },
-        ...data.slider?.service ? [{ name: "service_data", selector: { object: {} } }] : []
+        ...ui.mode === "hidden" ? [] : [
+          { name: "value", label_key: "value_source", selector: { select: { mode: "dropdown", options: sliderValueOptions(hass, entity) } } },
+          {
+            name: "",
+            type: "grid",
+            column_min_width: "100px",
+            schema: [
+              { name: "min", selector: { number: { mode: "box", step: "any" } } },
+              { name: "max", selector: { number: { mode: "box", step: "any" } } },
+              { name: "step", selector: { number: { mode: "box", step: "any", min: 0 } } }
+            ]
+          },
+          ...["sensor", "number", "input_number"].includes(domainOf(entity?.entity_id)) ? [] : [{ name: "hide_when_off", label_key: "hide_slider_when_off", selector: { boolean: {} } }],
+          ...ui.mode === "slide" && data.content_layout === "vertical" ? [{ name: "vertical", label_key: "vertical_slider", selector: { boolean: {} } }] : [],
+          ...ui.mode === "slide" ? [
+            { name: "service", selector: { select: { mode: "dropdown", custom_value: true, options: serviceOptions(hass) } } },
+            ...ui.service ? [{ name: "service_data", selector: { object: {} } }] : []
+          ] : []
+        ]
       ]
     }
   ];
@@ -1002,6 +1032,7 @@ var TileSliderCardEditor = class extends HTMLElement {
   constructor() {
     super(...arguments);
     this._range = { min: 0, max: 100, step: 1 };
+    this._unit = "";
   }
   set hass(hass) {
     this._hass = hass;
@@ -1016,13 +1047,19 @@ var TileSliderCardEditor = class extends HTMLElement {
   }
   editorData(config) {
     const entity = this.entityFor(config.entity);
-    const slider = { ...config.slider || {} };
-    slider.value_source = sliderValueSourceFromConfig(config, entity);
-    if (slider.value_source === "state" || slider.attribute === "state") delete slider.attribute;
-    if (slider.value_source === "attribute" && !slider.attribute) {
-      const fallback = defaultSliderAttribute(entity);
-      if (fallback && fallback !== "state") slider.attribute = fallback;
-    }
+    const cfg = config.slider || {};
+    const value = entity ? sliderAttribute({ ...config, slider: { ...cfg, enabled: true } }, entity) : void 0;
+    const slider = {
+      mode: cfg.enabled === false ? "hidden" : cfg.controllable === false || !canWrite(entity, value, cfg.service) ? "show" : "slide",
+      value,
+      min: toDisplay(value, num(cfg.min)),
+      max: toDisplay(value, num(cfg.max)),
+      step: toDisplay(value, num(cfg.step)),
+      hide_when_off: config.hide_slider_when_off === true,
+      vertical: cfg.vertical === true,
+      service: cfg.service,
+      service_data: cfg.service_data
+    };
     const data = { ...config, slider, content_layout: config.vertical ? "vertical" : "horizontal" };
     if (config.state?.show === false && data.hide_state === void 0) data.hide_state = true;
     if (!data.icon_tap_action && config.icon_action) data.icon_tap_action = config.icon_action;
@@ -1047,22 +1084,28 @@ var TileSliderCardEditor = class extends HTMLElement {
     for (const key of OPTIONAL_ACTION_KEYS) {
       if (!config[key]?.action) delete config[key];
     }
-    const slider = { ...config.slider || {} };
+    const ui = config.slider || {};
+    const slider = {};
+    const value = ui.value;
     const fallback = defaultSliderAttribute(entity);
-    if (slider.value_source === "state") delete slider.attribute;
-    else if (slider.attribute === "state" || slider.attribute === fallback) delete slider.attribute;
-    if (slider.value_source === sliderValueSourceFromConfig({ slider: { attribute: slider.attribute } }, entity)) {
-      delete slider.value_source;
-    }
-    if (slider.controllable !== false) delete slider.controllable;
-    if (!slider.vertical || !config.vertical) delete slider.vertical;
-    if (!slider.service) {
-      delete slider.service;
-      delete slider.service_data;
+    const writable = canWrite(entity, value, ui.service);
+    if (ui.mode === "hidden") slider.enabled = false;
+    else if (ui.mode === "show" && writable) slider.controllable = false;
+    if (value && value !== fallback) {
+      if (value === "state") slider.value_source = "state";
+      else slider.attribute = value;
     }
     for (const key of ["min", "max", "step"]) {
-      if (num(slider[key]) === void 0) delete slider[key];
+      const n = fromDisplay(value, num(ui[key]));
+      if (n !== void 0) slider[key] = n;
     }
+    if (ui.vertical && config.vertical && ui.mode === "slide") slider.vertical = true;
+    if (ui.service && ui.mode === "slide") {
+      slider.service = ui.service;
+      if (ui.service_data && Object.keys(ui.service_data).length) slider.service_data = ui.service_data;
+    }
+    if (ui.hide_when_off) config.hide_slider_when_off = true;
+    else delete config.hide_slider_when_off;
     if (Object.keys(slider).length) config.slider = slider;
     else delete config.slider;
     return config;
@@ -1086,13 +1129,16 @@ var TileSliderCardEditor = class extends HTMLElement {
       entity ? Object.keys(entity.attributes).sort() : null,
       data.hide_state,
       data.content_layout,
-      data.slider?.value_source,
-      data.slider?.attribute,
+      data.slider?.mode,
+      data.slider?.value,
       !!data.slider?.service,
+      Object.keys(this._hass?.services || {}).length,
       stateContentHasTimestamp(entity, data.state_content)
     ]);
-    const attribute = data.slider?.value_source === "state" ? "state" : data.slider?.attribute || defaultSliderAttribute(entity);
-    this._range = defaultRange(entity, attribute);
+    const attribute = data.slider?.value;
+    const range = defaultRange(entity, attribute);
+    this._range = { min: toDisplay(attribute, range.min), max: toDisplay(attribute, range.max), step: toDisplay(attribute, range.step) };
+    this._unit = attribute && PERCENT_SCALE[attribute] ? " %" : "";
     this._form.hass = this._hass;
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
@@ -1164,8 +1210,7 @@ var TileSliderCardEditor = class extends HTMLElement {
     ev.stopPropagation();
     const value = ev.detail.value;
     if (value.entity !== this._config?.entity && value.slider) {
-      delete value.slider.attribute;
-      delete value.slider.value_source;
+      value.slider = {};
     }
     const config = this.configFromEditorData(value);
     this._config = config;
@@ -1173,10 +1218,10 @@ var TileSliderCardEditor = class extends HTMLElement {
     this.dispatchEvent(new CustomEvent("config-changed", { bubbles: true, composed: true, detail: { config } }));
   }
   computeLabel(schema) {
-    if (schema.label_key) return ownString(this._hass, schema.label_key) || schema.label_key;
+    if (schema.label_key) return t(this._hass, schema.label_key);
     const name = schema.name || "";
     const label = t(this._hass, name);
-    if (name === "min" || name === "max" || name === "step") return `${label} (${this._range[name]})`;
+    if (name === "min" || name === "max" || name === "step") return `${label} (${this._range[name]}${this._unit})`;
     return label;
   }
   computeHelper(schema) {
@@ -1184,7 +1229,6 @@ var TileSliderCardEditor = class extends HTMLElement {
     switch (schema.name) {
       case "color":
         return t(this._hass, "color_helper");
-      case "controllable":
       case "service":
       case "service_data":
         return ownString(this._hass, `${schema.name}_helper`);

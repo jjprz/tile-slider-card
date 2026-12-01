@@ -101,7 +101,7 @@ type ActionSurface = 'tile' | 'icon';
 /** values: one value, or [low, high] for a climate with a target range. */
 type SliderInfo = { attribute: string; value: number; values: number[]; min: number; max: number; step: number };
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',
@@ -163,6 +163,8 @@ const HA_KEYS: Record<string, string> = {
   state: `${EDITOR}.generic.state`,
   min: `${EDITOR}.generic.minimum`,
   max: `${EDITOR}.generic.maximum`,
+  slider_mode: 'ui.components.selectors.selector.mode',
+  value_source: 'ui.card.common.value',
 };
 
 // Only the texts that exist in this card and not in Home Assistant, in src/strings.json.
@@ -274,7 +276,7 @@ function defaultRange(entity: HassEntity | undefined, attribute: string | undefi
 
   switch (attribute) {
     case 'brightness':
-      return { min: 0, max: 255, step: 1 };
+      return { min: 0, max: 255, step: 2.55 };
     case 'color_temp_kelvin':
       return { min: num(attrs.min_color_temp_kelvin, 2000)!, max: num(attrs.max_color_temp_kelvin, 6500)!, step: 50 };
     case 'percentage':
@@ -462,18 +464,71 @@ function attributeLabel(hass: HomeAssistant | undefined, entity: HassEntity, att
   return hass?.formatEntityAttributeName?.(entity, attribute) || attribute.replace(/_/g, ' ');
 }
 
-function sliderAttributeOptions(hass: HomeAssistant | undefined, entity?: HassEntity) {
+/** Values the slider can use: the default one first, then the state and the numeric attributes. */
+function sliderValueOptions(hass: HomeAssistant | undefined, entity?: HassEntity) {
   if (!entity) return [];
   const fallback = defaultSliderAttribute(entity);
-  const attrs = Object.keys(entity.attributes || {})
+  const domain = domainOf(entity.entity_id);
+  const list: string[] = [];
+  if (fallback) list.push(fallback);
+  if (num(entity.state) !== undefined || ['number', 'input_number'].includes(domain)) list.push('state');
+  Object.keys(entity.attributes || {})
     .filter((attr) => typeof entity.attributes[attr] === 'number' && Number.isFinite(entity.attributes[attr]))
-    .sort((a, b) => a.localeCompare(b));
-  const list = fallback && fallback !== 'state' ? [fallback, ...attrs.filter((a) => a !== fallback)] : attrs;
-  return list.map((attr) => ({ value: attr, label: attributeLabel(hass, entity, attr) }));
+    .sort((a, b) => a.localeCompare(b))
+    .forEach((attr) => list.push(attr));
+  return [...new Set(list)].map((value) => ({ value, label: attributeLabel(hass, entity, value) }));
 }
 
+/** Actions that exist in this Home Assistant, with their translated names. */
+function serviceOptions(hass: HomeAssistant | undefined) {
+  const services = (hass as any)?.services || {};
+  const options: { value: string; label: string }[] = [];
+  for (const [domain, list] of Object.entries<Record<string, any>>(services)) {
+    for (const service of Object.keys(list || {})) {
+      const value = `${domain}.${service}`;
+      const key = `component.${domain}.services.${service}.name`;
+      const name = hass?.localize?.(key);
+      options.push({ value, label: name && name !== key ? `${name} (${value})` : value });
+    }
+  }
+  return options.sort((a, b) => a.value.localeCompare(b.value));
+}
+
+// Values shown in percent in the editor and on the card, stored in the entity's own unit.
+const PERCENT_SCALE: Record<string, number> = { brightness: 100 / 255, volume_level: 100 };
+
+function toDisplay(attribute: string | undefined, value: number | undefined) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : undefined;
+  if (value === undefined || !scale) return value;
+  return Math.round(value * scale * 100) / 100;
+}
+
+function fromDisplay(attribute: string | undefined, value: number | undefined) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : undefined;
+  if (value === undefined || !scale) return value;
+  return Number((value / scale).toFixed(4));
+}
+
+function canWrite(entity: HassEntity | undefined, attribute: string | undefined, service?: string) {
+  if (!entity || !attribute || domainOf(entity.entity_id) === 'sensor') return false;
+  return !!service || !!VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), 0);
+}
+
+type SliderEditorData = {
+  mode?: 'slide' | 'show' | 'hidden';
+  value?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  hide_when_off?: boolean;
+  vertical?: boolean;
+  service?: string;
+  service_data?: Record<string, any>;
+};
+
 function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | undefined, data: TileSliderCardEditorData) {
-  const valueSource = data.slider?.value_source || sliderValueSourceFromConfig(data, entity);
+  const ui = (data.slider || {}) as SliderEditorData;
+  const writable = canWrite(entity, ui.value, ui.service) || canWrite(entity, ui.value, 'x');
   const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
 
   return [
@@ -506,7 +561,6 @@ function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | unde
           type: 'grid',
           schema: [
             ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
-            { name: 'hide_slider_when_off', selector: { boolean: {} } },
           ],
         },
         {
@@ -559,36 +613,46 @@ function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | unde
       type: 'expandable',
       iconPath: ICON_SLIDER,
       schema: [
-        { name: 'controllable', default: true, selector: { boolean: {} } },
-        ...(data.content_layout === 'vertical' ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }] : []),
         {
-          name: 'value_source',
-          required: true,
+          name: 'mode',
+          label_key: 'slider_mode',
           selector: {
             select: {
-              mode: 'box',
-              options: [
-                { value: 'attribute', label: t(hass, 'attribute_source') },
-                { value: 'state', label: t(hass, 'state') },
-              ],
+              mode: 'dropdown',
+              options: (writable && domainOf(entity?.entity_id) !== 'sensor' ? ['slide', 'show', 'hidden'] : ['show', 'hidden']).map((value) => ({
+                value,
+                label: ownString(hass, `mode_${value}`) || value,
+              })),
             },
           },
         },
-        ...(valueSource === 'attribute'
-          ? [{ name: 'attribute', selector: { select: { mode: 'dropdown', options: sliderAttributeOptions(hass, entity) } } }]
-          : []),
-        {
-          name: '',
-          type: 'grid',
-          column_min_width: '100px',
-          schema: [
-            { name: 'min', selector: { number: { mode: 'box', step: 'any' } } },
-            { name: 'max', selector: { number: { mode: 'box', step: 'any' } } },
-            { name: 'step', selector: { number: { mode: 'box', step: 'any', min: 0 } } },
-          ],
-        },
-        { name: 'service', selector: { text: {} } },
-        ...(data.slider?.service ? [{ name: 'service_data', selector: { object: {} } }] : []),
+        ...(ui.mode === 'hidden'
+          ? []
+          : [
+              { name: 'value', label_key: 'value_source', selector: { select: { mode: 'dropdown', options: sliderValueOptions(hass, entity) } } },
+              {
+                name: '',
+                type: 'grid',
+                column_min_width: '100px',
+                schema: [
+                  { name: 'min', selector: { number: { mode: 'box', step: 'any' } } },
+                  { name: 'max', selector: { number: { mode: 'box', step: 'any' } } },
+                  { name: 'step', selector: { number: { mode: 'box', step: 'any', min: 0 } } },
+                ],
+              },
+              ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
+                ? []
+                : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),
+              ...(ui.mode === 'slide' && data.content_layout === 'vertical'
+                ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }]
+                : []),
+              ...(ui.mode === 'slide'
+                ? [
+                    { name: 'service', selector: { select: { mode: 'dropdown', custom_value: true, options: serviceOptions(hass) } } },
+                    ...(ui.service ? [{ name: 'service_data', selector: { object: {} } }] : []),
+                  ]
+                : []),
+            ]),
       ],
     },
   ];
@@ -600,6 +664,7 @@ class TileSliderCardEditor extends HTMLElement {
   private _form?: any;
   private _schemaKey?: string;
   private _range = { min: 0, max: 100, step: 1 };
+  private _unit = '';
 
   set hass(hass: HomeAssistant) {
     this._hass = hass;
@@ -617,14 +682,20 @@ class TileSliderCardEditor extends HTMLElement {
 
   private editorData(config: TileSliderCardConfig): TileSliderCardEditorData {
     const entity = this.entityFor(config.entity);
-    const slider: SliderConfig = { ...(config.slider || {}) };
-    slider.value_source = sliderValueSourceFromConfig(config, entity);
-    if (slider.value_source === 'state' || slider.attribute === 'state') delete slider.attribute;
-    if (slider.value_source === 'attribute' && !slider.attribute) {
-      const fallback = defaultSliderAttribute(entity);
-      if (fallback && fallback !== 'state') slider.attribute = fallback;
-    }
-    const data: TileSliderCardEditorData = { ...config, slider, content_layout: config.vertical ? 'vertical' : 'horizontal' };
+    const cfg = config.slider || {};
+    const value = entity ? sliderAttribute({ ...config, slider: { ...cfg, enabled: true } }, entity) : undefined;
+    const slider: SliderEditorData = {
+      mode: cfg.enabled === false ? 'hidden' : cfg.controllable === false || !canWrite(entity, value, cfg.service) ? 'show' : 'slide',
+      value,
+      min: toDisplay(value, num(cfg.min)),
+      max: toDisplay(value, num(cfg.max)),
+      step: toDisplay(value, num(cfg.step)),
+      hide_when_off: config.hide_slider_when_off === true,
+      vertical: cfg.vertical === true,
+      service: cfg.service,
+      service_data: cfg.service_data,
+    };
+    const data: TileSliderCardEditorData = { ...config, slider: slider as any, content_layout: config.vertical ? 'vertical' : 'horizontal' };
     if (config.state?.show === false && data.hide_state === undefined) data.hide_state = true;
     if (!data.icon_tap_action && config.icon_action) data.icon_tap_action = config.icon_action;
     return data;
@@ -653,22 +724,28 @@ class TileSliderCardEditor extends HTMLElement {
       if (!config[key]?.action) delete config[key];
     }
 
-    const slider: SliderConfig = { ...(config.slider || {}) };
+    const ui = (config.slider || {}) as SliderEditorData;
+    const slider: SliderConfig = {};
+    const value = ui.value;
     const fallback = defaultSliderAttribute(entity);
-    if (slider.value_source === 'state') delete slider.attribute;
-    else if (slider.attribute === 'state' || slider.attribute === fallback) delete slider.attribute;
-    if (slider.value_source === sliderValueSourceFromConfig({ slider: { attribute: slider.attribute } }, entity)) {
-      delete slider.value_source;
-    }
-    if (slider.controllable !== false) delete slider.controllable;
-    if (!slider.vertical || !config.vertical) delete slider.vertical;
-    if (!slider.service) {
-      delete slider.service;
-      delete slider.service_data;
+    const writable = canWrite(entity, value, ui.service);
+    if (ui.mode === 'hidden') slider.enabled = false;
+    else if (ui.mode === 'show' && writable) slider.controllable = false;
+    if (value && value !== fallback) {
+      if (value === 'state') slider.value_source = 'state';
+      else slider.attribute = value;
     }
     for (const key of ['min', 'max', 'step'] as const) {
-      if (num(slider[key]) === undefined) delete slider[key];
+      const n = fromDisplay(value, num(ui[key]));
+      if (n !== undefined) slider[key] = n;
     }
+    if (ui.vertical && config.vertical && ui.mode === 'slide') slider.vertical = true;
+    if (ui.service && ui.mode === 'slide') {
+      slider.service = ui.service;
+      if (ui.service_data && Object.keys(ui.service_data).length) slider.service_data = ui.service_data;
+    }
+    if (ui.hide_when_off) config.hide_slider_when_off = true;
+    else delete config.hide_slider_when_off;
     if (Object.keys(slider).length) config.slider = slider;
     else delete config.slider;
     return config;
@@ -693,13 +770,16 @@ class TileSliderCardEditor extends HTMLElement {
       entity ? Object.keys(entity.attributes).sort() : null,
       data.hide_state,
       data.content_layout,
-      data.slider?.value_source,
-      data.slider?.attribute,
+      (data.slider as SliderEditorData)?.mode,
+      (data.slider as SliderEditorData)?.value,
       !!data.slider?.service,
+      Object.keys((this._hass as any)?.services || {}).length,
       stateContentHasTimestamp(entity, data.state_content),
     ]);
-    const attribute = data.slider?.value_source === 'state' ? 'state' : data.slider?.attribute || defaultSliderAttribute(entity);
-    this._range = defaultRange(entity, attribute);
+    const attribute = (data.slider as SliderEditorData)?.value;
+    const range = defaultRange(entity, attribute);
+    this._range = { min: toDisplay(attribute, range.min)!, max: toDisplay(attribute, range.max)!, step: toDisplay(attribute, range.step)! };
+    this._unit = attribute && PERCENT_SCALE[attribute] ? ' %' : '';
     this._form.hass = this._hass;
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
@@ -778,8 +858,7 @@ class TileSliderCardEditor extends HTMLElement {
     const value = ev.detail.value as TileSliderCardEditorData;
     // Switching to another entity starts again from its default slider.
     if (value.entity !== this._config?.entity && value.slider) {
-      delete value.slider.attribute;
-      delete value.slider.value_source;
+      value.slider = {} as any;
     }
     const config = this.configFromEditorData(value);
     this._config = config;
@@ -788,11 +867,11 @@ class TileSliderCardEditor extends HTMLElement {
   }
 
   private computeLabel(schema: { name?: string; label_key?: string }) {
-    if (schema.label_key) return ownString(this._hass, schema.label_key) || schema.label_key;
+    if (schema.label_key) return t(this._hass, schema.label_key);
     const name = schema.name || '';
     const label = t(this._hass, name);
     // Show the value used when the field is empty, read from the entity.
-    if (name === 'min' || name === 'max' || name === 'step') return `${label} (${this._range[name]})`;
+    if (name === 'min' || name === 'max' || name === 'step') return `${label} (${this._range[name]}${this._unit})`;
     return label;
   }
 
@@ -801,7 +880,6 @@ class TileSliderCardEditor extends HTMLElement {
     switch (schema.name) {
       case 'color':
         return t(this._hass, 'color_helper');
-      case 'controllable':
       case 'service':
       case 'service_data':
         return ownString(this._hass, `${schema.name}_helper`);
