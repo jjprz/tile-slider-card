@@ -1,5 +1,7 @@
 # Tile Slider Card
 
+[Español](README.es.md) · [Changelog](CHANGELOG.md)
+
 A Home Assistant card that looks and behaves like the built-in **Tile** card, but the whole card is also a slider. Drag across it to dim a light, move a blind, set a temperature or change the volume, without spending an extra row on a slider feature.
 
 <picture>
@@ -16,14 +18,17 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
   - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.
   - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
   - While you drag, the state line shows the new value.
-  - After you let go, it keeps the new value until Home Assistant confirms it, so it does not jump back and forth.
+  - After you let go, the bar and the text keep the new value until the device confirms it, so they don't jump back to the old one for a few seconds.
   - Tap, hold and double tap still work on the whole card.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
   - Right-to-left languages are supported.
   - With the vertical layout, it can slide up and down (`slider.vertical`).
   - Climate in heat/cool mode: the slider shows the target range, and you drag either end.
+- **Only what the device accepts.** Like Home Assistant, the card reads the entity's supported features: a light that only turns on and off, a fan without speed or a cover without set position get no slider (or a read-only one).
 - Lights and fans that are off can be turned on by sliding.
+- **Value from another entity**, for example a plug card that shows the power of its sensor while on.
 - Numeric sensors are shown as read-only bars.
+- **Light on resources:** it only writes what changed, all cards share one stylesheet and the file is minified (about 20 KB compressed).
 
 ## Installation
 
@@ -55,17 +60,34 @@ The card chooses what to slide from the entity:
 
 | Domain | Slider value | Range | Action |
 | --- | --- | --- | --- |
-| `light` | `brightness` | 0–100 % | `light.turn_on` |
-| `cover` | `current_position` | 0–100 % | `cover.set_cover_position` |
-| `valve` | `current_position` | 0–100 % | `valve.set_valve_position` |
-| `fan` | `percentage` | 0–100 %, in the fan's own steps | `fan.set_percentage` |
-| `climate`, `water_heater` | `temperature` | `min_temp`–`max_temp`, step `target_temp_step` | `set_temperature` |
+| `light` (dimmable) | `brightness` | 0–100 % (0 turns it off) | `light.turn_on` |
+| `cover` (with set position) | `current_position` | 0–100 % | `cover.set_cover_position` |
+| `valve` (with set position) | `current_position` | 0–100 % | `valve.set_valve_position` |
+| `fan` (with speed) | `percentage` | 0–100 %, in the fan's own steps | `fan.set_percentage` |
+| `climate`, `water_heater` | `temperature` | `min_temp`–`max_temp`, step `target_temp_step` (0.5 °C or 1 °F if not set) | `set_temperature` |
+| `climate` in heat/cool mode | `target_temp_low` and `target_temp_high` | as above | `climate.set_temperature` |
 | `humidifier` | `humidity` | `min_humidity`–`max_humidity` | `humidifier.set_humidity` |
-| `media_player` | `volume_level` | 0–100 % | `media_player.volume_set` |
+| `media_player` (while on) | `volume_level` | 0–100 % | `media_player.volume_set` |
 | `input_number`, `number` | state | the entity's `min`, `max` and `step` | `set_value` |
 | numeric `sensor` | state | 0 to a round number above the value | read-only |
 
 You can also pick another numeric attribute, for example `current_tilt_position` of a cover or `color_temp_kelvin` of a light.
+
+## Editor
+
+The editor is the Tile card's one, with the same **Content**, **Interactions** and **Features** groups, plus a **Slider** group:
+
+| Field | What it does |
+| --- | --- |
+| Mode | **Can slide**, **Show only** (a read-only bar) or **Hidden**. Sensors only offer the last two. |
+| Value entity | Optional. Takes the value from another entity (see `slider.entity`). |
+| Value | The state or one of the numeric attributes. The default one comes first. |
+| Minimum, Maximum, Step | Empty means the entity's own range, shown in the label. Brightness and volume are in %. |
+| No slider color when off | Hides the bar while the entity is off. |
+| Slide up and down | Only with the vertical layout. |
+| Custom action | Picked from the actions of your Home Assistant, with **Action data** once one is chosen. |
+
+Options that don't apply are hidden, and the YAML is kept as clean as the Tile card's: default values are not written.
 
 ## Options
 
@@ -159,14 +181,19 @@ Two changes to be aware of:
 
 - Like the Tile card, the icon only toggles entities that can be toggled. For covers, climate and similar entities the icon does nothing unless you set `icon_tap_action`.
 - `climate` and `water_heater` now use `max_temp` as the top of the slider.
+- Lights that only turn on and off, fans without speed and media players that are off no longer show a slider that did nothing.
+
+See the [changelog](CHANGELOG.md) for every change.
 
 ## Development
 
 ```bash
 npm ci
 npm run build   # writes dist/tile-slider-card.js
-npm test        # unit tests
+npm test        # build and unit tests (node --test)
 ```
+
+The CI checks the HACS requirements, TypeScript in strict mode, the tests and that `dist/` is up to date.
 
 Code in `src/`:
 
@@ -181,7 +208,7 @@ Code in `src/`:
 | `i18n.ts`, `strings.json` | Translations: Home Assistant's own texts first, then this card's. |
 | `dom.ts`, `styles.ts`, `const.ts`, `types.ts` | Helpers, styles, constants and types. |
 
-`tools/compare-with-tile.py` renders this card next to the built-in tile card in a real Home Assistant and fails if size, colors, positions or texts differ:
+`tools/compare-with-tile.py` renders this card next to the built-in tile card in a real Home Assistant and fails if size, colors, positions or texts differ. It needs Python Playwright and Chromium, and is worth running after each Home Assistant update:
 
 ```bash
 HA_URL=http://homeassistant.local:8123 HA_TOKEN=<long-lived token> python tools/compare-with-tile.py light.kitchen cover.blind

@@ -1,0 +1,51 @@
+# Changelog
+
+## 1.3.0
+
+- New `slider.entity` option ("Value entity" in the editor): take the value from another entity, e.g. a plug that shows the power of its sensor while on, with the plug's own state, icon and actions.
+
+## 1.2.4
+
+- After letting go, the state line shows the new value until the device confirms it, instead of the old one for a few seconds.
+- Values are written by Home Assistant's own formatter (`47%`, not `47 %`).
+
+## 1.2.3
+
+- Only values the device accepts can be slid, read from its supported features: lights that only turn on and off, fans without speed, covers without set position and media players without volume set no longer show a slider that does nothing.
+- Media players that are off no longer show an empty volume bar.
+- A climate target range needs the target range feature.
+
+## 1.2.2
+
+- Code split into modules, more tests and TypeScript strict mode. No change in behavior.
+
+## 1.2.1
+
+- Faster updates: only what changed is written, so there is no style or layout work when nothing visible changes.
+- One stylesheet shared by all cards and a minified file (68 KB, about 20 KB compressed).
+
+## 1.2.0
+
+- Simpler **Slider** group in the editor: one **Mode** selector (can slide, show only, hidden), one **Value** list, brightness and volume limits in percent, custom action picked from a list.
+- "No slider color when off" moved to the Slider group.
+
+## 1.1.0
+
+- Features under the card, with the built-in features editor.
+- Vertical slider for the vertical layout (`slider.vertical`).
+- Climate in heat/cool mode: drag either end of the target range.
+- Same state line, configuration error and warnings as the built-in tile card.
+- Card texts in 27 languages.
+- Unit tests and a tool to compare the card with the built-in tile card.
+
+## 1.0.1
+
+- Same colors, sizes, spacing and grid options as the built-in tile card.
+
+## 1.0.0
+
+- Built with Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`) and translations.
+- Tile card options: `time_format`, default icon action per domain, clean YAML.
+- New slider: follows your finger, lets the page scroll, shows the value while dragging, keeps the new value until confirmed, tap, hold and double tap on the whole card, keyboard and screen reader support, right-to-left.
+- More domains: valve, humidifier and media player volume; number ranges from the entity.
+- HACS validation, license and documentation.
