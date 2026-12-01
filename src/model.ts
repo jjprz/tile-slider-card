@@ -121,7 +121,36 @@ export const VALUE_SERVICES: Record<string, (domain: string, value: number) => S
 };
 
 // Attributes that disappear when the entity is off (brightness, percentage…): the slider shows them as empty.
-const EMPTY_WHEN_OFF = new Set(['brightness', 'percentage', 'color_temp_kelvin', 'volume_level']);
+// Attributes that disappear when the entity is off (brightness, speed…): the slider shows them as empty,
+// so the entity can be turned on by sliding. Not the volume: a media player that is off can't take it.
+const EMPTY_WHEN_OFF = new Set(['brightness', 'percentage', 'color_temp_kelvin']);
+
+// Feature flags of Home Assistant core that allow setting each value.
+const FEATURE_FLAGS: Record<string, Record<string, number>> = {
+  fan: { percentage: 1 }, // FanEntityFeature.SET_SPEED
+  cover: { current_position: 4, current_tilt_position: 128 }, // SET_POSITION, SET_TILT_POSITION
+  valve: { current_position: 4 }, // ValveEntityFeature.SET_POSITION
+  climate: { temperature: 1, humidity: 4 }, // TARGET_TEMPERATURE, TARGET_HUMIDITY
+  water_heater: { temperature: 1 }, // WaterHeaterEntityFeature.TARGET_TEMPERATURE
+  media_player: { volume_level: 4 }, // MediaPlayerEntityFeature.VOLUME_SET
+};
+const CLIMATE_TARGET_RANGE = 2;
+
+const hasFeature = (entity: HassEntity, flag: number) => ((Number(entity.attributes?.supported_features) || 0) & flag) !== 0;
+
+/** Whether the entity can take a new value for this attribute (e.g. a light that only turns on and off has no brightness). */
+export function supportsAttribute(entity: HassEntity, attribute: string): boolean {
+  const domain = domainOf(entity.entity_id);
+  if (domain === 'light') {
+    const modes = entity.attributes?.supported_color_modes;
+    if (!Array.isArray(modes)) return num(entity.attributes?.[attribute]) !== undefined;
+    if (attribute === 'brightness') return modes.some((mode: string) => mode !== 'onoff');
+    if (attribute === 'color_temp_kelvin') return modes.includes('color_temp');
+    return true;
+  }
+  const flag = FEATURE_FLAGS[domain]?.[attribute];
+  return flag === undefined || hasFeature(entity, flag);
+}
 
 export function readSliderInfo(config: TileSliderCardConfig | undefined, entity: HassEntity): SliderInfo | null {
   const attribute = sliderAttribute(config, entity);
@@ -143,7 +172,7 @@ export function readSliderInfo(config: TileSliderCardConfig | undefined, entity:
 
   let value = attribute === 'state' ? num(entity.state) : num(entity.attributes?.[attribute]);
   if (value === undefined) {
-    if (EMPTY_WHEN_OFF.has(attribute) && ['off', 'idle', 'standby'].includes(entity.state)) value = min;
+    if (EMPTY_WHEN_OFF.has(attribute) && entity.state === 'off' && supportsAttribute(entity, attribute)) value = min;
     else return null;
   }
   return { attribute, value, values: [value], min, max, step };
@@ -201,7 +230,8 @@ export function sliderControllable(config: TileSliderCardConfig | undefined, ent
   if (!slider || config?.slider?.controllable === false) return false;
   if (domainOf(entity.entity_id) === 'sensor' || UNAVAILABLE_STATES.includes(entity.state)) return false;
   if (config?.slider?.service) return true;
-  return !!VALUE_SERVICES[slider.attribute]?.(domainOf(entity.entity_id), 0);
+  if (slider.values.length > 1) return hasFeature(entity, CLIMATE_TARGET_RANGE);
+  return supportsAttribute(entity, slider.attribute) && !!VALUE_SERVICES[slider.attribute]?.(domainOf(entity.entity_id), 0);
 }
 
 /** Action that sets the slider values: [domain, service, data]. */

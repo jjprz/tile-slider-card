@@ -32,7 +32,7 @@ test('ranges come from the entity', () => {
 });
 
 test('slider info: off light is empty, config overrides', () => {
-  assert.deepEqual(m.readSliderInfo({}, e('light.a', 'off')).values, [0]);
+  assert.deepEqual(m.readSliderInfo({}, e('light.a', 'off', { supported_color_modes: ['brightness'] })).values, [0]);
   const info = m.readSliderInfo({ slider: { min: 10, max: 20, step: 2 } }, e('cover.a', 'open', { current_position: 15 }));
   assert.deepEqual([info.min, info.max, info.step, info.value], [10, 20, 2, 15]);
   assert.equal(m.readSliderInfo({}, e('switch.a', 'on')), null);
@@ -141,7 +141,7 @@ test('editor: opening and saving keeps the configuration', () => {
     [{ type: 'custom:tile-slider-card', entity: 'sensor.p', slider: { min: 0, max: 80 } }, e('sensor.p', '12', { unit_of_measurement: 'W' })],
     [{ type: 'custom:tile-slider-card', entity: 'water_heater.termo', hide_state: true, state_content: ['current_temperature'], slider: { attribute: 'current_temperature', min: 25 } }, termo],
     [{ type: 'custom:tile-slider-card', entity: 'light.a', vertical: true, slider: { enabled: false } }, e('light.a', 'off')],
-    [{ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { controllable: false, attribute: 'current_tilt_position' } }, e('cover.a', 'open', { current_position: 3, current_tilt_position: 9 })],
+    [{ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { controllable: false, attribute: 'current_tilt_position' } }, e('cover.a', 'open', { current_position: 3, current_tilt_position: 9, supported_features: 255 })],
   ];
   for (const [config, entity] of configs) {
     assert.deepEqual(m.configFromEditorData(m.editorData(config, entity), entity), config, config.entity);
@@ -158,4 +158,31 @@ test('editor: brightness limits in percent, legacy options removed', () => {
     light
   );
   assert.deepEqual(legacy, { type: 'x', entity: 'light.a', icon_tap_action: { action: 'toggle' } });
+});
+
+test('only values the device accepts can be slid', () => {
+  // Light that only turns on and off: no slider, not even when off.
+  assert.equal(m.readSliderInfo({}, e('light.a', 'off', { supported_color_modes: ['onoff'] })), null);
+  assert.deepEqual(m.readSliderInfo({}, e('light.a', 'off', { supported_color_modes: ['brightness'] })).values, [0]);
+  // Fan without speed (like an extractor).
+  assert.equal(m.readSliderInfo({}, e('fan.a', 'off', { supported_features: 48 })), null);
+  const fan = e('fan.b', 'off', { supported_features: 59 });
+  assert.equal(m.sliderControllable({}, fan, m.readSliderInfo({}, fan)), true);
+  // Media player that is off: no volume to show or set.
+  assert.equal(m.readSliderInfo({}, e('media_player.a', 'off', { supported_features: 152461 })), null);
+  const player = e('media_player.a', 'playing', { supported_features: 152461, volume_level: 0.3 });
+  assert.equal(m.sliderControllable({}, player, m.readSliderInfo({}, player)), true);
+  const noVolume = e('media_player.b', 'playing', { supported_features: 1, volume_level: 0.3 });
+  assert.equal(m.sliderControllable({}, noVolume, m.readSliderInfo({}, noVolume)), false);
+  // Cover that reports its position but can't be sent to one.
+  const cover = e('cover.a', 'open', { current_position: 50, supported_features: 3 });
+  assert.equal(m.sliderControllable({}, cover, m.readSliderInfo({}, cover)), false);
+  // Climate: single target needs TARGET_TEMPERATURE, a range needs TARGET_TEMPERATURE_RANGE.
+  const heater = e('climate.a', 'off', { temperature: 19, min_temp: 18, max_temp: 28, supported_features: 385 });
+  assert.deepEqual(m.readSliderInfo({}, heater).values, [19]);
+  assert.equal(m.sliderControllable({}, heater, m.readSliderInfo({}, heater)), true);
+  const range = e('climate.b', 'heat_cool', { target_temp_low: 19, target_temp_high: 24, supported_features: 1 });
+  assert.equal(m.sliderControllable({}, range, m.readSliderInfo({}, range)), false);
+  // A custom action can always take the value.
+  assert.equal(m.sliderControllable({ slider: { service: 'script.x' } }, cover, m.readSliderInfo({}, cover)), true);
 });

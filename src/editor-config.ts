@@ -1,5 +1,5 @@
 import { OPTIONAL_ACTION_KEYS, domainOf } from './const';
-import { VALUE_SERVICES, defaultSliderAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
+import { VALUE_SERVICES, defaultSliderAttribute, supportsAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
 import { HassEntity, SliderConfig, TileSliderCardConfig, TileSliderCardEditorData } from './types';
 
 // Values shown in percent in the editor and on the card, stored in the entity's own unit.
@@ -19,7 +19,7 @@ export function fromDisplay(attribute: string | undefined, value: number | undef
 
 export function canWrite(entity: HassEntity | undefined, attribute: string | undefined, service?: string) {
   if (!entity || !attribute || domainOf(entity.entity_id) === 'sensor') return false;
-  return !!service || !!VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), 0);
+  return !!service || (supportsAttribute(entity, attribute) && !!VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), 0));
 }
 
 export type SliderEditorData = {
