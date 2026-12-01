@@ -1,6 +1,6 @@
 import { PERCENT_SCALE, SliderEditorData, configFromEditorData, editorData, toDisplay } from './editor-config';
 import { ICON_FEATURES, editorSchema } from './editor-schema';
-import { EDITOR, languageOf, ownString, t } from './i18n';
+import { EDITOR, blankBeforePercent, languageOf, ownString, t } from './i18n';
 import { defaultRange, stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardConfig, TileSliderCardEditorData } from './types';
 
@@ -57,7 +57,7 @@ export class TileSliderCardEditor extends HTMLElement {
     const attribute = (data.slider as SliderEditorData)?.value;
     const range = defaultRange(valueEntity, attribute);
     this._range = { min: toDisplay(attribute, range.min)!, max: toDisplay(attribute, range.max)!, step: toDisplay(attribute, range.step)! };
-    this._unit = attribute && PERCENT_SCALE[attribute] ? ' %' : '';
+    this._unit = attribute && PERCENT_SCALE[attribute] ? `${blankBeforePercent(languageOf(this._hass))}%` : '';
     this._form.hass = this._hass;
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;

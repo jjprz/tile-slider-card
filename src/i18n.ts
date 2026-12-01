@@ -55,3 +55,8 @@ export function t(hass: HomeAssistant | undefined, key: string): string {
   }
   return ownString(hass, key) ?? key;
 }
+
+/** Space before the percent sign, with the same rule as Home Assistant (blank_before_percent.ts). */
+export function blankBeforePercent(language: string): string {
+  return ['cs', 'de', 'fi', 'fr', 'sk', 'sv'].includes(language.split('-')[0]) ? '\u00A0' : '';
+}

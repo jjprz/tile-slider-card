@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Space before the percent sign only in the languages that use it, with the same rule as Home Assistant (`0%` in English, `0 %` in French).
+
 ## 1.3.0
 
 - New `slider.entity` option ("Value entity" in the editor): take the value from another entity, e.g. a plug that shows the power of its sensor while on, with the plug's own state, icon and actions.

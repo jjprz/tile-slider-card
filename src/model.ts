@@ -1,5 +1,5 @@
 import { TIMESTAMP_CONTENTS, TIMESTAMP_STATE_DOMAINS, UNAVAILABLE_STATES, domainOf } from './const';
-import { languageOf } from './i18n';
+import { blankBeforePercent, languageOf } from './i18n';
 import { HassEntity, HomeAssistant, SliderInfo, TileSliderCardConfig } from './types';
 
 export const num = (value: any, fallback?: number): number | undefined => {
@@ -296,6 +296,6 @@ export function formatSliderValue(
     // Fall back below.
   }
   const percent = attribute === 'brightness' ? value / 2.55 : attribute === 'volume_level' ? value * 100 : undefined;
-  if (percent !== undefined) return `${Math.round(percent)}%`;
+  if (percent !== undefined) return `${Math.round(percent)}${blankBeforePercent(languageOf(hass))}%`;
   return new Intl.NumberFormat(languageOf(hass), { maximumFractionDigits: stepPrecision(readSliderInfo(config, entity)?.step ?? 1) }).format(rounded);
 }
