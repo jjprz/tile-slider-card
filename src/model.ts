@@ -279,7 +279,7 @@ export function entityPictureUrl(hass: HomeAssistant | undefined, entity: HassEn
   return hass?.hassUrl ? hass.hassUrl(raw) : raw;
 }
 
-/** Slider value as text, in the user's language and with its unit. */
+/** Slider value as text, written by Home Assistant itself (language, unit and spacing as everywhere else). */
 export function formatSliderValue(
   hass: HomeAssistant | undefined,
   config: TileSliderCardConfig | undefined,
@@ -287,22 +287,15 @@ export function formatSliderValue(
   attribute: string,
   value: number
 ): string {
-  const language = languageOf(hass);
-  const percent = (ratio: number) => {
-    try {
-      return new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 }).format(ratio);
-    } catch (_err) {
-      return `${Math.round(ratio * 100)}%`;
-    }
-  };
-  if (attribute === 'brightness') return percent(value / 255);
-  if (attribute === 'volume_level') return percent(value);
   const rounded = Number(value.toFixed(stepPrecision(readSliderInfo(config, entity)?.step ?? 1)));
   try {
     if (attribute === 'state' && hass?.formatEntityState) return hass.formatEntityState(entity, String(rounded));
-    if (attribute !== 'state' && hass?.formatEntityAttributeValue) return hass.formatEntityAttributeValue(entity, attribute, rounded);
+    // Home Assistant shows brightness and volume in percent.
+    if (attribute !== 'state' && hass?.formatEntityAttributeValue) return hass.formatEntityAttributeValue(entity, attribute, value);
   } catch (_err) {
-    // Fall back to a plain number below.
+    // Fall back below.
   }
-  return String(rounded);
+  const percent = attribute === 'brightness' ? value / 2.55 : attribute === 'volume_level' ? value * 100 : undefined;
+  if (percent !== undefined) return `${Math.round(percent)}%`;
+  return new Intl.NumberFormat(languageOf(hass), { maximumFractionDigits: stepPrecision(readSliderInfo(config, entity)?.step ?? 1) }).format(rounded);
 }

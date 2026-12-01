@@ -327,7 +327,9 @@ export class TileSliderCard extends HTMLElement {
   private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity) {
     const el = this._els;
     if (!el) return;
-    const editing = this._drag !== undefined;
+    // While sliding, and after letting go until Home Assistant confirms the new value,
+    // the state line shows that value: otherwise it would show the old one for a few seconds.
+    const editing = this._drag !== undefined || (this._pending !== undefined && values === this._pending.values);
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
     setStyle(el.fill, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
     setStyle(el.fill, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
@@ -342,7 +344,6 @@ export class TileSliderCard extends HTMLElement {
       setAttr(el.background, 'aria-valuenow', String(values[values.length - 1]));
       setAttr(el.background, 'aria-valuetext', this._text);
     }
-    // While sliding, the state line shows the new value, like the built-in slider features.
     const label = editing ? this._text : '';
     if (el.label.textContent !== label) el.label.textContent = label;
     setProp(el.label, 'hidden', !editing);
