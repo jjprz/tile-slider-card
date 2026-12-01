@@ -98,3 +98,64 @@ test('every language has every text, and Home Assistant texts are preferred', ()
   assert.equal(m.t({ locale: { language: 'zh-Hant' } }, 'step'), '間距');
   assert.equal(m.t({ locale: { language: 'xx' } }, 'step'), 'Step');
 });
+
+test('service calls, custom action and climate range', () => {
+  const light = e('light.a', 'on', { brightness: 10 });
+  assert.deepEqual(m.serviceCall({}, light, 'brightness', [127.5]), ['light', 'turn_on', { entity_id: 'light.a', brightness: 128 }]);
+  assert.deepEqual(m.serviceCall({ slider: { service: 'script.x', service_data: { v: '{{ value }}' } } }, light, 'brightness', [9]), [
+    'script', 'x', { entity_id: 'light.a', v: 9 },
+  ]);
+  assert.deepEqual(m.serviceCall({ slider: { service: 'script.x', service_data: { entity_id: 'light.b' } } }, light, 'brightness', [9]), [
+    'script', 'x', { entity_id: 'light.b' },
+  ]);
+  assert.deepEqual(m.serviceCall({}, e('climate.a', 'heat_cool'), 'temperature', [19, 24]), [
+    'climate', 'set_temperature', { entity_id: 'climate.a', target_temp_low: 19, target_temp_high: 24 },
+  ]);
+  assert.equal(m.serviceCall({}, e('sensor.a', '3'), 'state', [4]), undefined);
+});
+
+test('range ends never cross', () => {
+  const s = { min: 10, max: 30, step: 0.5 };
+  assert.deepEqual(m.moveThumb([19, 24], 0, 26, s), [23.5, 24]);
+  assert.deepEqual(m.moveThumb([19, 24], 1, 5, s), [19, 19.5]);
+  assert.deepEqual(m.moveThumb([50], 0, 99, { min: 0, max: 100, step: 1 }), [99]);
+});
+
+test('actions: icon default and old call-service', () => {
+  assert.equal(m.hasIconAction({ entity: 'cover.a' }), false);
+  assert.equal(m.hasIconAction({ entity: 'light.a' }), true);
+  const cfg = m.actionEventConfig({ entity: 'light.a', hold_action: { action: 'call-service', service: 'light.toggle', service_data: { a: 1 } } }, 'tile');
+  assert.deepEqual(cfg.hold_action, { action: 'perform-action', perform_action: 'light.toggle', data: { a: 1 } });
+  assert.deepEqual(cfg.tap_action, { action: 'more-info' });
+});
+
+test('legacy state content is still shown', () => {
+  assert.deepEqual(m.stateContent({ attributes: [{ attribute: 'brightness' }], state_content: [] }), ['state', 'brightness']);
+  assert.equal(m.stateContent({}), undefined);
+});
+
+test('editor: opening and saving keeps the configuration', () => {
+  const termo = e('water_heater.termo', 'off', { temperature: 50, current_temperature: 48, min_temp: 30, max_temp: 75 });
+  const configs = [
+    [{ type: 'custom:tile-slider-card', entity: 'light.a' }, e('light.a', 'on', { brightness: 3 })],
+    [{ type: 'custom:tile-slider-card', entity: 'sensor.p', slider: { min: 0, max: 80 } }, e('sensor.p', '12', { unit_of_measurement: 'W' })],
+    [{ type: 'custom:tile-slider-card', entity: 'water_heater.termo', hide_state: true, state_content: ['current_temperature'], slider: { attribute: 'current_temperature', min: 25 } }, termo],
+    [{ type: 'custom:tile-slider-card', entity: 'light.a', vertical: true, slider: { enabled: false } }, e('light.a', 'off')],
+    [{ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { controllable: false, attribute: 'current_tilt_position' } }, e('cover.a', 'open', { current_position: 3, current_tilt_position: 9 })],
+  ];
+  for (const [config, entity] of configs) {
+    assert.deepEqual(m.configFromEditorData(m.editorData(config, entity), entity), config, config.entity);
+  }
+});
+
+test('editor: brightness limits in percent, legacy options removed', () => {
+  const light = e('light.a', 'on', { brightness: 3 });
+  const data = m.editorData({ type: 'x', entity: 'light.a', slider: { max: 204 } }, light);
+  assert.equal(data.slider.max, 80);
+  assert.deepEqual(m.configFromEditorData({ ...data, slider: { ...data.slider, max: 50 } }, light).slider, { max: 127.5 });
+  const legacy = m.configFromEditorData(
+    m.editorData({ type: 'x', entity: 'light.a', state: { show: true }, features_position: 'inline', slider: { controllable: true }, icon_action: { action: 'toggle' } }, light),
+    light
+  );
+  assert.deepEqual(legacy, { type: 'x', entity: 'light.a', icon_tap_action: { action: 'toggle' } });
+});

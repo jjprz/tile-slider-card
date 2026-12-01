@@ -1,0 +1,180 @@
+import { OPTIONAL_ACTION_KEYS, defaultIconAction, domainOf } from './const';
+import { SliderEditorData } from './editor-config';
+import { ownString, t } from './i18n';
+import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
+import { HassEntity, HomeAssistant, TileSliderCardEditorData } from './types';
+
+const ICON_TEXT = 'M4,9H20V11H4V9M4,13H14V15H4V13Z';
+const ICON_GESTURE =
+  'M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z';
+export const ICON_FEATURES = 'M19,5V19H5V5H19M21,3H3V21H21V3M17,17H7V15H17V17M17,13H7V11H17V13M17,9H7V7H17V9Z';
+const ICON_SLIDER =
+  'M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z';
+
+function attributeLabel(hass: HomeAssistant | undefined, entity: HassEntity, attribute: string) {
+  if (attribute === 'state') return t(hass, 'state');
+  return hass?.formatEntityAttributeName?.(entity, attribute) || attribute.replace(/_/g, ' ');
+}
+
+/** Values the slider can use: the default one first, then the state and the numeric attributes. */
+function sliderValueOptions(hass: HomeAssistant | undefined, entity?: HassEntity) {
+  if (!entity) return [];
+  const fallback = defaultSliderAttribute(entity);
+  const domain = domainOf(entity.entity_id);
+  const list: string[] = [];
+  if (fallback) list.push(fallback);
+  if (num(entity.state) !== undefined || ['number', 'input_number'].includes(domain)) list.push('state');
+  Object.keys(entity.attributes || {})
+    .filter((attr) => typeof entity.attributes[attr] === 'number' && Number.isFinite(entity.attributes[attr]))
+    .sort((a, b) => a.localeCompare(b))
+    .forEach((attr) => list.push(attr));
+  return [...new Set(list)].map((value) => ({ value, label: attributeLabel(hass, entity, value) }));
+}
+
+/** Actions that exist in this Home Assistant, with their translated names. */
+function serviceOptions(hass: HomeAssistant | undefined) {
+  const services = (hass as any)?.services || {};
+  const options: { value: string; label: string }[] = [];
+  for (const [domain, list] of Object.entries<Record<string, any>>(services)) {
+    for (const service of Object.keys(list || {})) {
+      const value = `${domain}.${service}`;
+      const key = `component.${domain}.services.${service}.name`;
+      const name = hass?.localize?.(key);
+      options.push({ value, label: name && name !== key ? `${name} (${value})` : value });
+    }
+  }
+  return options.sort((a, b) => a.value.localeCompare(b.value));
+}
+
+export function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | undefined, data: TileSliderCardEditorData) {
+  const ui = (data.slider || {}) as SliderEditorData;
+  // Sensors are read-only; anything else can slide (with a custom action if needed).
+  const slidable = !!entity && domainOf(entity.entity_id) !== 'sensor';
+  const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
+
+  return [
+    { name: 'entity', selector: { entity: {} } },
+    {
+      name: 'content',
+      type: 'expandable',
+      flatten: true,
+      iconPath: ICON_TEXT,
+      schema: [
+        { name: 'name', selector: { entity_name: {} }, context: { entity: 'entity' } },
+        {
+          name: '',
+          type: 'grid',
+          schema: [
+            { name: 'icon', selector: { icon: {} }, context: { icon_entity: 'entity' } },
+            { name: 'color', selector: { ui_color: { default_color: 'state', include_state: true } } },
+            { name: 'show_entity_picture', selector: { boolean: {} } },
+            { name: 'hide_state', selector: { boolean: {} } },
+          ],
+        },
+        {
+          name: 'state_content',
+          selector: { ui_state_content: { allow_context: true } },
+          context: { filter_entity: 'entity' },
+        },
+        ...(showTimeFormat ? [{ name: 'time_format', selector: { ui_time_format: {} } }] : []),
+        {
+          name: '',
+          type: 'grid',
+          schema: [
+            ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
+          ],
+        },
+        {
+          name: 'content_layout',
+          required: true,
+          selector: {
+            select: {
+              mode: 'box',
+              options: ['horizontal', 'vertical'].map((value) => ({
+                label: t(hass, value),
+                value,
+                image: {
+                  src: `/static/images/form/tile_content_layout_${value}.svg`,
+                  src_dark: `/static/images/form/tile_content_layout_${value}_dark.svg`,
+                  flip_rtl: true,
+                },
+              })),
+            },
+          },
+        },
+      ],
+    },
+    {
+      name: 'interactions',
+      type: 'expandable',
+      flatten: true,
+      iconPath: ICON_GESTURE,
+      schema: [
+        { name: 'tap_action', selector: { ui_action: { default_action: 'more-info' } }, context: { entity_id: 'entity' } },
+        { name: '', type: 'divider' },
+        {
+          name: 'icon_tap_action',
+          selector: { ui_action: { default_action: defaultIconAction(data.entity) } },
+          context: { entity_id: 'entity' },
+        },
+        {
+          name: '',
+          type: 'optional_actions',
+          flatten: true,
+          schema: OPTIONAL_ACTION_KEYS.map((name) => ({
+            name,
+            selector: { ui_action: { default_action: 'none' } },
+            context: { entity_id: 'entity' },
+          })),
+        },
+      ],
+    },
+    {
+      name: 'slider',
+      type: 'expandable',
+      iconPath: ICON_SLIDER,
+      schema: [
+        {
+          name: 'mode',
+          label_key: 'slider_mode',
+          selector: {
+            select: {
+              mode: 'dropdown',
+              options: (slidable ? ['slide', 'show', 'hidden'] : ['show', 'hidden']).map((value) => ({
+                value,
+                label: ownString(hass, `mode_${value}`) || value,
+              })),
+            },
+          },
+        },
+        ...(ui.mode === 'hidden'
+          ? []
+          : [
+              { name: 'value', label_key: 'value_source', selector: { select: { mode: 'dropdown', options: sliderValueOptions(hass, entity) } } },
+              {
+                name: '',
+                type: 'grid',
+                column_min_width: '100px',
+                schema: [
+                  { name: 'min', selector: { number: { mode: 'box', step: 'any' } } },
+                  { name: 'max', selector: { number: { mode: 'box', step: 'any' } } },
+                  { name: 'step', selector: { number: { mode: 'box', step: 'any', min: 0 } } },
+                ],
+              },
+              ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
+                ? []
+                : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),
+              ...(ui.mode === 'slide' && data.content_layout === 'vertical'
+                ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }]
+                : []),
+              ...(ui.mode === 'slide'
+                ? [
+                    { name: 'service', selector: { select: { mode: 'dropdown', custom_value: true, options: serviceOptions(hass) } } },
+                    ...(ui.service ? [{ name: 'service_data', selector: { object: {} } }] : []),
+                  ]
+                : []),
+            ]),
+      ],
+    },
+  ];
+}

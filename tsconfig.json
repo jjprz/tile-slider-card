@@ -2,14 +2,16 @@
   "compilerOptions": {
     "target": "ES2020",
     "module": "ES2020",
-    "strict": false,
+    "strict": true,
     "useDefineForClassFields": false,
     "skipLibCheck": true,
     "outDir": "dist",
     "rootDir": "src",
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "include": [
     "src/**/*.ts"

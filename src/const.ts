@@ -1,0 +1,24 @@
+export const HOLD_DELAY = 500;
+export const DOUBLE_TAP_DELAY = 250;
+export const DRAG_THRESHOLD = 6;
+export const PENDING_TIMEOUT = 5000;
+export const KEYBOARD_COMMIT_DELAY = 600;
+
+export const OPTIONAL_ACTION_KEYS = ['hold_action', 'icon_hold_action', 'double_tap_action', 'icon_double_tap_action'] as const;
+
+// Same lists Home Assistant's frontend uses for the tile card.
+const DOMAINS_TOGGLE = new Set(['fan', 'input_boolean', 'light', 'switch', 'group', 'automation', 'humidifier', 'valve']);
+export const TIMESTAMP_STATE_DOMAINS = new Set([
+  'ai_task', 'button', 'conversation', 'event', 'image', 'infrared', 'input_button', 'notify',
+  'radio_frequency', 'scene', 'stt', 'tag', 'tts', 'wake_word', 'datetime',
+]);
+export const TIMESTAMP_CONTENTS = ['last_updated', 'last_changed', 'last_triggered'];
+export const UNAVAILABLE_STATES = ['unavailable', 'unknown'];
+
+export const domainOf = (entityId?: string) => (entityId || '').split('.')[0];
+
+export function defaultIconAction(entityId?: string): string {
+  if (!entityId) return 'more-info';
+  const domain = domainOf(entityId);
+  return DOMAINS_TOGGLE.has(domain) || ['button', 'input_button', 'scene'].includes(domain) ? 'toggle' : 'none';
+}

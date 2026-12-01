@@ -1,0 +1,108 @@
+import { OPTIONAL_ACTION_KEYS, domainOf } from './const';
+import { VALUE_SERVICES, defaultSliderAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
+import { HassEntity, SliderConfig, TileSliderCardConfig, TileSliderCardEditorData } from './types';
+
+// Values shown in percent in the editor and on the card, stored in the entity's own unit.
+export const PERCENT_SCALE: Record<string, number> = { brightness: 100 / 255, volume_level: 100 };
+
+export function toDisplay(attribute: string | undefined, value: number | undefined) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : undefined;
+  if (value === undefined || !scale) return value;
+  return Math.round(value * scale * 100) / 100;
+}
+
+export function fromDisplay(attribute: string | undefined, value: number | undefined) {
+  const scale = attribute ? PERCENT_SCALE[attribute] : undefined;
+  if (value === undefined || !scale) return value;
+  return Number((value / scale).toFixed(4));
+}
+
+export function canWrite(entity: HassEntity | undefined, attribute: string | undefined, service?: string) {
+  if (!entity || !attribute || domainOf(entity.entity_id) === 'sensor') return false;
+  return !!service || !!VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), 0);
+}
+
+export type SliderEditorData = {
+  mode?: 'slide' | 'show' | 'hidden';
+  value?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  hide_when_off?: boolean;
+  vertical?: boolean;
+  service?: string;
+  service_data?: Record<string, any>;
+};
+
+/** Form data shown by the editor for a card configuration. */
+export function editorData(config: TileSliderCardConfig, entity: HassEntity | undefined): TileSliderCardEditorData {
+  const cfg = config.slider || {};
+  const value = entity ? sliderAttribute({ ...config, slider: { ...cfg, enabled: true } }, entity) : undefined;
+  const slider: SliderEditorData = {
+    mode: cfg.enabled === false ? 'hidden' : cfg.controllable === false || !canWrite(entity, value, cfg.service) ? 'show' : 'slide',
+    value,
+    min: toDisplay(value, num(cfg.min)),
+    max: toDisplay(value, num(cfg.max)),
+    step: toDisplay(value, num(cfg.step)),
+    hide_when_off: config.hide_slider_when_off === true,
+    vertical: cfg.vertical === true,
+    service: cfg.service,
+    service_data: cfg.service_data,
+  };
+  const data: TileSliderCardEditorData = { ...config, slider: slider as any, content_layout: config.vertical ? 'vertical' : 'horizontal' };
+  if (config.state?.show === false && data.hide_state === undefined) data.hide_state = true;
+  if (!data.icon_tap_action && config.icon_action) data.icon_tap_action = config.icon_action;
+  return data;
+}
+
+
+/** Card configuration saved from the form data, as clean as the built-in tile card YAML. */
+export function configFromEditorData(data: TileSliderCardEditorData, entity: HassEntity | undefined): TileSliderCardConfig {
+  const { content_layout: layout, ...config } = { ...data } as TileSliderCardEditorData;
+
+  if (layout === 'vertical') config.vertical = true;
+  else delete config.vertical;
+
+  // Same clean YAML as the built-in tile card: no legacy keys and no empty or default values.
+  delete config.state;
+  delete config.icon_action;
+  delete config.features_position;
+  if (!config.state_content || (Array.isArray(config.state_content) && !config.state_content.length)) {
+    delete config.state_content;
+  }
+  if (config.hide_state) delete config.hide_state_when_off;
+  if (!stateContentHasTimestamp(entity, config.state_content)) delete config.time_format;
+  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off'] as const) {
+    if (!config[key]) delete config[key];
+  }
+  for (const key of OPTIONAL_ACTION_KEYS) {
+    if (!config[key]?.action) delete config[key];
+  }
+
+  const ui = (config.slider || {}) as SliderEditorData;
+  const slider: SliderConfig = {};
+  const value = ui.value;
+  const fallback = defaultSliderAttribute(entity);
+  const writable = canWrite(entity, value, ui.service);
+  if (ui.mode === 'hidden') slider.enabled = false;
+  else if (ui.mode === 'show' && writable) slider.controllable = false;
+  if (value && value !== fallback) {
+    if (value === 'state') slider.value_source = 'state';
+    else slider.attribute = value;
+  }
+  for (const key of ['min', 'max', 'step'] as const) {
+    const n = fromDisplay(value, num(ui[key]));
+    if (n !== undefined) slider[key] = n;
+  }
+  if (ui.vertical && config.vertical && ui.mode === 'slide') slider.vertical = true;
+  if (ui.service && ui.mode === 'slide') {
+    slider.service = ui.service;
+    if (ui.service_data && Object.keys(ui.service_data).length) slider.service_data = ui.service_data;
+  }
+  if (ui.hide_when_off) config.hide_slider_when_off = true;
+  else delete config.hide_slider_when_off;
+  if (Object.keys(slider).length) config.slider = slider;
+  else delete config.slider;
+  return config;
+}
+

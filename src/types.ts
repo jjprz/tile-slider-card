@@ -1,0 +1,93 @@
+export type HassEntity = {
+  entity_id: string;
+  state: string;
+  attributes: Record<string, any>;
+};
+
+export type EntityNameItem =
+  | string
+  | { type: 'text'; text: string }
+  | { type: 'entity' | 'device' | 'area' | 'floor' };
+
+export type EntityNameConfig = string | EntityNameItem | EntityNameItem[];
+
+export type HomeAssistant = {
+  states: Record<string, HassEntity>;
+  entities?: Record<string, any>;
+  devices?: Record<string, any>;
+  areas?: Record<string, any>;
+  locale?: { language: string };
+  language?: string;
+  callService: (domain: string, service: string, data?: Record<string, any>) => Promise<any>;
+  localize?: (key: string, ...args: any[]) => string;
+  formatEntityState?: (stateObj: HassEntity, state?: string) => string;
+  formatEntityName?: (stateObj: HassEntity, name: EntityNameConfig | undefined, options?: any) => string;
+  formatEntityAttributeName?: (stateObj: HassEntity, attribute: string) => string;
+  formatEntityAttributeValue?: (stateObj: HassEntity, attribute: string, value?: any) => string;
+  hassUrl?: (path: string) => string;
+};
+
+export type AttributeConfig = string | { attribute: string };
+
+export type SliderValueSource = 'state' | 'attribute';
+
+export type SliderConfig = {
+  enabled?: boolean;
+  controllable?: boolean;
+  value_source?: SliderValueSource;
+  attribute?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  service?: string;
+  service_data?: Record<string, any>;
+  vertical?: boolean;
+};
+
+export type ActionConfig = {
+  action?: string;
+  service?: string;
+  service_data?: Record<string, any>;
+  perform_action?: string;
+  data?: Record<string, any>;
+  [key: string]: any;
+};
+
+export type TileSliderCardConfig = {
+  type: string;
+  entity?: string;
+  name?: EntityNameConfig;
+  icon?: string;
+  color?: string;
+  show_entity_picture?: boolean;
+  hide_state?: boolean;
+  hide_state_when_off?: boolean;
+  hide_slider_when_off?: boolean;
+  vertical?: boolean;
+  state_content?: string | string[];
+  time_format?: string;
+  slider?: SliderConfig;
+  features?: Record<string, any>[];
+  tap_action?: ActionConfig;
+  hold_action?: ActionConfig;
+  double_tap_action?: ActionConfig;
+  icon_tap_action?: ActionConfig;
+  icon_hold_action?: ActionConfig;
+  icon_double_tap_action?: ActionConfig;
+  // Options of older versions, still read for backwards compatibility.
+  state?: { show?: boolean };
+  icon_action?: ActionConfig;
+  features_position?: string;
+  display_attribute?: string;
+  display_attribute_2?: string;
+  display_attribute_3?: string;
+  attributes?: AttributeConfig[] | AttributeConfig;
+};
+
+export type TileSliderCardEditorData = TileSliderCardConfig & { content_layout?: 'horizontal' | 'vertical' };
+
+export type HassAction = 'tap' | 'hold' | 'double_tap';
+export type ActionSurface = 'tile' | 'icon';
+
+/** values: one value, or [low, high] for a climate with a target range. */
+export type SliderInfo = { attribute: string; value: number; values: number[]; min: number; max: number; step: number };

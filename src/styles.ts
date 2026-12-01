@@ -1,0 +1,225 @@
+export const STYLES = `
+  :host {
+    display: block;
+    height: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ha-card {
+    --tile-color: var(--state-inactive-color);
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    height: 100%;
+    min-height: var(--row-height, 56px);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  ha-card.active {
+    --tile-color: var(--state-icon-color);
+  }
+  ha-card.vertical {
+    min-height: calc(var(--row-height, 56px) * 2 + var(--row-gap, 8px));
+  }
+  ha-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    position: relative;
+    flex: 1;
+    min-height: calc(var(--row-height, 56px) - 2 * var(--ha-card-border-width, 1px));
+  }
+  hui-card-features {
+    --feature-color: var(--tile-color);
+    padding: 0 var(--ha-space-3, 12px) var(--ha-space-3, 12px) var(--ha-space-3, 12px);
+    box-sizing: border-box;
+    margin: 0 calc(-1 * var(--ha-card-border-width, 1px)) calc(-1 * var(--ha-card-border-width, 1px));
+    width: auto;
+  }
+  .fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: calc(var(--slider-start, 0) * 100%);
+    inset-inline-end: calc((1 - var(--slider-end, 0)) * 100%);
+    background-color: var(--tile-color);
+    opacity: var(--tile-slider-fill-opacity, 0.2);
+    transition: inset-inline-start 300ms ease-in-out, inset-inline-end 300ms ease-in-out, background-color 180ms ease-in-out;
+    pointer-events: none;
+  }
+  ha-card.vertical-slider .fill {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    top: calc((1 - var(--slider-end, 0)) * 100%);
+    bottom: calc(var(--slider-start, 0) * 100%);
+    transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
+  }
+  ha-card:not(.has-slider) .fill,
+  ha-card.no-slider-color .fill {
+    display: none;
+  }
+  ha-card.dragging .fill {
+    transition: none;
+  }
+  .background {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+  ha-card.controllable .background {
+    touch-action: pan-y;
+  }
+  ha-card.controllable.vertical-slider .background {
+    touch-action: pan-x;
+  }
+  .background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--tile-color);
+    opacity: 0;
+    transition: opacity 180ms ease-in-out;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .background:hover::after {
+      opacity: 0.04;
+    }
+  }
+  :host([pressed]) .background::after {
+    opacity: 0.12;
+  }
+  .background:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--tile-color);
+    border-radius: inherit;
+  }
+  .container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: calc(100% + 2 * var(--ha-card-border-width, 1px));
+    margin: calc(-1 * var(--ha-card-border-width, 1px));
+    padding: 0 10px;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  ha-card.has-features .container {
+    height: calc(100% + var(--ha-card-border-width, 1px));
+    margin-bottom: 0;
+  }
+  ha-card.vertical .container {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 10px var(--ha-space-2, 8px);
+  }
+  /* Same fixed info height as the built-in tile card in a sections grid */
+  ha-card.vertical.fixed-info-height .container {
+    gap: 2px;
+    --_tile-info-fixed-gap: 2px;
+    --_tile-info-fixed-primary-min-height: var(--ha-space-8);
+    --_tile-info-fixed-min-height: var(--ha-space-12);
+  }
+  ha-tile-icon {
+    --tile-icon-color: var(--tile-color);
+    position: relative;
+    flex: none;
+    padding: 6px;
+    margin: -6px;
+  }
+  ha-tile-icon[interactive] {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  ha-tile-icon.image {
+    --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius));
+  }
+  ha-tile-icon.image[data-domain="update"] {
+    --tile-icon-border-radius: var(--ha-border-radius-square);
+  }
+  ha-tile-icon.image[data-domain="media_player"] {
+    --tile-icon-border-radius: min(var(--ha-tile-icon-border-radius, var(--ha-border-radius-sm)), var(--ha-border-radius-sm));
+  }
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="pending"],
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="arming"],
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"],
+  ha-tile-icon[data-domain="lock"][data-state="jammed"] {
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  ha-tile-icon:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--tile-color);
+  }
+  ha-tile-badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    inset-inline-end: 3px;
+    inset-inline-start: initial;
+    --tile-badge-background-color: var(--orange-color);
+  }
+  ha-tile-info {
+    flex: 1;
+    min-width: 0;
+  }
+  ha-card.vertical ha-tile-info {
+    width: 100%;
+    flex: none;
+  }
+  ha-tile-info:not(:defined) {
+    display: flex;
+    flex-direction: column;
+  }
+  .primary,
+  .secondary {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  ha-tile-info:not(:defined) .primary {
+    font-size: var(--ha-font-size-m, 14px);
+    font-weight: var(--ha-font-weight-medium, 500);
+    line-height: var(--ha-line-height-normal, 20px);
+    color: var(--primary-text-color);
+  }
+  ha-tile-info:not(:defined) .secondary {
+    font-size: var(--ha-font-size-s, 12px);
+    line-height: var(--ha-line-height-condensed, 16px);
+    color: var(--primary-text-color);
+  }
+  .slider-value {
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  ha-card.warning {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    color: var(--primary-text-color);
+  }
+  ha-card.warning ha-icon {
+    color: var(--warning-color);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill,
+    .background::after {
+      transition: none;
+    }
+  }
+`;

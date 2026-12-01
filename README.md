@@ -157,6 +157,19 @@ npm run build   # writes dist/tile-slider-card.js
 npm test        # unit tests
 ```
 
+Code in `src/`:
+
+| File | What it does |
+| --- | --- |
+| `tile-slider-card.ts` | Entry point: registers the card and the editor. |
+| `card.ts` | The card: rendering, gestures and keyboard. |
+| `model.ts` | Slider values, ranges and the actions that change them (no DOM). |
+| `actions.ts` | Tap, hold and double tap actions (no DOM). |
+| `colors.ts` | Active state and colors, as in Home Assistant's frontend. |
+| `editor.ts`, `editor-schema.ts`, `editor-config.ts` | Visual editor, its form and the conversion between the form and the YAML. |
+| `i18n.ts`, `strings.json` | Translations: Home Assistant's own texts first, then this card's. |
+| `dom.ts`, `styles.ts`, `const.ts`, `types.ts` | Helpers, styles, constants and types. |
+
 `tools/compare-with-tile.py` renders this card next to the built-in tile card in a real Home Assistant and fails if size, colors, positions or texts differ:
 
 ```bash

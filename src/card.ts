@@ -1,0 +1,597 @@
+import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
+import { stateActive, tileColor } from './colors';
+import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
+import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
+import { languageOf, ownString } from './i18n';
+import {
+  entityPictureUrl,
+  formatSliderValue,
+  moveThumb,
+  readSliderInfo,
+  serviceCall,
+  showState,
+  sliderControllable,
+  stateContent,
+} from './model';
+import { ActionSurface, HassAction, HassEntity, HomeAssistant, SliderInfo, TileSliderCardConfig } from './types';
+
+type Gesture = {
+  pointerId: number;
+  surface: ActionSurface;
+  startX: number;
+  startY: number;
+  startValues?: number[];
+  size: number;
+  vertical: boolean;
+  rtl: boolean;
+  thumb: number;
+  dragging: boolean;
+  held: boolean;
+  holdTimer?: number;
+};
+
+export class TileSliderCard extends HTMLElement {
+  private _hass?: HomeAssistant;
+  private _config?: TileSliderCardConfig;
+  private _root: ShadowRoot;
+  private _structure?: string;
+  private _lastEntity?: HassEntity;
+  private _lastLanguage?: string;
+  private _renderQueued = false;
+
+  private _els?: Record<string, any>;
+  private _text = '';
+  private _textKey?: string;
+  private _gesture?: Gesture;
+  private _drag?: number[];
+  private _pending?: { values: number[]; until: number };
+  private _pendingTimer?: number;
+  private _tapTimer?: number;
+  private _tapSurface?: ActionSurface;
+  private _keyTimer?: number;
+
+  constructor() {
+    super();
+    this._root = this.attachShadow({ mode: 'open' });
+  }
+
+  static getStubConfig(hass?: HomeAssistant) {
+    const ids = Object.keys(hass?.states || {});
+    const entity = ['light.', 'cover.', 'fan.', 'climate.', 'media_player.', 'input_number.', 'number.']
+      .map((prefix) => ids.find((id) => id.startsWith(prefix)))
+      .find(Boolean);
+    return { type: 'custom:tile-slider-card', ...(entity ? { entity } : {}) };
+  }
+
+  static async getConfigElement() {
+    await loadTileElements();
+    // Loads the built-in tile editor, which brings the features editor with it.
+    await (customElements.get('hui-tile-card') as any)?.getConfigElement?.();
+    return document.createElement('tile-slider-card-editor');
+  }
+
+  setConfig(config: TileSliderCardConfig) {
+    if (!config) throw new Error('Invalid configuration');
+    // Same error as the built-in tile card: Home Assistant shows it as a configuration error.
+    if (!config.entity) throw new Error('Specify an entity');
+    this._config = { ...config };
+    this._structure = undefined;
+    this._pending = undefined;
+    this.requestRender();
+  }
+
+  private _layout?: string;
+
+  get layout() {
+    return this._layout;
+  }
+
+  set layout(layout: string | undefined) {
+    this._layout = layout;
+    this.requestRender();
+  }
+
+  set hass(hass: HomeAssistant) {
+    const previous = this._hass;
+    this._hass = hass;
+    const entity = this._config?.entity ? hass.states[this._config.entity] : undefined;
+    if (
+      !previous ||
+      entity !== this._lastEntity ||
+      languageOf(hass) !== this._lastLanguage ||
+      previous.entities !== hass.entities ||
+      previous.devices !== hass.devices ||
+      previous.areas !== hass.areas ||
+      previous.localize !== hass.localize
+    ) {
+      this.requestRender();
+    }
+  }
+
+  connectedCallback() {
+    loadTileElements().then(() => {
+      this._structure = undefined;
+      this.requestRender();
+    });
+  }
+
+  disconnectedCallback() {
+    this.endGesture();
+    window.clearTimeout(this._tapTimer);
+    window.clearTimeout(this._keyTimer);
+    window.clearTimeout(this._pendingTimer);
+  }
+
+  getCardSize() {
+    return (this._config?.vertical ? 2 : 1) + (this._config?.features?.length || 0);
+  }
+
+  getGridOptions() {
+    const vertical = this._config?.vertical === true;
+    // Same as the built-in tile card.
+    const rows = (vertical ? 2 : 1) + (this._config?.features?.length || 0);
+    return { columns: 6, rows, min_columns: vertical ? 3 : 6, min_rows: rows };
+  }
+
+  private requestRender() {
+    if (this._renderQueued) return;
+    this._renderQueued = true;
+    requestAnimationFrame(() => {
+      this._renderQueued = false;
+      this.render();
+    });
+  }
+
+  /* ---------------------------- rendering ---------------------------- */
+
+  private get entity(): HassEntity | undefined {
+    return this._config?.entity && this._hass ? this._hass.states[this._config.entity] : undefined;
+  }
+
+  private render() {
+    if (!this._config || !this._hass) return;
+    const entity = this.entity;
+    this._lastEntity = entity;
+    this._lastLanguage = languageOf(this._hass);
+
+    if (!this._config.entity || !entity) {
+      this.renderWarning();
+      return;
+    }
+
+    const slider = readSliderInfo(this._config, entity);
+    const picture = this._config.show_entity_picture ? entityPictureUrl(this._hass, entity) : undefined;
+    const hasFeatures = !!this._config.features?.length;
+    const structure = JSON.stringify([entity.entity_id, !!picture, hasFeatures]);
+    if (structure !== this._structure) this.build(structure, !!picture, hasFeatures);
+    this.update(entity, slider, picture);
+  }
+
+  private renderWarning() {
+    this._structure = undefined;
+    this._els = undefined;
+    const hass = this._hass;
+    const text =
+      hass?.localize?.('ui.panel.lovelace.warning.entity_not_found', { entity: this._config?.entity || '[empty]' }) ||
+      `Entity not available: ${this._config?.entity}`;
+    // Same warning element as the built-in tile card.
+    this._root.innerHTML = '<hui-warning></hui-warning>';
+    this._root.querySelector('hui-warning')!.textContent = text;
+  }
+
+  private build(structure: string, hasPicture: boolean, hasFeatures: boolean) {
+    this._structure = structure;
+    this._root.innerHTML = `
+      ${sharedStyles(this._root)}
+      <ha-card>
+        <div class="main">
+          <div class="fill"></div>
+          <div class="background" tabindex="0" aria-labelledby="name"></div>
+          <div class="container">
+            <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
+            <ha-tile-info>
+              <span slot="primary" class="primary" id="name"></span>
+              <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
+            </ha-tile-info>
+          </div>
+        </div>
+        ${hasFeatures ? '<hui-card-features></hui-card-features>' : ''}
+      </ha-card>
+    `;
+    const q = (sel: string) => this._root.querySelector(sel) as any;
+    this._els = {
+      card: q('ha-card'),
+      fill: q('.fill'),
+      background: q('.background'),
+      icon: q('ha-tile-icon'),
+      stateIcon: q('ha-state-icon'),
+      primary: q('.primary'),
+      secondary: q('.secondary'),
+      stateDisplay: q('state-display'),
+      label: q('.slider-value'),
+      features: q('hui-card-features'),
+    };
+    this._textKey = undefined;
+    const background = this._els.background as HTMLElement;
+    const icon = this._els.icon as HTMLElement;
+    this.bindGestures(background, 'tile');
+    this.bindGestures(icon, 'icon');
+    background.addEventListener('keydown', (ev) => this.onKeyDown(ev));
+    icon.addEventListener('keydown', (ev) => {
+      if ((ev.key === 'Enter' || ev.key === ' ') && hasIconAction(this._config!)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!ev.repeat) this.fireAction('icon', 'tap');
+      }
+    });
+  }
+
+  private update(entity: HassEntity, slider: SliderInfo | null, picture: string | undefined) {
+    // Only what changed is written, so the browser has nothing to recalculate on most updates.
+    const hass = this._hass!;
+    const config = this._config!;
+    const el = this._els!;
+    const name = this.entityName(entity);
+    const controllable = sliderControllable(this._config, entity, slider);
+    const iconInteractive = hasIconAction(this._config!);
+    const vertical = this.verticalSlider();
+
+    const classes: Record<string, boolean> = {
+      active: stateActive(entity),
+      vertical: config.vertical === true,
+      'fixed-info-height': this._layout === 'grid' && (config as any).grid_options?.rows !== 'auto',
+      'has-slider': !!slider,
+      controllable,
+      'no-slider-color': config.hide_slider_when_off === true && entity.state === 'off',
+      'vertical-slider': vertical,
+      'has-features': !!config.features?.length,
+    };
+    for (const [cls, on] of Object.entries(classes)) {
+      if (el.card.classList.contains(cls) !== on) el.card.classList.toggle(cls, on);
+    }
+    setStyle(el.card, '--tile-color', tileColor(entity, config.color) || '');
+
+    setProp(el.icon, 'interactive', iconInteractive);
+    setAttr(el.icon, 'interactive', iconInteractive ? '' : null);
+    setProp(el.icon, 'accessibleLabel', `${name}: ${ownString(hass, 'icon_action')}`);
+    setProp(el.icon, 'imageUrl', picture);
+    if (el.icon.classList.contains('image') !== !!picture) el.icon.classList.toggle('image', !!picture);
+    setAttr(el.icon, 'data-domain', domainOf(entity.entity_id));
+    setAttr(el.icon, 'data-state', entity.state);
+    if (el.stateIcon) {
+      setProp(el.stateIcon, 'hass', hass);
+      setProp(el.stateIcon, 'stateObj', entity);
+      setProp(el.stateIcon, 'icon', config.icon);
+    }
+    this.updateBadge(el.icon, entity);
+
+    if (el.primary.textContent !== name) el.primary.textContent = name;
+    setProp(el.stateDisplay, 'hass', hass);
+    setProp(el.stateDisplay, 'stateObj', entity);
+    // Nothing configured: let state-display choose, like the built-in tile card (brightness, current temperature…).
+    setProp(el.stateDisplay, 'content', stateContent(this._config!) === undefined && showState(this._config!, entity) ? undefined : this.visibleContent(entity));
+    setProp(el.stateDisplay, 'timeFormat', config.time_format);
+    setProp(el.stateDisplay, 'name', name);
+
+    if (el.features) {
+      setProp(el.features, 'hass', hass);
+      if (el.features.context?.entity_id !== entity.entity_id) el.features.context = { entity_id: entity.entity_id };
+      setProp(el.features, 'features', config.features);
+      setProp(el.features, 'color', config.color);
+      setProp(el.features, 'position', 'bottom');
+    }
+
+    setAttr(el.background, 'role', controllable ? 'slider' : 'button');
+    setAttr(el.background, 'aria-orientation', controllable ? (vertical ? 'vertical' : 'horizontal') : null);
+    setAttr(el.background, 'aria-valuemin', controllable ? String(slider!.min) : null);
+    setAttr(el.background, 'aria-valuemax', controllable ? String(slider!.max) : null);
+    if (!controllable) {
+      setAttr(el.background, 'aria-valuenow', null);
+      setAttr(el.background, 'aria-valuetext', null);
+    }
+
+    if (this._drag === undefined) this.showValues(this.displayValues(slider), slider, entity);
+  }
+
+  private verticalSlider(): boolean {
+    return this._config?.vertical === true && this._config?.slider?.vertical === true;
+  }
+
+  private updateBadge(icon: HTMLElement, entity: HassEntity) {
+    let badge = icon.querySelector('ha-tile-badge');
+    const unavailable = entity.state === 'unavailable';
+    if (unavailable && !badge) {
+      badge = document.createElement('ha-tile-badge');
+      badge.innerHTML = '<ha-icon icon="mdi:exclamation-thick"></ha-icon>';
+      icon.appendChild(badge);
+    } else if (!unavailable && badge) {
+      badge.remove();
+    }
+  }
+
+  /** Values the slider shows: the ones being dragged, the ones just sent, or the entity's. */
+  private displayValues(slider: SliderInfo | null): number[] | undefined {
+    if (!slider) return undefined;
+    if (this._drag) return this._drag;
+    if (this._pending) {
+      const pending = this._pending.values;
+      const reached =
+        pending.length === slider.values.length &&
+        pending.every((v, i) => Math.abs(slider.values[i] - v) <= slider.step / 2 + 1e-9);
+      if (!reached && Date.now() < this._pending.until && pending.length === slider.values.length) return pending;
+      this._pending = undefined;
+    }
+    return slider.values;
+  }
+
+  private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity) {
+    const el = this._els;
+    if (!el) return;
+    const editing = this._drag !== undefined;
+    const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
+    setStyle(el.fill, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
+    setStyle(el.fill, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
+
+    // The text is only worked out when the value changes (number formatting is not free).
+    const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';
+    if (key !== this._textKey) {
+      this._textKey = key;
+      this._text = key ? values!.map((v) => formatSliderValue(this._hass, this._config, entity, slider!.attribute, v)).join(' – ') : '';
+    }
+    if (el.background.getAttribute('role') === 'slider' && values?.length) {
+      setAttr(el.background, 'aria-valuenow', String(values[values.length - 1]));
+      setAttr(el.background, 'aria-valuetext', this._text);
+    }
+    // While sliding, the state line shows the new value, like the built-in slider features.
+    const label = editing ? this._text : '';
+    if (el.label.textContent !== label) el.label.textContent = label;
+    setProp(el.label, 'hidden', !editing);
+    setProp(el.stateDisplay, 'hidden', editing);
+    setProp(el.secondary, 'hidden', !editing && this.visibleContent(entity).length === 0);
+  }
+
+  /* ----------------------------- helpers ----------------------------- */
+
+  private entityName(entity: HassEntity): string {
+    const configured = this._config?.name;
+    if (this._hass?.formatEntityName) return this._hass.formatEntityName(entity, configured);
+    if (typeof configured === 'string') return configured;
+    return entity.attributes.friendly_name || entity.entity_id;
+  }
+
+  /** Content of the state line. Hiding the state only removes the state itself, not the attributes chosen. */
+  private visibleContent(entity: HassEntity): string[] {
+    const content = stateContent(this._config!);
+    const items = content === undefined ? ['state'] : Array.isArray(content) ? content : [content];
+    const result = showState(this._config!, entity) ? items : items.filter((item) => item !== 'state');
+    // Same array when nothing changed, so state-display does not render again.
+    const key = result.join('\u0000');
+    if (key !== this._contentKey) {
+      this._contentKey = key;
+      this._content = result;
+    }
+    return this._content!;
+  }
+
+  private _contentKey?: string;
+  private _content?: string[];
+
+  private fireAction(surface: ActionSurface, action: HassAction) {
+    const config = this._config!;
+    if (!hasAction(surfaceActions(config, surface)[action])) return;
+    if (action === 'hold') navigator.vibrate?.(50);
+    this.dispatchEvent(
+      new CustomEvent('hass-action', { bubbles: true, composed: true, detail: { config: actionEventConfig(config, surface), action } })
+    );
+  }
+
+  /* ----------------------------- gestures ---------------------------- */
+
+  private bindGestures(element: HTMLElement, surface: ActionSurface) {
+    element.addEventListener('pointerdown', (ev) => this.onPointerDown(ev, surface, element));
+    element.addEventListener('pointermove', (ev) => this.onPointerMove(ev, element));
+    element.addEventListener('pointerup', (ev) => this.onPointerUp(ev, element));
+    element.addEventListener('pointercancel', (ev) => this.onPointerCancel(ev));
+    element.addEventListener('contextmenu', (ev) => {
+      if (this._gesture || hasAction(surfaceActions(this._config!, surface).hold)) ev.preventDefault();
+    });
+  }
+
+  private onPointerDown(ev: PointerEvent, surface: ActionSurface, element: HTMLElement) {
+    if (ev.button !== 0 || this._gesture) return;
+    if (surface === 'icon') {
+      if (!hasIconAction(this._config!)) return; // the tile below handles it
+      ev.stopPropagation();
+    }
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    const canSlide = surface === 'tile' && !!entity && sliderControllable(this._config, entity, slider);
+    const vertical = this.verticalSlider();
+    const rect = (this._root.querySelector('.main') as HTMLElement | null)?.getBoundingClientRect() || this.getBoundingClientRect();
+    const startValues = canSlide ? this.displayValues(slider) : undefined;
+    let thumb = startValues ? startValues.length - 1 : 0;
+    if (startValues && startValues.length > 1 && slider) {
+      // Range: move the end closest to where the card was touched.
+      const rtl = getComputedStyle(this).direction === 'rtl';
+      const pos = vertical
+        ? 1 - (ev.clientY - rect.top) / (rect.height || 1)
+        : rtl
+          ? 1 - (ev.clientX - rect.left) / (rect.width || 1)
+          : (ev.clientX - rect.left) / (rect.width || 1);
+      const ratios = startValues.map((v) => (v - slider.min) / (slider.max - slider.min));
+      thumb = Math.abs(pos - ratios[0]) < Math.abs(pos - ratios[1]) ? 0 : 1;
+    }
+    const gesture: Gesture = {
+      pointerId: ev.pointerId,
+      surface,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      size: (vertical ? rect.height : rect.width) || 1,
+      vertical,
+      rtl: getComputedStyle(this).direction === 'rtl',
+      thumb,
+      dragging: false,
+      held: false,
+      startValues,
+    };
+    // Mouse and pen are captured straight away; touch waits to know whether the user is scrolling.
+    if (ev.pointerType !== 'touch') element.setPointerCapture?.(ev.pointerId);
+    if (hasAction(surfaceActions(this._config!, surface).hold)) {
+      gesture.holdTimer = window.setTimeout(() => {
+        if (this._gesture !== gesture || gesture.dragging) return;
+        gesture.held = true;
+        this.fireAction(surface, 'hold');
+      }, HOLD_DELAY);
+    }
+    this._gesture = gesture;
+    this.toggleAttribute('pressed', true);
+  }
+
+  private onPointerMove(ev: PointerEvent, element: HTMLElement) {
+    const gesture = this._gesture;
+    if (!gesture || gesture.pointerId !== ev.pointerId || gesture.held) return;
+    const rtl = gesture.rtl;
+    const dx = ev.clientX - gesture.startX;
+    const dy = ev.clientY - gesture.startY;
+    const along = gesture.vertical ? -dy : rtl ? -dx : dx;
+    const across = gesture.vertical ? dx : dy;
+
+    if (!gesture.dragging) {
+      if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+      if (!gesture.startValues || Math.abs(across) > Math.abs(along)) {
+        // Scrolling, or nothing to slide: it is no longer a tap.
+        element.releasePointerCapture?.(ev.pointerId);
+        this.endGesture();
+        return;
+      }
+      gesture.dragging = true;
+      window.clearTimeout(gesture.holdTimer);
+      element.setPointerCapture?.(ev.pointerId);
+      this._root.querySelector('ha-card')?.classList.add('dragging');
+    }
+
+    ev.preventDefault();
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider || !gesture.startValues) return;
+    // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
+    const delta = (along / gesture.size) * (slider.max - slider.min);
+    this._drag = moveThumb(gesture.startValues, gesture.thumb, gesture.startValues[gesture.thumb] + delta, slider);
+    this.showValues(this._drag, slider, entity);
+  }
+
+  private onPointerUp(ev: PointerEvent, element: HTMLElement) {
+    const gesture = this._gesture;
+    if (!gesture || gesture.pointerId !== ev.pointerId) return;
+    if (gesture.surface === 'icon') ev.stopPropagation();
+    element.releasePointerCapture?.(ev.pointerId);
+
+    const values = this._drag;
+    this.endGesture();
+    if (gesture.dragging) {
+      if (values) this.commit(values);
+    } else if (!gesture.held) {
+      this.handleTap(gesture.surface);
+    }
+  }
+
+  private onPointerCancel(ev: PointerEvent) {
+    if (this._gesture?.pointerId !== ev.pointerId) return;
+    this.endGesture();
+    this.render();
+  }
+
+  private endGesture() {
+    if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
+    this._gesture = undefined;
+    this._drag = undefined;
+    this.toggleAttribute('pressed', false);
+    this._root.querySelector('ha-card')?.classList.remove('dragging');
+  }
+
+  private handleTap(surface: ActionSurface) {
+    if (!hasAction(surfaceActions(this._config!, surface).double_tap)) {
+      this.fireAction(surface, 'tap');
+      return;
+    }
+    if (this._tapTimer !== undefined && this._tapSurface === surface) {
+      window.clearTimeout(this._tapTimer);
+      this._tapTimer = undefined;
+      this.fireAction(surface, 'double_tap');
+      return;
+    }
+    window.clearTimeout(this._tapTimer);
+    this._tapSurface = surface;
+    this._tapTimer = window.setTimeout(() => {
+      this._tapTimer = undefined;
+      this.fireAction(surface, 'tap');
+    }, DOUBLE_TAP_DELAY);
+  }
+
+  private onKeyDown(ev: KeyboardEvent) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (!ev.repeat) this.fireAction('tile', 'tap');
+      return;
+    }
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider || !sliderControllable(this._config, entity, slider)) return;
+
+    const current = this._drag ?? this.displayValues(slider) ?? [slider.min];
+    // In a range, the arrows move the high end, and with Shift the low end.
+    const thumb = current.length > 1 && !ev.shiftKey ? 1 : 0;
+    const value = current[thumb];
+    const big = Math.max(slider.step, (slider.max - slider.min) / 10);
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const deltas: Record<string, number> = {
+      ArrowUp: slider.step,
+      ArrowDown: -slider.step,
+      ArrowRight: rtl ? -slider.step : slider.step,
+      ArrowLeft: rtl ? slider.step : -slider.step,
+      PageUp: big,
+      PageDown: -big,
+    };
+    let next: number | undefined;
+    if (ev.key in deltas) next = value + deltas[ev.key];
+    else if (ev.key === 'Home') next = slider.min;
+    else if (ev.key === 'End') next = slider.max;
+    if (next === undefined) return;
+
+    ev.preventDefault();
+    this._drag = moveThumb(current, thumb, next, slider);
+    this.showValues(this._drag, slider, entity);
+    // Sent after a short pause, so holding an arrow key makes a single call.
+    window.clearTimeout(this._keyTimer);
+    this._keyTimer = window.setTimeout(() => {
+      const values = this._drag;
+      this._drag = undefined;
+      if (values) this.commit(values);
+    }, KEYBOARD_COMMIT_DELAY);
+  }
+
+  private commit(values: number[]) {
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider || !this._hass) return;
+    if (values.length === slider.values.length && values.every((v, i) => v === slider.values[i])) {
+      this._pending = undefined;
+      this.showValues(values, slider, entity);
+      return;
+    }
+    // Keep showing the new value until Home Assistant reports it, so the slider does not jump back.
+    this._pending = { values, until: Date.now() + PENDING_TIMEOUT };
+    window.clearTimeout(this._pendingTimer);
+    this._pendingTimer = window.setTimeout(() => this.requestRender(), PENDING_TIMEOUT + 50);
+    this.showValues(values, slider, entity);
+    const call = serviceCall(this._config, entity, slider.attribute, values);
+    if (!call) return;
+    this._hass.callService(...call).catch((err) => {
+      this._pending = undefined;
+      this.requestRender();
+      this.dispatchEvent(
+        new CustomEvent('hass-notification', { bubbles: true, composed: true, detail: { message: err?.message || String(err) } })
+      );
+    });
+  }
+}
