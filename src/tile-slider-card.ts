@@ -101,7 +101,7 @@ type ActionSurface = 'tile' | 'icon';
 /** values: one value, or [low, high] for a climate with a target range. */
 type SliderInfo = { attribute: string; value: number; values: number[]; min: number; max: number; step: number };
 
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',
@@ -921,6 +921,7 @@ type Gesture = {
   startValues?: number[];
   size: number;
   vertical: boolean;
+  rtl: boolean;
   thumb: number;
   dragging: boolean;
   held: boolean;
@@ -936,6 +937,9 @@ class TileSliderCard extends HTMLElement {
   private _lastLanguage?: string;
   private _renderQueued = false;
 
+  private _els?: Record<string, any>;
+  private _text = '';
+  private _textKey?: string;
   private _gesture?: Gesture;
   private _drag?: number[];
   private _pending?: { values: number[]; until: number };
@@ -1063,6 +1067,7 @@ class TileSliderCard extends HTMLElement {
 
   private renderWarning() {
     this._structure = undefined;
+    this._els = undefined;
     const hass = this._hass;
     const text =
       hass?.localize?.('ui.panel.lovelace.warning.entity_not_found', { entity: this._config?.entity || '[empty]' }) ||
@@ -1075,7 +1080,7 @@ class TileSliderCard extends HTMLElement {
   private build(structure: string, hasPicture: boolean, hasFeatures: boolean) {
     this._structure = structure;
     this._root.innerHTML = `
-      <style>${STYLES}</style>
+      ${sharedStyles(this._root)}
       <ha-card>
         <div class="main">
           <div class="fill"></div>
@@ -1091,8 +1096,22 @@ class TileSliderCard extends HTMLElement {
         ${hasFeatures ? '<hui-card-features></hui-card-features>' : ''}
       </ha-card>
     `;
-    const background = this._root.querySelector('.background') as HTMLElement;
-    const icon = this._root.querySelector('ha-tile-icon') as HTMLElement;
+    const q = (sel: string) => this._root.querySelector(sel) as any;
+    this._els = {
+      card: q('ha-card'),
+      fill: q('.fill'),
+      background: q('.background'),
+      icon: q('ha-tile-icon'),
+      stateIcon: q('ha-state-icon'),
+      primary: q('.primary'),
+      secondary: q('.secondary'),
+      stateDisplay: q('state-display'),
+      label: q('.slider-value'),
+      features: q('hui-card-features'),
+    };
+    this._textKey = undefined;
+    const background = this._els.background as HTMLElement;
+    const icon = this._els.icon as HTMLElement;
     this.bindGestures(background, 'tile');
     this.bindGestures(icon, 'icon');
     background.addEventListener('keydown', (ev) => this.onKeyDown(ev));
@@ -1106,69 +1125,67 @@ class TileSliderCard extends HTMLElement {
   }
 
   private update(entity: HassEntity, slider: SliderInfo | null, picture: string | undefined) {
+    // Only what changed is written, so the browser has nothing to recalculate on most updates.
     const hass = this._hass!;
     const config = this._config!;
-    const card = this._root.querySelector('ha-card') as HTMLElement;
-    const background = this._root.querySelector('.background') as HTMLElement;
-    const icon = this._root.querySelector('ha-tile-icon') as any;
-    const stateIcon = this._root.querySelector('ha-state-icon') as any;
-    const stateDisplay = this._root.querySelector('state-display') as any;
+    const el = this._els!;
     const name = this.entityName(entity);
-    const active = this.isActive(entity);
     const controllable = this.sliderControllable(entity, slider);
     const iconInteractive = this.hasIconAction();
+    const vertical = this.verticalSlider();
 
-    card.classList.toggle('active', active);
-    card.classList.toggle('vertical', config.vertical === true);
-    card.classList.toggle('fixed-info-height', (this as any).layout === 'grid' && (config as any).grid_options?.rows !== 'auto');
-    card.classList.toggle('has-slider', !!slider);
-    card.classList.toggle('controllable', controllable);
-    card.classList.toggle('no-slider-color', config.hide_slider_when_off === true && entity.state === 'off');
-    const color = this.color(entity);
-    if (color) card.style.setProperty('--tile-color', color);
-    else card.style.removeProperty('--tile-color');
-
-    icon.interactive = iconInteractive;
-    icon.toggleAttribute('interactive', iconInteractive);
-    icon.accessibleLabel = `${name}: ${ownString(hass, 'icon_action')}`;
-    icon.imageUrl = picture;
-    icon.classList.toggle('image', !!picture);
-    icon.dataset.domain = domainOf(entity.entity_id);
-    icon.dataset.state = entity.state;
-    if (stateIcon) {
-      stateIcon.hass = hass;
-      stateIcon.stateObj = entity;
-      stateIcon.icon = config.icon;
+    const classes: Record<string, boolean> = {
+      active: this.isActive(entity),
+      vertical: config.vertical === true,
+      'fixed-info-height': this._layout === 'grid' && (config as any).grid_options?.rows !== 'auto',
+      'has-slider': !!slider,
+      controllable,
+      'no-slider-color': config.hide_slider_when_off === true && entity.state === 'off',
+      'vertical-slider': vertical,
+      'has-features': !!config.features?.length,
+    };
+    for (const [cls, on] of Object.entries(classes)) {
+      if (el.card.classList.contains(cls) !== on) el.card.classList.toggle(cls, on);
     }
-    this.updateBadge(icon, entity);
+    setStyle(el.card, '--tile-color', this.color(entity) || '');
 
-    (this._root.querySelector('.primary') as HTMLElement).textContent = name;
-    stateDisplay.hass = hass;
-    stateDisplay.stateObj = entity;
+    setProp(el.icon, 'interactive', iconInteractive);
+    setAttr(el.icon, 'interactive', iconInteractive ? '' : null);
+    setProp(el.icon, 'accessibleLabel', `${name}: ${ownString(hass, 'icon_action')}`);
+    setProp(el.icon, 'imageUrl', picture);
+    if (el.icon.classList.contains('image') !== !!picture) el.icon.classList.toggle('image', !!picture);
+    setAttr(el.icon, 'data-domain', domainOf(entity.entity_id));
+    setAttr(el.icon, 'data-state', entity.state);
+    if (el.stateIcon) {
+      setProp(el.stateIcon, 'hass', hass);
+      setProp(el.stateIcon, 'stateObj', entity);
+      setProp(el.stateIcon, 'icon', config.icon);
+    }
+    this.updateBadge(el.icon, entity);
+
+    if (el.primary.textContent !== name) el.primary.textContent = name;
+    setProp(el.stateDisplay, 'hass', hass);
+    setProp(el.stateDisplay, 'stateObj', entity);
     // Nothing configured: let state-display choose, like the built-in tile card (brightness, current temperature…).
-    stateDisplay.content = this.stateContent() === undefined && this.showState(entity) ? undefined : this.visibleContent(entity);
-    stateDisplay.timeFormat = config.time_format;
-    stateDisplay.name = name;
+    setProp(el.stateDisplay, 'content', this.stateContent() === undefined && this.showState(entity) ? undefined : this.visibleContent(entity));
+    setProp(el.stateDisplay, 'timeFormat', config.time_format);
+    setProp(el.stateDisplay, 'name', name);
 
-    card.classList.toggle('vertical-slider', this.verticalSlider());
-    card.classList.toggle('has-features', !!config.features?.length);
-    const features = this._root.querySelector('hui-card-features') as any;
-    if (features) {
-      features.hass = hass;
-      features.context = { entity_id: entity.entity_id };
-      features.features = config.features;
-      features.color = config.color;
-      features.position = 'bottom';
+    if (el.features) {
+      setProp(el.features, 'hass', hass);
+      if (el.features.context?.entity_id !== entity.entity_id) el.features.context = { entity_id: entity.entity_id };
+      setProp(el.features, 'features', config.features);
+      setProp(el.features, 'color', config.color);
+      setProp(el.features, 'position', 'bottom');
     }
 
-    if (controllable) {
-      background.setAttribute('role', 'slider');
-      background.setAttribute('aria-orientation', this.verticalSlider() ? 'vertical' : 'horizontal');
-      background.setAttribute('aria-valuemin', String(slider!.min));
-      background.setAttribute('aria-valuemax', String(slider!.max));
-    } else {
-      background.setAttribute('role', 'button');
-      for (const attr of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext']) background.removeAttribute(attr);
+    setAttr(el.background, 'role', controllable ? 'slider' : 'button');
+    setAttr(el.background, 'aria-orientation', controllable ? (vertical ? 'vertical' : 'horizontal') : null);
+    setAttr(el.background, 'aria-valuemin', controllable ? String(slider!.min) : null);
+    setAttr(el.background, 'aria-valuemax', controllable ? String(slider!.max) : null);
+    if (!controllable) {
+      setAttr(el.background, 'aria-valuenow', null);
+      setAttr(el.background, 'aria-valuetext', null);
     }
 
     if (this._drag === undefined) this.showValues(this.displayValues(slider), slider, entity);
@@ -1206,29 +1223,29 @@ class TileSliderCard extends HTMLElement {
   }
 
   private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity) {
-    const fill = this._root.querySelector('.fill') as HTMLElement | null;
-    const background = this._root.querySelector('.background') as HTMLElement | null;
-    const label = this._root.querySelector('.slider-value') as HTMLElement | null;
-    const stateDisplay = this._root.querySelector('state-display') as HTMLElement | null;
-    const secondary = this._root.querySelector('.secondary') as HTMLElement | null;
-    if (!fill || !background || !label || !stateDisplay || !secondary) return;
-
+    const el = this._els;
+    if (!el) return;
     const editing = this._drag !== undefined;
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
-    const start = values && values.length > 1 ? ratio(values[0]) : 0;
-    const end = values?.length ? ratio(values[values.length - 1]) : 0;
-    fill.style.setProperty('--slider-start', String(start));
-    fill.style.setProperty('--slider-end', String(end));
-    const text = slider && values?.length ? values.map((v) => this.formatSliderValue(entity, slider.attribute, v)).join(' – ') : '';
-    if (background.getAttribute('role') === 'slider' && values?.length) {
-      background.setAttribute('aria-valuenow', String(values[values.length - 1]));
-      background.setAttribute('aria-valuetext', text);
+    setStyle(el.fill, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
+    setStyle(el.fill, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
+
+    // The text is only worked out when the value changes (number formatting is not free).
+    const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';
+    if (key !== this._textKey) {
+      this._textKey = key;
+      this._text = key ? values!.map((v) => this.formatSliderValue(entity, slider!.attribute, v)).join(' – ') : '';
+    }
+    if (el.background.getAttribute('role') === 'slider' && values?.length) {
+      setAttr(el.background, 'aria-valuenow', String(values[values.length - 1]));
+      setAttr(el.background, 'aria-valuetext', this._text);
     }
     // While sliding, the state line shows the new value, like the built-in slider features.
-    label.textContent = editing ? text : '';
-    label.hidden = !editing;
-    stateDisplay.hidden = editing;
-    secondary.hidden = !editing && this.visibleContent(entity).length === 0;
+    const label = editing ? this._text : '';
+    if (el.label.textContent !== label) el.label.textContent = label;
+    setProp(el.label, 'hidden', !editing);
+    setProp(el.stateDisplay, 'hidden', editing);
+    setProp(el.secondary, 'hidden', !editing && this.visibleContent(entity).length === 0);
   }
 
   /* ----------------------------- helpers ----------------------------- */
@@ -1256,8 +1273,18 @@ class TileSliderCard extends HTMLElement {
   private visibleContent(entity: HassEntity): string[] {
     const content = this.stateContent();
     const items = content === undefined ? ['state'] : Array.isArray(content) ? content : [content];
-    return this.showState(entity) ? items : items.filter((item) => item !== 'state');
+    const result = this.showState(entity) ? items : items.filter((item) => item !== 'state');
+    // Same array when nothing changed, so state-display does not render again.
+    const key = result.join('\u0000');
+    if (key !== this._contentKey) {
+      this._contentKey = key;
+      this._content = result;
+    }
+    return this._content!;
   }
+
+  private _contentKey?: string;
+  private _content?: string[];
 
   private showState(entity: HassEntity): boolean {
     const config = this._config!;
@@ -1456,6 +1483,7 @@ class TileSliderCard extends HTMLElement {
       startY: ev.clientY,
       size: (vertical ? rect.height : rect.width) || 1,
       vertical,
+      rtl: getComputedStyle(this).direction === 'rtl',
       thumb,
       dragging: false,
       held: false,
@@ -1477,7 +1505,7 @@ class TileSliderCard extends HTMLElement {
   private onPointerMove(ev: PointerEvent, element: HTMLElement) {
     const gesture = this._gesture;
     if (!gesture || gesture.pointerId !== ev.pointerId || gesture.held) return;
-    const rtl = getComputedStyle(this).direction === 'rtl';
+    const rtl = gesture.rtl;
     const dx = ev.clientX - gesture.startX;
     const dy = ev.clientY - gesture.startY;
     const along = gesture.vertical ? -dy : rtl ? -dx : dx;
@@ -1654,6 +1682,49 @@ class TileSliderCard extends HTMLElement {
     }
     const call = VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), value);
     if (call) await hass.callService(call[0], call[1], { entity_id: entity.entity_id, ...call[2] });
+  }
+}
+
+function setProp(el: any, prop: string, value: any) {
+  if (el && el[prop] !== value) el[prop] = value;
+}
+
+function setAttr(el: Element | undefined, name: string, value: string | null) {
+  if (!el) return;
+  if (value === null) {
+    if (el.hasAttribute(name)) el.removeAttribute(name);
+  } else if (el.getAttribute(name) !== value) {
+    el.setAttribute(name, value);
+  }
+}
+
+const writtenStyles = new WeakMap<HTMLElement, Record<string, string>>();
+
+function setStyle(el: HTMLElement | undefined, name: string, value: string) {
+  if (!el) return;
+  // Remember what was written instead of reading the style back, which is slower.
+  const written = writtenStyles.get(el) || {};
+  if (written[name] === value) return;
+  written[name] = value;
+  writtenStyles.set(el, written);
+  if (value) el.style.setProperty(name, value);
+  else el.style.removeProperty(name);
+}
+
+let sheet: CSSStyleSheet | undefined;
+
+/** One stylesheet shared by every card instead of a copy in each one; a <style> tag where not supported. */
+function sharedStyles(root: ShadowRoot): string {
+  try {
+    sheet ??= (() => {
+      const s = new CSSStyleSheet();
+      s.replaceSync(STYLES);
+      return s;
+    })();
+    if (!root.adoptedStyleSheets.includes(sheet)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+    return '';
+  } catch (_err) {
+    return `<style>${STYLES}</style>`;
   }
 }
 
