@@ -82,6 +82,7 @@ Extra options:
 | `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
+| `slider.entity` | the card's entity | Take the value from another entity, e.g. the power sensor of a plug. The card keeps the state, icon and actions of its own entity, and shows the value while that entity is on. |
 | `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider, in the entity's unit (brightness 0–255, volume 0–1). The editor shows brightness and volume in %. |
 | `slider.service` | – | Action called instead of the default one, as `domain.action`. |
 | `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
@@ -121,6 +122,16 @@ type: custom:tile-slider-card
 entity: sensor.washing_machine_power
 slider:
   max: 3000
+```
+
+Plug that shows its power while on (and "Off" with a grey icon while off):
+
+```yaml
+type: custom:tile-slider-card
+entity: switch.plug
+slider:
+  entity: sensor.plug_power
+  max: 2000
 ```
 
 Custom action:

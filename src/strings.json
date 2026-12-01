@@ -16,7 +16,9 @@
     "slider_mode": "Slider",
     "mode_slide": "Can slide",
     "mode_show": "Show only",
-    "mode_hidden": "Hidden"
+    "mode_hidden": "Hidden",
+    "value_entity": "Value entity",
+    "value_entity_helper": "Optional. Takes the value from another entity, e.g. the power sensor of a plug. The card still shows the state of its own entity."
   },
   "es": {
     "value_source": "Valor del deslizador",
@@ -35,7 +37,9 @@
     "slider_mode": "Deslizador",
     "mode_slide": "Se puede deslizar",
     "mode_show": "Solo mostrar",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "value_entity": "Entidad del valor",
+    "value_entity_helper": "Opcional. Toma el valor de otra entidad, por ejemplo el sensor de potencia de un enchufe. La tarjeta sigue mostrando el estado de su entidad."
   },
   "ca": {
     "value_source": "Valor del control lliscant",
@@ -54,7 +58,9 @@
     "slider_mode": "Control lliscant",
     "mode_slide": "Es pot lliscar",
     "mode_show": "Només mostrar",
-    "mode_hidden": "Amagat"
+    "mode_hidden": "Amagat",
+    "value_entity": "Entitat del valor",
+    "value_entity_helper": "Opcional. Agafa el valor d'una altra entitat, per exemple el sensor de potència d'un endoll. La targeta continua mostrant l'estat de la seva entitat."
   },
   "fr": {
     "value_source": "Valeur du curseur",
@@ -73,7 +79,9 @@
     "slider_mode": "Curseur",
     "mode_slide": "Peut glisser",
     "mode_show": "Afficher seulement",
-    "mode_hidden": "Masqué"
+    "mode_hidden": "Masqué",
+    "value_entity": "Entité de la valeur",
+    "value_entity_helper": "Facultatif. Prend la valeur d'une autre entité, par exemple le capteur de puissance d'une prise. La carte affiche toujours l'état de son entité."
   },
   "de": {
     "value_source": "Wert des Schiebereglers",
@@ -92,7 +100,9 @@
     "slider_mode": "Schieberegler",
     "mode_slide": "Verschiebbar",
     "mode_show": "Nur anzeigen",
-    "mode_hidden": "Ausgeblendet"
+    "mode_hidden": "Ausgeblendet",
+    "value_entity": "Wert-Entität",
+    "value_entity_helper": "Optional. Nimmt den Wert einer anderen Entität, z. B. den Leistungssensor einer Steckdose. Die Karte zeigt weiterhin den Status ihrer Entität."
   },
   "it": {
     "value_source": "Valore del cursore",
@@ -111,7 +121,9 @@
     "slider_mode": "Cursore",
     "mode_slide": "Si può scorrere",
     "mode_show": "Solo visualizzazione",
-    "mode_hidden": "Nascosto"
+    "mode_hidden": "Nascosto",
+    "value_entity": "Entità del valore",
+    "value_entity_helper": "Facoltativo. Prende il valore da un'altra entità, ad esempio il sensore di potenza di una presa. La scheda mostra sempre lo stato della sua entità."
   },
   "pt": {
     "value_source": "Valor do controlo deslizante",
@@ -130,7 +142,9 @@
     "slider_mode": "Controlo deslizante",
     "mode_slide": "Pode deslizar",
     "mode_show": "Só mostrar",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "value_entity": "Entidade do valor",
+    "value_entity_helper": "Opcional. Usa o valor de outra entidade, por exemplo o sensor de potência de uma tomada. O cartão continua a mostrar o estado da sua entidade."
   },
   "nl": {
     "value_source": "Waarde van de schuifregelaar",
@@ -149,7 +163,9 @@
     "slider_mode": "Schuifregelaar",
     "mode_slide": "Verschuifbaar",
     "mode_show": "Alleen tonen",
-    "mode_hidden": "Verborgen"
+    "mode_hidden": "Verborgen",
+    "value_entity": "Waarde-entiteit",
+    "value_entity_helper": "Optioneel. Neemt de waarde van een andere entiteit, bijvoorbeeld de vermogenssensor van een stekker. De kaart toont nog steeds de status van zijn eigen entiteit."
   },
   "pl": {
     "value_source": "Wartość suwaka",
@@ -168,7 +184,9 @@
     "slider_mode": "Suwak",
     "mode_slide": "Można przesuwać",
     "mode_show": "Tylko pokazuj",
-    "mode_hidden": "Ukryty"
+    "mode_hidden": "Ukryty",
+    "value_entity": "Encja wartości",
+    "value_entity_helper": "Opcjonalnie. Pobiera wartość z innej encji, np. czujnika mocy gniazdka. Karta nadal pokazuje stan swojej encji."
   },
   "sv": {
     "value_source": "Reglagets värde",
@@ -187,7 +205,9 @@
     "slider_mode": "Reglage",
     "mode_slide": "Kan dras",
     "mode_show": "Visa endast",
-    "mode_hidden": "Dold"
+    "mode_hidden": "Dold",
+    "value_entity": "Värdeentitet",
+    "value_entity_helper": "Valfritt. Tar värdet från en annan entitet, t.ex. effektsensorn i ett uttag. Kortet visar fortfarande sin egen entitets status."
   },
   "da": {
     "value_source": "Skyderens værdi",
@@ -206,7 +226,9 @@
     "slider_mode": "Skyder",
     "mode_slide": "Kan trækkes",
     "mode_show": "Vis kun",
-    "mode_hidden": "Skjult"
+    "mode_hidden": "Skjult",
+    "value_entity": "Værdienhed",
+    "value_entity_helper": "Valgfrit. Tager værdien fra en anden enhed, f.eks. effektsensoren i et stik. Kortet viser stadig sin egen enheds tilstand."
   },
   "nb": {
     "value_source": "Glidebryterens verdi",
@@ -225,7 +247,9 @@
     "slider_mode": "Glidebryter",
     "mode_slide": "Kan dras",
     "mode_show": "Bare vis",
-    "mode_hidden": "Skjult"
+    "mode_hidden": "Skjult",
+    "value_entity": "Verdientitet",
+    "value_entity_helper": "Valgfritt. Henter verdien fra en annen entitet, f.eks. effektsensoren i en stikkontakt. Kortet viser fortsatt tilstanden til sin egen entitet."
   },
   "fi": {
     "value_source": "Liukusäätimen arvo",
@@ -244,7 +268,9 @@
     "slider_mode": "Liukusäädin",
     "mode_slide": "Voi liu'uttaa",
     "mode_show": "Vain näytä",
-    "mode_hidden": "Piilotettu"
+    "mode_hidden": "Piilotettu",
+    "value_entity": "Arvon entiteetti",
+    "value_entity_helper": "Valinnainen. Ottaa arvon toisesta entiteetistä, esim. pistorasian tehoanturista. Kortti näyttää edelleen oman entiteettinsä tilan."
   },
   "cs": {
     "value_source": "Hodnota posuvníku",
@@ -263,7 +289,9 @@
     "slider_mode": "Posuvník",
     "mode_slide": "Lze posouvat",
     "mode_show": "Jen zobrazit",
-    "mode_hidden": "Skrytý"
+    "mode_hidden": "Skrytý",
+    "value_entity": "Entita hodnoty",
+    "value_entity_helper": "Volitelné. Bere hodnotu z jiné entity, např. ze senzoru výkonu zásuvky. Karta dál ukazuje stav své entity."
   },
   "sk": {
     "value_source": "Hodnota posúvača",
@@ -282,7 +310,9 @@
     "slider_mode": "Posúvač",
     "mode_slide": "Dá sa posúvať",
     "mode_show": "Len zobraziť",
-    "mode_hidden": "Skrytý"
+    "mode_hidden": "Skrytý",
+    "value_entity": "Entita hodnoty",
+    "value_entity_helper": "Voliteľné. Berie hodnotu z inej entity, napr. zo senzora výkonu zásuvky. Karta ďalej ukazuje stav svojej entity."
   },
   "hu": {
     "value_source": "Csúszka értéke",
@@ -301,7 +331,9 @@
     "slider_mode": "Csúszka",
     "mode_slide": "Húzható",
     "mode_show": "Csak megjelenítés",
-    "mode_hidden": "Rejtett"
+    "mode_hidden": "Rejtett",
+    "value_entity": "Érték entitása",
+    "value_entity_helper": "Opcionális. Egy másik entitás értékét használja, például egy konnektor teljesítményérzékelőjét. A kártya továbbra is a saját entitása állapotát mutatja."
   },
   "ro": {
     "value_source": "Valoarea glisorului",
@@ -320,7 +352,9 @@
     "slider_mode": "Glisor",
     "mode_slide": "Se poate glisa",
     "mode_show": "Doar afișare",
-    "mode_hidden": "Ascuns"
+    "mode_hidden": "Ascuns",
+    "value_entity": "Entitatea valorii",
+    "value_entity_helper": "Opțional. Ia valoarea din altă entitate, de exemplu senzorul de putere al unei prize. Cardul arată în continuare starea entității sale."
   },
   "ru": {
     "value_source": "Значение ползунка",
@@ -339,7 +373,9 @@
     "slider_mode": "Ползунок",
     "mode_slide": "Можно двигать",
     "mode_show": "Только показывать",
-    "mode_hidden": "Скрыт"
+    "mode_hidden": "Скрыт",
+    "value_entity": "Объект значения",
+    "value_entity_helper": "Необязательно. Берёт значение из другого объекта, например датчика мощности розетки. Карточка по-прежнему показывает состояние своего объекта."
   },
   "uk": {
     "value_source": "Значення повзунка",
@@ -358,7 +394,9 @@
     "slider_mode": "Повзунок",
     "mode_slide": "Можна рухати",
     "mode_show": "Лише показувати",
-    "mode_hidden": "Прихований"
+    "mode_hidden": "Прихований",
+    "value_entity": "Об'єкт значення",
+    "value_entity_helper": "Необов'язково. Бере значення з іншого об'єкта, наприклад датчика потужності розетки. Картка й далі показує стан свого об'єкта."
   },
   "tr": {
     "value_source": "Kaydırıcı değeri",
@@ -377,7 +415,9 @@
     "slider_mode": "Kaydırıcı",
     "mode_slide": "Kaydırılabilir",
     "mode_show": "Yalnızca göster",
-    "mode_hidden": "Gizli"
+    "mode_hidden": "Gizli",
+    "value_entity": "Değer varlığı",
+    "value_entity_helper": "İsteğe bağlı. Değeri başka bir varlıktan alır, örneğin bir prizin güç sensöründen. Kart yine kendi varlığının durumunu gösterir."
   },
   "el": {
     "value_source": "Τιμή ρυθμιστικού",
@@ -396,7 +436,9 @@
     "slider_mode": "Ρυθμιστικό",
     "mode_slide": "Μπορεί να σύρεται",
     "mode_show": "Μόνο εμφάνιση",
-    "mode_hidden": "Κρυφό"
+    "mode_hidden": "Κρυφό",
+    "value_entity": "Οντότητα τιμής",
+    "value_entity_helper": "Προαιρετικό. Παίρνει την τιμή από άλλη οντότητα, π.χ. τον αισθητήρα ισχύος μιας πρίζας. Η κάρτα εξακολουθεί να δείχνει την κατάσταση της δικής της οντότητας."
   },
   "ja": {
     "value_source": "スライダーの値",
@@ -415,7 +457,9 @@
     "slider_mode": "スライダー",
     "mode_slide": "スライド可能",
     "mode_show": "表示のみ",
-    "mode_hidden": "非表示"
+    "mode_hidden": "非表示",
+    "value_entity": "値のエンティティ",
+    "value_entity_helper": "任意。別のエンティティ（例：コンセントの電力センサー）の値を使います。カードは引き続き自身のエンティティの状態を表示します。"
   },
   "ko": {
     "value_source": "슬라이더 값",
@@ -434,7 +478,9 @@
     "slider_mode": "슬라이더",
     "mode_slide": "슬라이드 가능",
     "mode_show": "표시만",
-    "mode_hidden": "숨김"
+    "mode_hidden": "숨김",
+    "value_entity": "값 구성요소",
+    "value_entity_helper": "선택 사항. 다른 구성요소(예: 콘센트의 전력 센서)의 값을 사용합니다. 카드는 계속 자신의 구성요소 상태를 표시합니다."
   },
   "zh-hans": {
     "value_source": "滑块数值",
@@ -453,7 +499,9 @@
     "slider_mode": "滑块",
     "mode_slide": "可滑动",
     "mode_show": "仅显示",
-    "mode_hidden": "隐藏"
+    "mode_hidden": "隐藏",
+    "value_entity": "数值实体",
+    "value_entity_helper": "可选。从其他实体取值，例如插座的功率传感器。卡片仍显示其自身实体的状态。"
   },
   "zh-hant": {
     "value_source": "滑桿數值",
@@ -472,7 +520,9 @@
     "slider_mode": "滑桿",
     "mode_slide": "可滑動",
     "mode_show": "僅顯示",
-    "mode_hidden": "隱藏"
+    "mode_hidden": "隱藏",
+    "value_entity": "數值實體",
+    "value_entity_helper": "選填。從其他實體取值，例如插座的功率感測器。卡片仍顯示其自身實體的狀態。"
   },
   "gl": {
     "value_source": "Valor do control deslizante",
@@ -491,7 +541,9 @@
     "slider_mode": "Control deslizante",
     "mode_slide": "Pódese esvarar",
     "mode_show": "Só mostrar",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "value_entity": "Entidade do valor",
+    "value_entity_helper": "Opcional. Toma o valor doutra entidade, por exemplo o sensor de potencia dun enchufe. A tarxeta segue mostrando o estado da súa entidade."
   },
   "eu": {
     "value_source": "Graduatzailearen balioa",
@@ -510,6 +562,8 @@
     "slider_mode": "Graduatzailea",
     "mode_slide": "Irristatu daiteke",
     "mode_show": "Erakutsi soilik",
-    "mode_hidden": "Ezkutatuta"
+    "mode_hidden": "Ezkutatuta",
+    "value_entity": "Balioaren entitatea",
+    "value_entity_helper": "Aukerakoa. Beste entitate baten balioa hartzen du, adibidez entxufe baten potentzia-sentsorea. Txartelak bere entitatearen egoera erakusten jarraitzen du."
   }
 }

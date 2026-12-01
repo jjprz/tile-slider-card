@@ -186,3 +186,14 @@ test('only values the device accepts can be slid', () => {
   // A custom action can always take the value.
   assert.equal(m.sliderControllable({ slider: { service: 'script.x' } }, cover, m.readSliderInfo({}, cover)), true);
 });
+
+test('editor: value from another entity', () => {
+  const plug = e('switch.plug', 'off', {});
+  const power = e('sensor.power', '0.0', { unit_of_measurement: 'W', device_class: 'power' });
+  const config = { type: 'x', entity: 'switch.plug', slider: { entity: 'sensor.power', max: 80 } };
+  const data = m.editorData(config, plug, power);
+  assert.equal(data.slider.value, 'state');
+  assert.equal(data.slider.mode, 'show');
+  assert.deepEqual(m.configFromEditorData(data, plug, power), config);
+  assert.deepEqual(m.readSliderInfo(config, power).values, [0]);
+});

@@ -32,14 +32,19 @@ export type SliderEditorData = {
   vertical?: boolean;
   service?: string;
   service_data?: Record<string, any>;
+  entity?: string;
 };
 
 /** Form data shown by the editor for a card configuration. */
-export function editorData(config: TileSliderCardConfig, entity: HassEntity | undefined): TileSliderCardEditorData {
+export function editorData(
+  config: TileSliderCardConfig,
+  entity: HassEntity | undefined,
+  valueEntity: HassEntity | undefined = entity
+): TileSliderCardEditorData {
   const cfg = config.slider || {};
-  const value = entity ? sliderAttribute({ ...config, slider: { ...cfg, enabled: true } }, entity) : undefined;
+  const value = valueEntity ? sliderAttribute({ ...config, slider: { ...cfg, enabled: true } }, valueEntity) : undefined;
   const slider: SliderEditorData = {
-    mode: cfg.enabled === false ? 'hidden' : cfg.controllable === false || !canWrite(entity, value, cfg.service) ? 'show' : 'slide',
+    mode: cfg.enabled === false ? 'hidden' : cfg.controllable === false || !canWrite(valueEntity, value, cfg.service) ? 'show' : 'slide',
     value,
     min: toDisplay(value, num(cfg.min)),
     max: toDisplay(value, num(cfg.max)),
@@ -48,6 +53,7 @@ export function editorData(config: TileSliderCardConfig, entity: HassEntity | un
     vertical: cfg.vertical === true,
     service: cfg.service,
     service_data: cfg.service_data,
+    entity: cfg.entity,
   };
   const data: TileSliderCardEditorData = { ...config, slider: slider as any, content_layout: config.vertical ? 'vertical' : 'horizontal' };
   if (config.state?.show === false && data.hide_state === undefined) data.hide_state = true;
@@ -57,7 +63,11 @@ export function editorData(config: TileSliderCardConfig, entity: HassEntity | un
 
 
 /** Card configuration saved from the form data, as clean as the built-in tile card YAML. */
-export function configFromEditorData(data: TileSliderCardEditorData, entity: HassEntity | undefined): TileSliderCardConfig {
+export function configFromEditorData(
+  data: TileSliderCardEditorData,
+  entity: HassEntity | undefined,
+  valueEntity: HassEntity | undefined = entity
+): TileSliderCardConfig {
   const { content_layout: layout, ...config } = { ...data } as TileSliderCardEditorData;
 
   if (layout === 'vertical') config.vertical = true;
@@ -82,8 +92,9 @@ export function configFromEditorData(data: TileSliderCardEditorData, entity: Has
   const ui = (config.slider || {}) as SliderEditorData;
   const slider: SliderConfig = {};
   const value = ui.value;
-  const fallback = defaultSliderAttribute(entity);
-  const writable = canWrite(entity, value, ui.service);
+  const fallback = defaultSliderAttribute(valueEntity);
+  const writable = canWrite(valueEntity, value, ui.service);
+  if (ui.entity && ui.entity !== config.entity) slider.entity = ui.entity;
   if (ui.mode === 'hidden') slider.enabled = false;
   else if (ui.mode === 'show' && writable) slider.controllable = false;
   if (value && value !== fallback) {

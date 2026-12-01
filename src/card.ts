@@ -98,6 +98,7 @@ export class TileSliderCard extends HTMLElement {
     if (
       !previous ||
       entity !== this._lastEntity ||
+      (!!this._config?.slider?.entity && hass.states[this._config.slider.entity] !== previous?.states[this._config.slider.entity]) ||
       languageOf(hass) !== this._lastLanguage ||
       previous.entities !== hass.entities ||
       previous.devices !== hass.devices ||
@@ -144,6 +145,12 @@ export class TileSliderCard extends HTMLElement {
 
   /* ---------------------------- rendering ---------------------------- */
 
+  /** Entity the slider reads and changes: slider.entity if set, else the card's entity. */
+  private get valueEntity(): HassEntity | undefined {
+    const id = this._config?.slider?.entity || this._config?.entity;
+    return id && this._hass ? this._hass.states[id] : undefined;
+  }
+
   private get entity(): HassEntity | undefined {
     return this._config?.entity && this._hass ? this._hass.states[this._config.entity] : undefined;
   }
@@ -159,7 +166,8 @@ export class TileSliderCard extends HTMLElement {
       return;
     }
 
-    const slider = readSliderInfo(this._config, entity);
+    const valueEntity = this.valueEntity;
+    const slider = valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     const picture = this._config.show_entity_picture ? entityPictureUrl(this._hass, entity) : undefined;
     const hasFeatures = !!this._config.features?.length;
     const structure = JSON.stringify([entity.entity_id, !!picture, hasFeatures]);
@@ -232,7 +240,7 @@ export class TileSliderCard extends HTMLElement {
     const config = this._config!;
     const el = this._els!;
     const name = this.entityName(entity);
-    const controllable = sliderControllable(this._config, entity, slider);
+    const controllable = !!this.valueEntity && sliderControllable(this._config, this.valueEntity, slider);
     const iconInteractive = hasIconAction(this._config!);
     const vertical = this.verticalSlider();
 
@@ -338,17 +346,20 @@ export class TileSliderCard extends HTMLElement {
     const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';
     if (key !== this._textKey) {
       this._textKey = key;
-      this._text = key ? values!.map((v) => formatSliderValue(this._hass, this._config, entity, slider!.attribute, v)).join(' – ') : '';
+      this._text = key ? values!.map((v) => formatSliderValue(this._hass, this._config, this.valueEntity!, slider!.attribute, v)).join(' – ') : '';
     }
     if (el.background.getAttribute('role') === 'slider' && values?.length) {
       setAttr(el.background, 'aria-valuenow', String(values[values.length - 1]));
       setAttr(el.background, 'aria-valuetext', this._text);
     }
-    const label = editing ? this._text : '';
+    // Value from another entity (e.g. the power of a plug): shown while the card's entity is on.
+    const otherValue = !editing && !!this._config?.slider?.entity && !!this._text && stateActive(entity);
+    const showLabel = editing || otherValue;
+    const label = showLabel ? this._text : '';
     if (el.label.textContent !== label) el.label.textContent = label;
-    setProp(el.label, 'hidden', !editing);
-    setProp(el.stateDisplay, 'hidden', editing);
-    setProp(el.secondary, 'hidden', !editing && this.visibleContent(entity).length === 0);
+    setProp(el.label, 'hidden', !showLabel);
+    setProp(el.stateDisplay, 'hidden', showLabel);
+    setProp(el.secondary, 'hidden', !showLabel && this.visibleContent(entity).length === 0);
   }
 
   /* ----------------------------- helpers ----------------------------- */
@@ -405,8 +416,9 @@ export class TileSliderCard extends HTMLElement {
       ev.stopPropagation();
     }
     const entity = this.entity;
-    const slider = entity ? readSliderInfo(this._config, entity) : null;
-    const canSlide = surface === 'tile' && !!entity && sliderControllable(this._config, entity, slider);
+    const valueEntity = this.valueEntity;
+    const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
+    const canSlide = surface === 'tile' && !!valueEntity && sliderControllable(this._config, valueEntity, slider);
     const vertical = this.verticalSlider();
     const rect = (this._root.querySelector('.main') as HTMLElement | null)?.getBoundingClientRect() || this.getBoundingClientRect();
     const startValues = canSlide ? this.displayValues(slider) : undefined;
@@ -473,7 +485,8 @@ export class TileSliderCard extends HTMLElement {
 
     ev.preventDefault();
     const entity = this.entity;
-    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    const valueEntity = this.valueEntity;
+    const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     if (!entity || !slider || !gesture.startValues) return;
     // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
     const delta = (along / gesture.size) * (slider.max - slider.min);
@@ -536,8 +549,9 @@ export class TileSliderCard extends HTMLElement {
       return;
     }
     const entity = this.entity;
-    const slider = entity ? readSliderInfo(this._config, entity) : null;
-    if (!entity || !slider || !sliderControllable(this._config, entity, slider)) return;
+    const valueEntity = this.valueEntity;
+    const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
+    if (!entity || !valueEntity || !slider || !sliderControllable(this._config, valueEntity, slider)) return;
 
     const current = this._drag ?? this.displayValues(slider) ?? [slider.min];
     // In a range, the arrows move the high end, and with Shift the low end.
@@ -573,7 +587,8 @@ export class TileSliderCard extends HTMLElement {
 
   private commit(values: number[]) {
     const entity = this.entity;
-    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    const valueEntity = this.valueEntity;
+    const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     if (!entity || !slider || !this._hass) return;
     if (values.length === slider.values.length && values.every((v, i) => v === slider.values[i])) {
       this._pending = undefined;
@@ -585,7 +600,7 @@ export class TileSliderCard extends HTMLElement {
     window.clearTimeout(this._pendingTimer);
     this._pendingTimer = window.setTimeout(() => this.requestRender(), PENDING_TIMEOUT + 50);
     this.showValues(values, slider, entity);
-    const call = serviceCall(this._config, entity, slider.attribute, values);
+    const call = serviceCall(this._config, valueEntity!, slider.attribute, values);
     if (!call) return;
     this._hass.callService(...call).catch((err) => {
       this._pending = undefined;

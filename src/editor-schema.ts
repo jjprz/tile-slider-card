@@ -46,10 +46,15 @@ function serviceOptions(hass: HomeAssistant | undefined) {
   return options.sort((a, b) => a.value.localeCompare(b.value));
 }
 
-export function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | undefined, data: TileSliderCardEditorData) {
+export function editorSchema(
+  hass: HomeAssistant | undefined,
+  entity: HassEntity | undefined,
+  data: TileSliderCardEditorData,
+  valueEntity: HassEntity | undefined = entity
+) {
   const ui = (data.slider || {}) as SliderEditorData;
   // Sensors are read-only; anything else can slide (with a custom action if needed).
-  const slidable = !!entity && domainOf(entity.entity_id) !== 'sensor';
+  const slidable = !!valueEntity && domainOf(valueEntity.entity_id) !== 'sensor';
   const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
 
   return [
@@ -150,7 +155,8 @@ export function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity
         ...(ui.mode === 'hidden'
           ? []
           : [
-              { name: 'value', label_key: 'value_source', selector: { select: { mode: 'dropdown', options: sliderValueOptions(hass, entity) } } },
+              { name: 'entity', label_key: 'value_entity', selector: { entity: {} } },
+              { name: 'value', label_key: 'value_source', selector: { select: { mode: 'dropdown', options: sliderValueOptions(hass, valueEntity) } } },
               {
                 name: '',
                 type: 'grid',

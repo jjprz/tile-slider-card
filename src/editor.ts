@@ -37,12 +37,15 @@ export class TileSliderCardEditor extends HTMLElement {
       this.buildFeaturesPanel();
     }
     this.updateFeaturesPanel();
-    const data = editorData(this._config, this.entityFor(this._config.entity));
-    const entity = this.entityFor(data.entity);
+    const entity = this.entityFor(this._config.entity);
+    const valueEntity = this.entityFor(this._config.slider?.entity) || entity;
+    const data = editorData(this._config, entity, valueEntity);
     const schemaKey = JSON.stringify([
       languageOf(this._hass),
       data.entity,
       entity ? Object.keys(entity.attributes).sort() : null,
+      valueEntity ? Object.keys(valueEntity.attributes).sort() : null,
+      this._config.slider?.entity,
       data.hide_state,
       data.content_layout,
       (data.slider as SliderEditorData)?.mode,
@@ -52,13 +55,13 @@ export class TileSliderCardEditor extends HTMLElement {
       stateContentHasTimestamp(entity, data.state_content),
     ]);
     const attribute = (data.slider as SliderEditorData)?.value;
-    const range = defaultRange(entity, attribute);
+    const range = defaultRange(valueEntity, attribute);
     this._range = { min: toDisplay(attribute, range.min)!, max: toDisplay(attribute, range.max)!, step: toDisplay(attribute, range.step)! };
     this._unit = attribute && PERCENT_SCALE[attribute] ? ' %' : '';
     this._form.hass = this._hass;
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
-      this._form.schema = editorSchema(this._hass, entity, data);
+      this._form.schema = editorSchema(this._hass, entity, data, valueEntity);
     }
     this._form.data = data;
   }
@@ -135,7 +138,16 @@ export class TileSliderCardEditor extends HTMLElement {
     if (value.entity !== this._config?.entity && value.slider) {
       value.slider = {} as any;
     }
-    const config = configFromEditorData(value, this.entityFor(value.entity));
+    // Another value entity: its own default value and range.
+    const ui = value.slider as SliderEditorData | undefined;
+    if (ui && (ui.entity || undefined) !== (this._config?.slider?.entity || undefined)) {
+      delete ui.value;
+      delete ui.min;
+      delete ui.max;
+      delete ui.step;
+    }
+    const entity = this.entityFor(value.entity);
+    const config = configFromEditorData(value, entity, this.entityFor(ui?.entity) || entity);
     this._config = config;
     this.update();
     this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
