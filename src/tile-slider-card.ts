@@ -96,7 +96,7 @@ type ActionSurface = 'tile' | 'icon';
 
 type SliderInfo = { attribute: string; value: number; min: number; max: number; step: number };
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',
@@ -508,6 +508,70 @@ function stateContentHasTimestamp(entity: HassEntity | undefined, content?: stri
 }
 
 /* ------------------------------------------------------------------ */
+/* Colors, as in Home Assistant's frontend                             */
+/* ------------------------------------------------------------------ */
+
+const THEME_COLORS = new Set([
+  'primary', 'accent', 'red', 'pink', 'purple', 'deep-purple', 'indigo', 'blue', 'light-blue', 'cyan', 'teal',
+  'green', 'light-green', 'lime', 'yellow', 'amber', 'orange', 'deep-orange', 'brown', 'light-grey', 'grey',
+  'dark-grey', 'blue-grey', 'black', 'white', 'primary-text', 'secondary-text', 'disabled',
+]);
+
+const STATE_COLORED_DOMAIN = new Set([
+  'alarm_control_panel', 'alert', 'automation', 'binary_sensor', 'calendar', 'camera', 'climate', 'cover',
+  'device_tracker', 'fan', 'group', 'humidifier', 'input_boolean', 'lawn_mower', 'light', 'lock', 'media_player',
+  'person', 'plant', 'remote', 'schedule', 'script', 'siren', 'sun', 'switch', 'timer', 'timer_list', 'update',
+  'vacuum', 'valve', 'water_heater', 'weather',
+]);
+
+const cssVariable = (props: string[]) => props.reduceRight((acc: string | undefined, v) => (acc ? `var(${v}, ${acc})` : `var(${v})`), undefined);
+
+function stateColorCss(entity: HassEntity, active: boolean): string | undefined {
+  const state = entity.state;
+  if (state === 'unavailable') return 'var(--state-unavailable-color)';
+  let domain = domainOf(entity.entity_id);
+  const deviceClass = entity.attributes?.device_class;
+  if (domain === 'sensor' && deviceClass === 'battery') {
+    const value = Number(state);
+    if (!isNaN(value)) {
+      return `var(--state-sensor-battery-${value >= 70 ? 'high' : value >= 30 ? 'medium' : 'low'}-color)`;
+    }
+  }
+  if (domain === 'group') {
+    const members: string[] = entity.attributes?.entity_id || [];
+    const groupDomain = members.length && members.every((id) => domainOf(id) === domainOf(members[0])) ? domainOf(members[0]) : undefined;
+    if (!groupDomain || !STATE_COLORED_DOMAIN.has(groupDomain)) return undefined;
+    domain = groupDomain;
+  } else if (!STATE_COLORED_DOMAIN.has(domain)) {
+    return undefined;
+  }
+  const stateKey = state.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  const activeKey = active ? 'active' : 'inactive';
+  const props = [
+    ...(deviceClass ? [`--state-${domain}-${deviceClass}-${stateKey}-color`] : []),
+    `--state-${domain}-${stateKey}-color`,
+    `--state-${domain}-${activeKey}-color`,
+    `--state-${activeKey}-color`,
+  ];
+  return cssVariable(props);
+}
+
+function rgb2hsv([r, g, b]: [number, number, number]): [number, number, number] {
+  const v = Math.max(r, g, b);
+  const c = v - Math.min(r, g, b);
+  const h = c && (v === r ? (g - b) / c : v === g ? 2 + (b - r) / c : 4 + (r - g) / c);
+  return [60 * (h < 0 ? h + 6 : h), v && c / v, v];
+}
+
+function hsv2rgb([h, s, v]: [number, number, number]): [number, number, number] {
+  const f = (n: number) => {
+    const k = (n + h / 60) % 6;
+    return v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+  };
+  return [f(5), f(3), f(1)];
+}
+
+/* ------------------------------------------------------------------ */
 /* Editor                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -878,6 +942,17 @@ class TileSliderCard extends HTMLElement {
     this.requestRender();
   }
 
+  private _layout?: string;
+
+  get layout() {
+    return this._layout;
+  }
+
+  set layout(layout: string | undefined) {
+    this._layout = layout;
+    this.requestRender();
+  }
+
   set hass(hass: HomeAssistant) {
     const previous = this._hass;
     this._hass = hass;
@@ -915,7 +990,9 @@ class TileSliderCard extends HTMLElement {
 
   getGridOptions() {
     const vertical = this._config?.vertical === true;
-    return { rows: vertical ? 2 : 1, columns: 6, min_columns: 3, min_rows: 1 };
+    // Same as the built-in tile card.
+    const rows = vertical ? 2 : 1;
+    return { columns: 6, rows, min_columns: vertical ? 3 : 6, min_rows: rows };
   }
 
   private requestRender() {
@@ -1007,10 +1084,13 @@ class TileSliderCard extends HTMLElement {
 
     card.classList.toggle('active', active);
     card.classList.toggle('vertical', config.vertical === true);
+    card.classList.toggle('fixed-info-height', (this as any).layout === 'grid' && (config as any).grid_options?.rows !== 'auto');
     card.classList.toggle('has-slider', !!slider);
     card.classList.toggle('controllable', controllable);
     card.classList.toggle('no-slider-color', config.hide_slider_when_off === true && entity.state === 'off');
-    card.style.setProperty('--tile-color', this.color(entity));
+    const color = this.color(entity);
+    if (color) card.style.setProperty('--tile-color', color);
+    else card.style.removeProperty('--tile-color');
 
     icon.interactive = iconInteractive;
     icon.toggleAttribute('interactive', iconInteractive);
@@ -1126,47 +1206,66 @@ class TileSliderCard extends HTMLElement {
     return !(config.hide_state_when_off && entity.state === 'off');
   }
 
+  /** Same rules as Home Assistant's stateActive(). */
   private isActive(entity: HassEntity): boolean {
     const domain = domainOf(entity.entity_id);
     const state = entity.state;
+    if (TIMESTAMP_STATE_DOMAINS.has(domain)) return state !== 'unavailable';
     if (UNAVAILABLE_STATES.includes(state)) return false;
-    const inactive: Record<string, string[]> = {
-      cover: ['closed'],
-      valve: ['closed'],
-      media_player: ['off', 'standby', 'idle'],
-      vacuum: ['docked', 'idle'],
-      lawn_mower: ['docked'],
-      lock: ['locked'],
-      person: ['not_home'],
-      device_tracker: ['not_home'],
-      alarm_control_panel: ['disarmed'],
-    };
-    if (domain === 'alert') return state !== 'idle';
-    return !(inactive[domain] || ['off']).includes(state);
-  }
-
-  private color(entity: HassEntity): string {
-    const color = this._config?.color;
-    if (!this.isActive(entity)) return 'var(--state-inactive-color)';
-    if (!color || color === 'state') return this.stateColor(entity);
-    if (color === 'primary' || color === 'accent') return `var(--${color}-color)`;
-    if (/^(#|rgb|hsl|var\()/.test(color)) return color;
-    return `var(--${color}-color, ${color})`;
-  }
-
-  private stateColor(entity: HassEntity): string {
-    const domain = domainOf(entity.entity_id);
-    const rgb = entity.attributes?.rgb_color;
-    if (domain === 'light' && Array.isArray(rgb) && rgb.length >= 3) return `rgb(${rgb.slice(0, 3).join(', ')})`;
-    if (domain === 'climate') {
-      const action = entity.attributes?.hvac_action;
-      const byAction: Record<string, string> = { heating: 'heat', cooling: 'cool', drying: 'dry', fan: 'fan_only', preheating: 'heat', defrosting: 'heat' };
-      const mode = (action && byAction[action]) || entity.state;
-      return `var(--state-climate-${mode}-color, var(--state-climate-active-color, var(--state-active-color)))`;
+    if (state === 'off' && domain !== 'alert') return false;
+    switch (domain) {
+      case 'alarm_control_panel':
+        return state !== 'disarmed';
+      case 'alert':
+        return state !== 'idle';
+      case 'cover':
+      case 'valve':
+        return state !== 'closed';
+      case 'device_tracker':
+      case 'person':
+        return state !== 'not_home';
+      case 'lawn_mower':
+        return !['docked', 'paused', 'idle'].includes(state);
+      case 'lock':
+        return state !== 'locked';
+      case 'media_player':
+        return state !== 'standby';
+      case 'vacuum':
+        return !['idle', 'docked', 'paused'].includes(state);
+      case 'plant':
+        return state === 'problem';
+      case 'group':
+        return ['on', 'home', 'open', 'locked', 'problem'].includes(state);
+      case 'timer':
+        return state === 'active';
+      case 'timer_list':
+        return state !== '0';
+      case 'camera':
+        return ['streaming', 'recording'].includes(state);
+      default:
+        return true;
     }
-    const deviceClass = entity.attributes?.device_class;
-    const domainColor = `var(--state-${domain}-active-color, var(--state-active-color))`;
-    return deviceClass ? `var(--state-${domain}-${deviceClass}-${entity.state}-color, var(--state-${domain}-${entity.state}-color, ${domainColor}))` : `var(--state-${domain}-${entity.state}-color, ${domainColor})`;
+  }
+
+  /** Same color as the built-in tile card (hui-tile-card _computeStateColor). Undefined: theme default. */
+  private color(entity: HassEntity): string | undefined {
+    const color = this._config?.color;
+    const domain = domainOf(entity.entity_id);
+    if (color && color !== 'state') {
+      if (!this.isActive(entity)) return undefined;
+      return THEME_COLORS.has(color) ? `var(--${color}-color)` : color;
+    }
+    if (domain === 'person' || domain === 'device_tracker') return undefined;
+    const rgb = entity.attributes?.rgb_color;
+    if (domain === 'light' && Array.isArray(rgb) && rgb.length >= 3) {
+      const hsv = rgb2hsv(rgb as [number, number, number]);
+      if (hsv[1] < 0.4) {
+        if (hsv[1] < 0.1) hsv[2] = 225;
+        else hsv[1] = 0.4;
+      }
+      return `rgb(${hsv2rgb(hsv).map((v) => Math.round(v)).join(', ')})`;
+    }
+    return stateColorCss(entity, this.isActive(entity));
   }
 
   private entityPicture(entity: HassEntity): string | undefined {
@@ -1463,11 +1562,15 @@ const STYLES = `
   }
   ha-card {
     --tile-color: var(--state-inactive-color);
+    -webkit-tap-highlight-color: transparent;
     position: relative;
     height: 100%;
     min-height: var(--row-height, 56px);
     overflow: hidden;
     box-sizing: border-box;
+  }
+  ha-card.active {
+    --tile-color: var(--state-icon-color);
   }
   ha-card.vertical {
     min-height: calc(var(--row-height, 56px) * 2 + var(--row-gap, 8px));
@@ -1517,7 +1620,7 @@ const STYLES = `
     }
   }
   :host([pressed]) .background::after {
-    opacity: 0.08;
+    opacity: 0.12;
   }
   .background:focus-visible {
     box-shadow: inset 0 0 0 2px var(--tile-color);
@@ -1529,7 +1632,8 @@ const STYLES = `
     flex-direction: row;
     align-items: center;
     gap: 10px;
-    height: 100%;
+    height: calc(100% + 2 * var(--ha-card-border-width, 1px));
+    margin: calc(-1 * var(--ha-card-border-width, 1px));
     padding: 0 10px;
     box-sizing: border-box;
     pointer-events: none;
@@ -1538,8 +1642,14 @@ const STYLES = `
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    gap: 6px;
     padding: 10px var(--ha-space-2, 8px);
+  }
+  /* Same fixed info height as the built-in tile card in a sections grid */
+  ha-card.vertical.fixed-info-height .container {
+    gap: 2px;
+    --_tile-info-fixed-gap: 2px;
+    --_tile-info-fixed-primary-min-height: var(--ha-space-8);
+    --_tile-info-fixed-min-height: var(--ha-space-12);
   }
   ha-tile-icon {
     --tile-icon-color: var(--tile-color);
@@ -1553,7 +1663,24 @@ const STYLES = `
     touch-action: manipulation;
   }
   ha-tile-icon.image {
-    --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius, 50%));
+    --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius));
+  }
+  ha-tile-icon.image[data-domain="update"] {
+    --tile-icon-border-radius: var(--ha-border-radius-square);
+  }
+  ha-tile-icon.image[data-domain="media_player"] {
+    --tile-icon-border-radius: min(var(--ha-tile-icon-border-radius, var(--ha-border-radius-sm)), var(--ha-border-radius-sm));
+  }
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="pending"],
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="arming"],
+  ha-tile-icon[data-domain="alarm_control_panel"][data-state="triggered"],
+  ha-tile-icon[data-domain="lock"][data-state="jammed"] {
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
   }
   ha-tile-icon:not(:defined) {
     display: flex;
