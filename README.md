@@ -2,13 +2,16 @@
 
 A Home Assistant card that looks and behaves like the built-in **Tile** card, but the whole card is also a slider. Drag across it to dim a light, move a blind, set a temperature or change the volume, without spending an extra row on a slider feature.
 
-![Tile Slider Card example](img/example.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/example-dark.png">
+  <img alt="Tile Slider Card in the default light and dark themes" src="img/example-light.png">
+</picture>
 
 ## Features
 
 - **Built-in look.** It uses Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`), so icons, colors, badges, fonts and spacing match the Tile card and follow your theme.
-- **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are included in English, Spanish, Catalan, French, German, Italian, Portuguese and Dutch. Values are formatted in your language and units.
-- **Same editor as the Tile card**: name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
+- **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are included in 27 languages. Values are formatted in your language and units.
+- **Same editor as the Tile card**, including **features** (buttons, mode selectors… under the card): name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
 - **A better slider:**
   - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.
   - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
@@ -17,6 +20,8 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
   - Tap, hold and double tap still work on the whole card.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
   - Right-to-left languages are supported.
+  - With the vertical layout, it can slide up and down (`slider.vertical`).
+  - Climate in heat/cool mode: the slider shows the target range, and you drag either end.
 - Lights and fans that are off can be turned on by sliding.
 - Numeric sensors are shown as read-only bars.
 
@@ -64,7 +69,7 @@ You can also pick another numeric attribute, for example `current_tilt_position`
 
 ## Options
 
-All the options of the [Tile card](https://www.home-assistant.io/dashboards/tile/) are supported: `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` and `icon_double_tap_action`.
+All the options of the [Tile card](https://www.home-assistant.io/dashboards/tile/) are supported: `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `features` (always below the card, as the slider takes the inline place), `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` and `icon_double_tap_action`.
 
 Extra options:
 
@@ -73,6 +78,7 @@ Extra options:
 | `hide_state_when_off` | `false` | Hides the state while the entity is off. |
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it. |
+| `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
 | `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider. |
@@ -147,7 +153,16 @@ Two changes to be aware of:
 ```bash
 npm ci
 npm run build   # writes dist/tile-slider-card.js
+npm test        # unit tests
 ```
+
+`tools/compare-with-tile.py` renders this card next to the built-in tile card in a real Home Assistant and fails if size, colors, positions or texts differ:
+
+```bash
+HA_URL=http://homeassistant.local:8123 HA_TOKEN=<long-lived token> python tools/compare-with-tile.py light.kitchen cover.blind
+```
+
+Texts specific to this card are in `src/strings.json`. Translations are welcome.
 
 ## License
 

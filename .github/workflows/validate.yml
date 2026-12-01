@@ -24,6 +24,6 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npx tsc --noEmit -p .
-      - run: npm run build
+      - run: npm test
       - name: dist is up to date
         run: git diff --exit-code dist/

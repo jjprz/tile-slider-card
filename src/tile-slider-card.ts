@@ -5,6 +5,8 @@
  * state-display) and translations, so it looks and reads like the built-in Tile card.
  */
 
+import strings from './strings.json';
+
 type HassEntity = {
   entity_id: string;
   state: string;
@@ -48,6 +50,7 @@ type SliderConfig = {
   step?: number;
   service?: string;
   service_data?: Record<string, any>;
+  vertical?: boolean;
 };
 
 type ActionConfig = {
@@ -73,6 +76,7 @@ type TileSliderCardConfig = {
   state_content?: string | string[];
   time_format?: string;
   slider?: SliderConfig;
+  features?: Record<string, any>[];
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;
@@ -94,9 +98,10 @@ type TileSliderCardEditorData = TileSliderCardConfig & { content_layout?: 'horiz
 type HassAction = 'tap' | 'hold' | 'double_tap';
 type ActionSurface = 'tile' | 'icon';
 
-type SliderInfo = { attribute: string; value: number; min: number; max: number; step: number };
+/** values: one value, or [low, high] for a climate with a target range. */
+type SliderInfo = { attribute: string; value: number; values: number[]; min: number; max: number; step: number };
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',
@@ -160,145 +165,8 @@ const HA_KEYS: Record<string, string> = {
   max: `${EDITOR}.generic.maximum`,
 };
 
-// Only the texts that exist in this card and not in Home Assistant.
-const STRINGS: Record<string, Record<string, string>> = {
-  en: {
-    slider: 'Slider',
-    controllable: 'Allow sliding',
-    controllable_helper: 'Change the value by dragging across the card. Sensors are always read-only.',
-    value_source: 'Slider value',
-    attribute_source: 'Attribute',
-    attribute: 'Slider attribute',
-    step: 'Step',
-    service: 'Custom action',
-    service_helper: 'Optional, as domain.action. It receives the value instead of the default action.',
-    service_data: 'Action data',
-    service_data_helper: 'Optional. You can use {{ value }} and {{ entity_id }}.',
-    hide_state_when_off: 'Hide state when off',
-    hide_slider_when_off: 'No slider color when off',
-    entity_required: 'Select an entity',
-    icon_action: 'icon',
-  },
-  es: {
-    slider: 'Deslizador',
-    controllable: 'Permitir deslizar',
-    controllable_helper: 'Cambia el valor arrastrando sobre la tarjeta. Los sensores son siempre de solo lectura.',
-    value_source: 'Valor del deslizador',
-    attribute_source: 'Atributo',
-    attribute: 'Atributo del deslizador',
-    step: 'Paso',
-    service: 'Acción personalizada',
-    service_helper: 'Opcional, como dominio.acción. Recibe el valor en lugar de la acción predeterminada.',
-    service_data: 'Datos de la acción',
-    service_data_helper: 'Opcional. Puedes usar {{ value }} y {{ entity_id }}.',
-    hide_state_when_off: 'Ocultar estado si está apagado',
-    hide_slider_when_off: 'Sin color en el deslizador si está apagado',
-    entity_required: 'Selecciona una entidad',
-    icon_action: 'icono',
-  },
-  ca: {
-    slider: 'Control lliscant',
-    controllable: 'Permet lliscar',
-    controllable_helper: 'Canvia el valor arrossegant sobre la targeta. Els sensors són sempre de només lectura.',
-    value_source: 'Valor del control lliscant',
-    attribute_source: 'Atribut',
-    attribute: 'Atribut del control lliscant',
-    step: 'Pas',
-    service: 'Acció personalitzada',
-    service_helper: "Opcional, com a domini.acció. Rep el valor en lloc de l'acció predeterminada.",
-    service_data: "Dades de l'acció",
-    service_data_helper: 'Opcional. Pots fer servir {{ value }} i {{ entity_id }}.',
-    hide_state_when_off: "Amaga l'estat si està apagat",
-    hide_slider_when_off: 'Sense color al control si està apagat',
-    entity_required: 'Selecciona una entitat',
-    icon_action: 'icona',
-  },
-  fr: {
-    slider: 'Curseur',
-    controllable: 'Autoriser le glissement',
-    controllable_helper: 'Modifiez la valeur en glissant sur la carte. Les capteurs sont toujours en lecture seule.',
-    value_source: 'Valeur du curseur',
-    attribute_source: 'Attribut',
-    attribute: 'Attribut du curseur',
-    step: 'Pas',
-    service: 'Action personnalisée',
-    service_helper: "Facultatif, sous la forme domaine.action. Elle reçoit la valeur à la place de l'action par défaut.",
-    service_data: "Données de l'action",
-    service_data_helper: 'Facultatif. Vous pouvez utiliser {{ value }} et {{ entity_id }}.',
-    hide_state_when_off: "Masquer l'état si éteint",
-    hide_slider_when_off: 'Curseur sans couleur si éteint',
-    entity_required: 'Sélectionnez une entité',
-    icon_action: 'icône',
-  },
-  de: {
-    slider: 'Schieberegler',
-    controllable: 'Schieben erlauben',
-    controllable_helper: 'Wert durch Ziehen über die Karte ändern. Sensoren sind immer schreibgeschützt.',
-    value_source: 'Wert des Schiebereglers',
-    attribute_source: 'Attribut',
-    attribute: 'Attribut des Schiebereglers',
-    step: 'Schrittweite',
-    service: 'Eigene Aktion',
-    service_helper: 'Optional, als domain.aktion. Sie erhält den Wert anstelle der Standardaktion.',
-    service_data: 'Aktionsdaten',
-    service_data_helper: 'Optional. Du kannst {{ value }} und {{ entity_id }} verwenden.',
-    hide_state_when_off: 'Status ausblenden, wenn aus',
-    hide_slider_when_off: 'Schieberegler ohne Farbe, wenn aus',
-    entity_required: 'Wähle eine Entität',
-    icon_action: 'Symbol',
-  },
-  it: {
-    slider: 'Cursore',
-    controllable: 'Consenti scorrimento',
-    controllable_helper: 'Cambia il valore trascinando sulla scheda. I sensori sono sempre di sola lettura.',
-    value_source: 'Valore del cursore',
-    attribute_source: 'Attributo',
-    attribute: 'Attributo del cursore',
-    step: 'Passo',
-    service: 'Azione personalizzata',
-    service_helper: "Facoltativo, come dominio.azione. Riceve il valore al posto dell'azione predefinita.",
-    service_data: "Dati dell'azione",
-    service_data_helper: 'Facoltativo. Puoi usare {{ value }} e {{ entity_id }}.',
-    hide_state_when_off: 'Nascondi stato se spento',
-    hide_slider_when_off: 'Cursore senza colore se spento',
-    entity_required: "Seleziona un'entità",
-    icon_action: 'icona',
-  },
-  pt: {
-    slider: 'Controlo deslizante',
-    controllable: 'Permitir deslizar',
-    controllable_helper: 'Altere o valor arrastando sobre o cartão. Os sensores são sempre só de leitura.',
-    value_source: 'Valor do controlo deslizante',
-    attribute_source: 'Atributo',
-    attribute: 'Atributo do controlo deslizante',
-    step: 'Passo',
-    service: 'Ação personalizada',
-    service_helper: 'Opcional, como domínio.ação. Recebe o valor em vez da ação predefinida.',
-    service_data: 'Dados da ação',
-    service_data_helper: 'Opcional. Pode usar {{ value }} e {{ entity_id }}.',
-    hide_state_when_off: 'Ocultar estado se desligado',
-    hide_slider_when_off: 'Controlo sem cor se desligado',
-    entity_required: 'Selecione uma entidade',
-    icon_action: 'ícone',
-  },
-  nl: {
-    slider: 'Schuifregelaar',
-    controllable: 'Schuiven toestaan',
-    controllable_helper: 'Wijzig de waarde door over de kaart te slepen. Sensoren zijn altijd alleen-lezen.',
-    value_source: 'Waarde van de schuifregelaar',
-    attribute_source: 'Attribuut',
-    attribute: 'Attribuut van de schuifregelaar',
-    step: 'Stap',
-    service: 'Aangepaste actie',
-    service_helper: 'Optioneel, als domein.actie. Krijgt de waarde in plaats van de standaardactie.',
-    service_data: 'Actiegegevens',
-    service_data_helper: 'Optioneel. Je kunt {{ value }} en {{ entity_id }} gebruiken.',
-    hide_state_when_off: 'Status verbergen als uit',
-    hide_slider_when_off: 'Schuifregelaar zonder kleur als uit',
-    entity_required: 'Selecteer een entiteit',
-    icon_action: 'pictogram',
-  },
-};
+// Only the texts that exist in this card and not in Home Assistant, in src/strings.json.
+const STRINGS: Record<string, Record<string, string>> = strings;
 
 function languageOf(hass?: HomeAssistant): string {
   return String(hass?.locale?.language || hass?.language || (typeof navigator !== 'undefined' ? navigator.language : 'en') || 'en');
@@ -464,12 +332,19 @@ function readSliderInfo(config: TileSliderCardConfig | undefined, entity: HassEn
   const step = num(cfg.step, 0)! > 0 ? num(cfg.step)! : range.step > 0 ? range.step : 1;
   if (!(max > min)) return null;
 
+  // Climate in heat/cool mode: no single target, but a low and a high one.
+  if (attribute === 'temperature' && domainOf(entity.entity_id) === 'climate' && num(entity.attributes?.temperature) === undefined) {
+    const low = num(entity.attributes?.target_temp_low);
+    const high = num(entity.attributes?.target_temp_high);
+    if (low !== undefined && high !== undefined) return { attribute, value: high, values: [low, high], min, max, step };
+  }
+
   let value = attribute === 'state' ? num(entity.state) : num(entity.attributes?.[attribute]);
   if (value === undefined) {
     if (EMPTY_WHEN_OFF.has(attribute) && ['off', 'idle', 'standby'].includes(entity.state)) value = min;
     else return null;
   }
-  return { attribute, value, min, max, step };
+  return { attribute, value, values: [value], min, max, step };
 }
 
 function stepPrecision(step: number) {
@@ -478,7 +353,7 @@ function stepPrecision(step: number) {
   return text.includes('.') ? text.split('.')[1].length : 0;
 }
 
-function snap(value: number, slider: SliderInfo) {
+function snap(value: number, slider: Pick<SliderInfo, 'min' | 'max' | 'step'>) {
   const clamped = Math.min(slider.max, Math.max(slider.min, value));
   const snapped = slider.min + Math.round((clamped - slider.min) / slider.step) * slider.step;
   return Number(Math.min(slider.max, snapped).toFixed(stepPrecision(slider.step)));
@@ -578,6 +453,7 @@ function hsv2rgb([h, s, v]: [number, number, number]): [number, number, number] 
 const ICON_TEXT = 'M4,9H20V11H4V9M4,13H14V15H4V13Z';
 const ICON_GESTURE =
   'M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z';
+const ICON_FEATURES = 'M19,5V19H5V5H19M21,3H3V21H21V3M17,17H7V15H17V17M17,13H7V11H17V13M17,9H7V7H17V9Z';
 const ICON_SLIDER =
   'M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z';
 
@@ -684,6 +560,7 @@ function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | unde
       iconPath: ICON_SLIDER,
       schema: [
         { name: 'controllable', default: true, selector: { boolean: {} } },
+        ...(data.content_layout === 'vertical' ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }] : []),
         {
           name: 'value_source',
           required: true,
@@ -784,6 +661,7 @@ class TileSliderCardEditor extends HTMLElement {
       delete slider.value_source;
     }
     if (slider.controllable !== false) delete slider.controllable;
+    if (!slider.vertical || !config.vertical) delete slider.vertical;
     if (!slider.service) {
       delete slider.service;
       delete slider.service_data;
@@ -800,11 +678,13 @@ class TileSliderCardEditor extends HTMLElement {
     if (!this._config || !this._hass) return;
     if (!this._form) {
       this._form = document.createElement('ha-form');
-      this._form.computeLabel = (schema: { name?: string }) => this.computeLabel(schema);
-      this._form.computeHelper = (schema: { name?: string }) => this.computeHelper(schema);
+      this._form.computeLabel = (schema: any) => this.computeLabel(schema);
+      this._form.computeHelper = (schema: any) => this.computeHelper(schema);
       this._form.addEventListener('value-changed', (ev: CustomEvent) => this.valueChanged(ev));
       this.appendChild(this._form);
+      this.buildFeaturesPanel();
     }
+    this.updateFeaturesPanel();
     const data = this.editorData(this._config);
     const entity = this.entityFor(data.entity);
     const schemaKey = JSON.stringify([
@@ -812,6 +692,7 @@ class TileSliderCardEditor extends HTMLElement {
       data.entity,
       entity ? Object.keys(entity.attributes).sort() : null,
       data.hide_state,
+      data.content_layout,
       data.slider?.value_source,
       data.slider?.attribute,
       !!data.slider?.service,
@@ -825,6 +706,71 @@ class TileSliderCardEditor extends HTMLElement {
       this._form.schema = editorSchema(this._hass, entity, data);
     }
     this._form.data = data;
+  }
+
+  private _featuresPanel?: HTMLElement;
+
+  /** The same "Features" panel as the built-in tile card editor. */
+  private buildFeaturesPanel() {
+    const style = document.createElement('style');
+    style.textContent = `
+      ha-form { display: block; margin-bottom: 24px; }
+      ha-expansion-panel h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+      ha-expansion-panel .content { padding: 12px 0; }
+    `;
+    const panel = document.createElement('ha-expansion-panel') as any;
+    panel.outlined = true;
+    panel.innerHTML = `
+      <ha-svg-icon slot="leading-icon"></ha-svg-icon>
+      <h3 slot="header"></h3>
+      <div class="content"><hui-card-features-editor></hui-card-features-editor></div>
+    `;
+    (panel.querySelector('ha-svg-icon') as any).path = ICON_FEATURES;
+    const editor = panel.querySelector('hui-card-features-editor') as HTMLElement;
+    editor.addEventListener('features-changed', (ev: Event) => {
+      ev.stopPropagation();
+      this.saveFeatures((ev as CustomEvent).detail.features);
+    });
+    editor.addEventListener('edit-detail-element', (ev: Event) => {
+      ev.stopPropagation();
+      const index = (ev as CustomEvent).detail.subElementConfig.index;
+      this.dispatchEvent(
+        new CustomEvent('edit-sub-element', {
+          bubbles: true,
+          composed: true,
+          detail: {
+            config: this._config?.features?.[index],
+            saveConfig: (feature: Record<string, any>) => {
+              const features = [...(this._config?.features || [])];
+              features[index] = feature;
+              this.saveFeatures(features);
+            },
+            context: { entity_id: this._config?.entity },
+            type: 'feature',
+          },
+        })
+      );
+    });
+    this.append(style, panel);
+    this._featuresPanel = panel;
+  }
+
+  private updateFeaturesPanel() {
+    const panel = this._featuresPanel;
+    if (!panel || !this._config) return;
+    (panel.querySelector('h3') as HTMLElement).textContent = this._hass?.localize?.(`${EDITOR}.generic.features`) || 'Features';
+    const editor = panel.querySelector('hui-card-features-editor') as any;
+    editor.hass = this._hass;
+    editor.context = { entity_id: this._config.entity };
+    editor.features = this._config.features || [];
+  }
+
+  private saveFeatures(features: Record<string, any>[]) {
+    const config: TileSliderCardConfig = { ...this._config!, features };
+    if (!features.length) delete config.features;
+    this._config = config;
+    this.update();
+    this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
   }
 
   private valueChanged(ev: CustomEvent) {
@@ -841,7 +787,8 @@ class TileSliderCardEditor extends HTMLElement {
     this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
   }
 
-  private computeLabel(schema: { name?: string }) {
+  private computeLabel(schema: { name?: string; label_key?: string }) {
+    if (schema.label_key) return ownString(this._hass, schema.label_key) || schema.label_key;
     const name = schema.name || '';
     const label = t(this._hass, name);
     // Show the value used when the field is empty, read from the entity.
@@ -849,7 +796,8 @@ class TileSliderCardEditor extends HTMLElement {
     return label;
   }
 
-  private computeHelper(schema: { name?: string }) {
+  private computeHelper(schema: { name?: string; label_key?: string }) {
+    if (schema.label_key) return ownString(this._hass, `${schema.label_key}_helper`);
     switch (schema.name) {
       case 'color':
         return t(this._hass, 'color_helper');
@@ -892,8 +840,10 @@ type Gesture = {
   surface: ActionSurface;
   startX: number;
   startY: number;
-  startValue?: number;
-  width: number;
+  startValues?: number[];
+  size: number;
+  vertical: boolean;
+  thumb: number;
   dragging: boolean;
   held: boolean;
   holdTimer?: number;
@@ -909,8 +859,8 @@ class TileSliderCard extends HTMLElement {
   private _renderQueued = false;
 
   private _gesture?: Gesture;
-  private _dragValue?: number;
-  private _pending?: { value: number; until: number };
+  private _drag?: number[];
+  private _pending?: { values: number[]; until: number };
   private _pendingTimer?: number;
   private _tapTimer?: number;
   private _tapSurface?: ActionSurface;
@@ -931,11 +881,15 @@ class TileSliderCard extends HTMLElement {
 
   static async getConfigElement() {
     await loadTileElements();
+    // Loads the built-in tile editor, which brings the features editor with it.
+    await (customElements.get('hui-tile-card') as any)?.getConfigElement?.();
     return document.createElement('tile-slider-card-editor');
   }
 
   setConfig(config: TileSliderCardConfig) {
     if (!config) throw new Error('Invalid configuration');
+    // Same error as the built-in tile card: Home Assistant shows it as a configuration error.
+    if (!config.entity) throw new Error('Specify an entity');
     this._config = { ...config };
     this._structure = undefined;
     this._pending = undefined;
@@ -985,13 +939,13 @@ class TileSliderCard extends HTMLElement {
   }
 
   getCardSize() {
-    return this._config?.vertical ? 2 : 1;
+    return (this._config?.vertical ? 2 : 1) + (this._config?.features?.length || 0);
   }
 
   getGridOptions() {
     const vertical = this._config?.vertical === true;
     // Same as the built-in tile card.
-    const rows = vertical ? 2 : 1;
+    const rows = (vertical ? 2 : 1) + (this._config?.features?.length || 0);
     return { columns: 6, rows, min_columns: vertical ? 3 : 6, min_rows: rows };
   }
 
@@ -1023,36 +977,40 @@ class TileSliderCard extends HTMLElement {
 
     const slider = readSliderInfo(this._config, entity);
     const picture = this._config.show_entity_picture ? this.entityPicture(entity) : undefined;
-    const structure = JSON.stringify([entity.entity_id, !!picture]);
-    if (structure !== this._structure) this.build(structure, !!picture);
+    const hasFeatures = !!this._config.features?.length;
+    const structure = JSON.stringify([entity.entity_id, !!picture, hasFeatures]);
+    if (structure !== this._structure) this.build(structure, !!picture, hasFeatures);
     this.update(entity, slider, picture);
   }
 
   private renderWarning() {
     this._structure = undefined;
     const hass = this._hass;
-    const text = this._config?.entity
-      ? hass?.localize?.('ui.panel.lovelace.warning.entity_not_found', { entity: this._config.entity }) ||
-        `Entity not available: ${this._config.entity}`
-      : ownString(hass, 'entity_required')!;
-    this._root.innerHTML = `<style>${STYLES}</style><ha-card class="warning"><ha-icon icon="mdi:alert-outline"></ha-icon><span></span></ha-card>`;
-    this._root.querySelector('span')!.textContent = text;
+    const text =
+      hass?.localize?.('ui.panel.lovelace.warning.entity_not_found', { entity: this._config?.entity || '[empty]' }) ||
+      `Entity not available: ${this._config?.entity}`;
+    // Same warning element as the built-in tile card.
+    this._root.innerHTML = '<hui-warning></hui-warning>';
+    this._root.querySelector('hui-warning')!.textContent = text;
   }
 
-  private build(structure: string, hasPicture: boolean) {
+  private build(structure: string, hasPicture: boolean, hasFeatures: boolean) {
     this._structure = structure;
     this._root.innerHTML = `
       <style>${STYLES}</style>
       <ha-card>
-        <div class="fill"></div>
-        <div class="background" tabindex="0" aria-labelledby="name"></div>
-        <div class="container">
-          <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
-          <ha-tile-info>
-            <span slot="primary" class="primary" id="name"></span>
-            <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
-          </ha-tile-info>
+        <div class="main">
+          <div class="fill"></div>
+          <div class="background" tabindex="0" aria-labelledby="name"></div>
+          <div class="container">
+            <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
+            <ha-tile-info>
+              <span slot="primary" class="primary" id="name"></span>
+              <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
+            </ha-tile-info>
+          </div>
         </div>
+        ${hasFeatures ? '<hui-card-features></hui-card-features>' : ''}
       </ha-card>
     `;
     const background = this._root.querySelector('.background') as HTMLElement;
@@ -1109,12 +1067,25 @@ class TileSliderCard extends HTMLElement {
     (this._root.querySelector('.primary') as HTMLElement).textContent = name;
     stateDisplay.hass = hass;
     stateDisplay.stateObj = entity;
-    stateDisplay.content = this.visibleContent(entity);
+    // Nothing configured: let state-display choose, like the built-in tile card (brightness, current temperature…).
+    stateDisplay.content = this.stateContent() === undefined && this.showState(entity) ? undefined : this.visibleContent(entity);
     stateDisplay.timeFormat = config.time_format;
     stateDisplay.name = name;
 
+    card.classList.toggle('vertical-slider', this.verticalSlider());
+    card.classList.toggle('has-features', !!config.features?.length);
+    const features = this._root.querySelector('hui-card-features') as any;
+    if (features) {
+      features.hass = hass;
+      features.context = { entity_id: entity.entity_id };
+      features.features = config.features;
+      features.color = config.color;
+      features.position = 'bottom';
+    }
+
     if (controllable) {
       background.setAttribute('role', 'slider');
+      background.setAttribute('aria-orientation', this.verticalSlider() ? 'vertical' : 'horizontal');
       background.setAttribute('aria-valuemin', String(slider!.min));
       background.setAttribute('aria-valuemax', String(slider!.max));
     } else {
@@ -1122,7 +1093,11 @@ class TileSliderCard extends HTMLElement {
       for (const attr of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext']) background.removeAttribute(attr);
     }
 
-    if (this._dragValue === undefined) this.showValue(this.displayValue(slider), slider, entity);
+    if (this._drag === undefined) this.showValues(this.displayValues(slider), slider, entity);
+  }
+
+  private verticalSlider(): boolean {
+    return this._config?.vertical === true && this._config?.slider?.vertical === true;
   }
 
   private updateBadge(icon: HTMLElement, entity: HassEntity) {
@@ -1137,19 +1112,22 @@ class TileSliderCard extends HTMLElement {
     }
   }
 
-  /** Value the slider shows: the one being dragged, the one just sent, or the entity's. */
-  private displayValue(slider: SliderInfo | null): number | undefined {
+  /** Values the slider shows: the ones being dragged, the ones just sent, or the entity's. */
+  private displayValues(slider: SliderInfo | null): number[] | undefined {
     if (!slider) return undefined;
-    if (this._dragValue !== undefined) return this._dragValue;
+    if (this._drag) return this._drag;
     if (this._pending) {
-      const reached = Math.abs(slider.value - this._pending.value) <= slider.step / 2 + 1e-9;
-      if (!reached && Date.now() < this._pending.until) return this._pending.value;
+      const pending = this._pending.values;
+      const reached =
+        pending.length === slider.values.length &&
+        pending.every((v, i) => Math.abs(slider.values[i] - v) <= slider.step / 2 + 1e-9);
+      if (!reached && Date.now() < this._pending.until && pending.length === slider.values.length) return pending;
       this._pending = undefined;
     }
-    return slider.value;
+    return slider.values;
   }
 
-  private showValue(value: number | undefined, slider: SliderInfo | null, entity: HassEntity) {
+  private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity) {
     const fill = this._root.querySelector('.fill') as HTMLElement | null;
     const background = this._root.querySelector('.background') as HTMLElement | null;
     const label = this._root.querySelector('.slider-value') as HTMLElement | null;
@@ -1157,12 +1135,15 @@ class TileSliderCard extends HTMLElement {
     const secondary = this._root.querySelector('.secondary') as HTMLElement | null;
     if (!fill || !background || !label || !stateDisplay || !secondary) return;
 
-    const editing = this._dragValue !== undefined;
-    const ratio = slider && value !== undefined ? Math.min(1, Math.max(0, (value - slider.min) / (slider.max - slider.min))) : 0;
-    fill.style.setProperty('--slider-value', String(ratio));
-    const text = slider && value !== undefined ? this.formatSliderValue(entity, slider.attribute, value) : '';
-    if (background.getAttribute('role') === 'slider' && value !== undefined) {
-      background.setAttribute('aria-valuenow', String(value));
+    const editing = this._drag !== undefined;
+    const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
+    const start = values && values.length > 1 ? ratio(values[0]) : 0;
+    const end = values?.length ? ratio(values[values.length - 1]) : 0;
+    fill.style.setProperty('--slider-start', String(start));
+    fill.style.setProperty('--slider-end', String(end));
+    const text = slider && values?.length ? values.map((v) => this.formatSliderValue(entity, slider.attribute, v)).join(' – ') : '';
+    if (background.getAttribute('role') === 'slider' && values?.length) {
+      background.setAttribute('aria-valuenow', String(values[values.length - 1]));
       background.setAttribute('aria-valuetext', text);
     }
     // While sliding, the state line shows the new value, like the built-in slider features.
@@ -1375,15 +1356,32 @@ class TileSliderCard extends HTMLElement {
     const entity = this.entity;
     const slider = entity ? readSliderInfo(this._config, entity) : null;
     const canSlide = surface === 'tile' && !!entity && this.sliderControllable(entity, slider);
+    const vertical = this.verticalSlider();
+    const rect = (this._root.querySelector('.main') as HTMLElement | null)?.getBoundingClientRect() || this.getBoundingClientRect();
+    const startValues = canSlide ? this.displayValues(slider) : undefined;
+    let thumb = startValues ? startValues.length - 1 : 0;
+    if (startValues && startValues.length > 1 && slider) {
+      // Range: move the end closest to where the card was touched.
+      const rtl = getComputedStyle(this).direction === 'rtl';
+      const pos = vertical
+        ? 1 - (ev.clientY - rect.top) / (rect.height || 1)
+        : rtl
+          ? 1 - (ev.clientX - rect.left) / (rect.width || 1)
+          : (ev.clientX - rect.left) / (rect.width || 1);
+      const ratios = startValues.map((v) => (v - slider.min) / (slider.max - slider.min));
+      thumb = Math.abs(pos - ratios[0]) < Math.abs(pos - ratios[1]) ? 0 : 1;
+    }
     const gesture: Gesture = {
       pointerId: ev.pointerId,
       surface,
       startX: ev.clientX,
       startY: ev.clientY,
-      width: this.getBoundingClientRect().width || 1,
+      size: (vertical ? rect.height : rect.width) || 1,
+      vertical,
+      thumb,
       dragging: false,
       held: false,
-      startValue: canSlide ? this.displayValue(slider) : undefined,
+      startValues,
     };
     // Mouse and pen are captured straight away; touch waits to know whether the user is scrolling.
     if (ev.pointerType !== 'touch') element.setPointerCapture?.(ev.pointerId);
@@ -1401,12 +1399,15 @@ class TileSliderCard extends HTMLElement {
   private onPointerMove(ev: PointerEvent, element: HTMLElement) {
     const gesture = this._gesture;
     if (!gesture || gesture.pointerId !== ev.pointerId || gesture.held) return;
+    const rtl = getComputedStyle(this).direction === 'rtl';
     const dx = ev.clientX - gesture.startX;
     const dy = ev.clientY - gesture.startY;
+    const along = gesture.vertical ? -dy : rtl ? -dx : dx;
+    const across = gesture.vertical ? dx : dy;
 
     if (!gesture.dragging) {
       if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
-      if (gesture.startValue === undefined || Math.abs(dy) > Math.abs(dx)) {
+      if (!gesture.startValues || Math.abs(across) > Math.abs(along)) {
         // Scrolling, or nothing to slide: it is no longer a tap.
         element.releasePointerCapture?.(ev.pointerId);
         this.endGesture();
@@ -1421,12 +1422,24 @@ class TileSliderCard extends HTMLElement {
     ev.preventDefault();
     const entity = this.entity;
     const slider = entity ? readSliderInfo(this._config, entity) : null;
-    if (!entity || !slider) return;
+    if (!entity || !slider || !gesture.startValues) return;
     // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    const delta = ((rtl ? -dx : dx) / gesture.width) * (slider.max - slider.min);
-    this._dragValue = snap(gesture.startValue! + delta, slider);
-    this.showValue(this._dragValue, slider, entity);
+    const delta = (along / gesture.size) * (slider.max - slider.min);
+    this._drag = this.moveThumb(gesture.startValues, gesture.thumb, gesture.startValues[gesture.thumb] + delta, slider);
+    this.showValues(this._drag, slider, entity);
+  }
+
+  /** New values after moving one of them; the two ends of a range never cross. */
+  private moveThumb(values: number[], thumb: number, value: number, slider: SliderInfo): number[] {
+    const next = [...values];
+    let min = slider.min;
+    let max = slider.max;
+    if (next.length > 1) {
+      if (thumb === 0) max = next[1] - slider.step;
+      else min = next[0] + slider.step;
+    }
+    next[thumb] = snap(Math.min(max, Math.max(min, value)), slider);
+    return next;
   }
 
   private onPointerUp(ev: PointerEvent, element: HTMLElement) {
@@ -1435,10 +1448,10 @@ class TileSliderCard extends HTMLElement {
     if (gesture.surface === 'icon') ev.stopPropagation();
     element.releasePointerCapture?.(ev.pointerId);
 
-    const value = this._dragValue;
+    const values = this._drag;
     this.endGesture();
     if (gesture.dragging) {
-      if (value !== undefined) this.commit(value);
+      if (values) this.commit(values);
     } else if (!gesture.held) {
       this.handleTap(gesture.surface);
     }
@@ -1453,7 +1466,7 @@ class TileSliderCard extends HTMLElement {
   private endGesture() {
     if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
     this._gesture = undefined;
-    this._dragValue = undefined;
+    this._drag = undefined;
     this.toggleAttribute('pressed', false);
     this._root.querySelector('ha-card')?.classList.remove('dragging');
   }
@@ -1487,7 +1500,10 @@ class TileSliderCard extends HTMLElement {
     const slider = entity ? readSliderInfo(this._config, entity) : null;
     if (!entity || !slider || !this.sliderControllable(entity, slider)) return;
 
-    const current = this._dragValue ?? this.displayValue(slider) ?? slider.min;
+    const current = this._drag ?? this.displayValues(slider) ?? [slider.min];
+    // In a range, the arrows move the high end, and with Shift the low end.
+    const thumb = current.length > 1 && !ev.shiftKey ? 1 : 0;
+    const value = current[thumb];
     const big = Math.max(slider.step, (slider.max - slider.min) / 10);
     const rtl = getComputedStyle(this).direction === 'rtl';
     const deltas: Record<string, number> = {
@@ -1499,38 +1515,38 @@ class TileSliderCard extends HTMLElement {
       PageDown: -big,
     };
     let next: number | undefined;
-    if (ev.key in deltas) next = current + deltas[ev.key];
+    if (ev.key in deltas) next = value + deltas[ev.key];
     else if (ev.key === 'Home') next = slider.min;
     else if (ev.key === 'End') next = slider.max;
     if (next === undefined) return;
 
     ev.preventDefault();
-    this._dragValue = snap(next, slider);
-    this.showValue(this._dragValue, slider, entity);
+    this._drag = this.moveThumb(current, thumb, next, slider);
+    this.showValues(this._drag, slider, entity);
     // Sent after a short pause, so holding an arrow key makes a single call.
     window.clearTimeout(this._keyTimer);
     this._keyTimer = window.setTimeout(() => {
-      const value = this._dragValue;
-      this._dragValue = undefined;
-      if (value !== undefined) this.commit(value);
+      const values = this._drag;
+      this._drag = undefined;
+      if (values) this.commit(values);
     }, KEYBOARD_COMMIT_DELAY);
   }
 
-  private commit(value: number) {
+  private commit(values: number[]) {
     const entity = this.entity;
     const slider = entity ? readSliderInfo(this._config, entity) : null;
     if (!entity || !slider || !this._hass) return;
-    if (value === slider.value) {
+    if (values.length === slider.values.length && values.every((v, i) => v === slider.values[i])) {
       this._pending = undefined;
-      this.showValue(value, slider, entity);
+      this.showValues(values, slider, entity);
       return;
     }
     // Keep showing the new value until Home Assistant reports it, so the slider does not jump back.
-    this._pending = { value, until: Date.now() + PENDING_TIMEOUT };
+    this._pending = { values, until: Date.now() + PENDING_TIMEOUT };
     window.clearTimeout(this._pendingTimer);
     this._pendingTimer = window.setTimeout(() => this.requestRender(), PENDING_TIMEOUT + 50);
-    this.showValue(value, slider, entity);
-    this.callValueService(entity, slider.attribute, value).catch((err) => {
+    this.showValues(values, slider, entity);
+    this.callValueService(entity, slider.attribute, values).catch((err) => {
       this._pending = undefined;
       this.requestRender();
       this.dispatchEvent(
@@ -1539,9 +1555,18 @@ class TileSliderCard extends HTMLElement {
     });
   }
 
-  private async callValueService(entity: HassEntity, attribute: string, value: number) {
+  private async callValueService(entity: HassEntity, attribute: string, values: number[]) {
     const hass = this._hass!;
     const cfg = this._config?.slider || {};
+    const value = values[values.length - 1];
+    if (values.length > 1 && !cfg.service) {
+      await hass.callService('climate', 'set_temperature', {
+        entity_id: entity.entity_id,
+        target_temp_low: values[0],
+        target_temp_high: values[1],
+      });
+      return;
+    }
     if (cfg.service) {
       const [domain, service] = cfg.service.split('.');
       const data = templateData(cfg.service_data || {}, value, entity);
@@ -1575,18 +1600,39 @@ const STYLES = `
   ha-card.vertical {
     min-height: calc(var(--row-height, 56px) * 2 + var(--row-gap, 8px));
   }
+  ha-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    position: relative;
+    flex: 1;
+    min-height: calc(var(--row-height, 56px) - 2 * var(--ha-card-border-width, 1px));
+  }
+  hui-card-features {
+    --feature-color: var(--tile-color);
+    padding: 0 var(--ha-space-3, 12px) var(--ha-space-3, 12px) var(--ha-space-3, 12px);
+    box-sizing: border-box;
+    margin: 0 calc(-1 * var(--ha-card-border-width, 1px)) calc(-1 * var(--ha-card-border-width, 1px));
+    width: auto;
+  }
   .fill {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: calc(var(--slider-start, 0) * 100%);
+    inset-inline-end: calc((1 - var(--slider-end, 0)) * 100%);
     background-color: var(--tile-color);
     opacity: var(--tile-slider-fill-opacity, 0.2);
-    transform-origin: left center;
-    transform: scaleX(var(--slider-value, 0));
-    transition: transform 300ms ease-in-out, background-color 180ms ease-in-out;
+    transition: inset-inline-start 300ms ease-in-out, inset-inline-end 300ms ease-in-out, background-color 180ms ease-in-out;
     pointer-events: none;
   }
-  :host(:dir(rtl)) .fill {
-    transform-origin: right center;
+  ha-card.vertical-slider .fill {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    top: calc((1 - var(--slider-end, 0)) * 100%);
+    bottom: calc(var(--slider-start, 0) * 100%);
+    transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
   }
   ha-card:not(.has-slider) .fill,
   ha-card.no-slider-color .fill {
@@ -1604,6 +1650,9 @@ const STYLES = `
   }
   ha-card.controllable .background {
     touch-action: pan-y;
+  }
+  ha-card.controllable.vertical-slider .background {
+    touch-action: pan-x;
   }
   .background::after {
     content: "";
@@ -1637,6 +1686,10 @@ const STYLES = `
     padding: 0 10px;
     box-sizing: border-box;
     pointer-events: none;
+  }
+  ha-card.has-features .container {
+    height: calc(100% + var(--ha-card-border-width, 1px));
+    margin-bottom: 0;
   }
   ha-card.vertical .container {
     flex-direction: column;
@@ -1769,3 +1822,21 @@ if (!(window as any).customCards.some((card: any) => card.type === 'tile-slider-
     documentationURL: 'https://github.com/jjprz/tile-slider-card',
   });
 }
+
+// Exported for the tests in test/.
+export {
+  defaultIconAction,
+  defaultRange,
+  defaultSliderAttribute,
+  readSliderInfo,
+  snap,
+  stateColorCss,
+  stateContentHasTimestamp,
+  templateData,
+  t,
+  STRINGS,
+  HA_KEYS,
+  VALUE_SERVICES,
+  TileSliderCard,
+  TileSliderCardEditor,
+};
