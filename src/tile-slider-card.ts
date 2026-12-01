@@ -1,3 +1,10 @@
+/*
+ * Tile Slider Card
+ * A Home Assistant tile card whose whole surface is a slider.
+ * It reuses Home Assistant's own tile building blocks (ha-tile-icon, ha-tile-info,
+ * state-display) and translations, so it looks and reads like the built-in Tile card.
+ */
+
 type HassEntity = {
   entity_id: string;
   state: string;
@@ -13,22 +20,21 @@ type EntityNameConfig = string | EntityNameItem | EntityNameItem[];
 
 type HomeAssistant = {
   states: Record<string, HassEntity>;
-  services?: Record<string, Record<string, { name?: string; description?: string }>>;
   entities?: Record<string, any>;
   devices?: Record<string, any>;
   areas?: Record<string, any>;
-  floors?: Record<string, any>;
   locale?: { language: string };
+  language?: string;
   callService: (domain: string, service: string, data?: Record<string, any>) => Promise<any>;
   localize?: (key: string, ...args: any[]) => string;
   formatEntityState?: (stateObj: HassEntity, state?: string) => string;
   formatEntityName?: (stateObj: HassEntity, name: EntityNameConfig | undefined, options?: any) => string;
   formatEntityAttributeName?: (stateObj: HassEntity, attribute: string) => string;
-  formatEntityAttributeValue?: (stateObj: HassEntity, attribute: string) => string;
+  formatEntityAttributeValue?: (stateObj: HassEntity, attribute: string, value?: any) => string;
   hassUrl?: (path: string) => string;
 };
 
-type AttributeConfig = string | { attribute: string; name?: string; unit?: string; format?: string };
+type AttributeConfig = string | { attribute: string };
 
 type SliderValueSource = 'state' | 'attribute';
 
@@ -44,22 +50,12 @@ type SliderConfig = {
   service_data?: Record<string, any>;
 };
 
-type SliderEditorConfig = SliderConfig;
-
 type ActionConfig = {
-  action?: 'toggle' | 'more-info' | 'perform-action' | 'call-service' | 'navigate' | 'url' | 'assist' | 'none';
+  action?: string;
   service?: string;
   service_data?: Record<string, any>;
   perform_action?: string;
   data?: Record<string, any>;
-  target?: Record<string, any>;
-  entity?: string;
-  navigation_path?: string;
-  navigation_replace?: boolean;
-  url_path?: string;
-  confirmation?: boolean | Record<string, any>;
-  pipeline_id?: string;
-  start_listening?: boolean;
   [key: string]: any;
 };
 
@@ -74,579 +70,504 @@ type TileSliderCardConfig = {
   hide_state_when_off?: boolean;
   hide_slider_when_off?: boolean;
   vertical?: boolean;
-  features_position?: 'bottom' | 'inline';
-  state?: { show?: boolean };
   state_content?: string | string[];
+  time_format?: string;
+  slider?: SliderConfig;
+  tap_action?: ActionConfig;
+  hold_action?: ActionConfig;
+  double_tap_action?: ActionConfig;
+  icon_tap_action?: ActionConfig;
+  icon_hold_action?: ActionConfig;
+  icon_double_tap_action?: ActionConfig;
+  // Options of older versions, still read for backwards compatibility.
+  state?: { show?: boolean };
+  icon_action?: ActionConfig;
+  features_position?: string;
   display_attribute?: string;
   display_attribute_2?: string;
   display_attribute_3?: string;
   attributes?: AttributeConfig[] | AttributeConfig;
-  slider?: SliderConfig;
-  icon_tap_action?: ActionConfig;
-  icon_hold_action?: ActionConfig;
-  icon_double_tap_action?: ActionConfig;
-  double_tap_action?: ActionConfig;
-  icon_action?: ActionConfig;
-  tap_action?: ActionConfig;
-  hold_action?: ActionConfig;
 };
 
-type TileSliderCardEditorData = Omit<TileSliderCardConfig, 'slider'> & {
-  content_layout?: 'horizontal' | 'vertical';
-  slider?: SliderEditorConfig;
-};
+type TileSliderCardEditorData = TileSliderCardConfig & { content_layout?: 'horizontal' | 'vertical' };
 
 type HassAction = 'tap' | 'hold' | 'double_tap';
 type ActionSurface = 'tile' | 'icon';
-type OptionalActionKey = 'hold_action' | 'icon_hold_action' | 'double_tap_action' | 'icon_double_tap_action';
 
-const VERSION = '0.3.28';
-console.info("%c TILE-SLIDER-CARD %c ".concat(VERSION," "),"color: pink; background: purple; font-weight: 700;","color: purple; background: pink; font-weight: 700;");
+type SliderInfo = { attribute: string; value: number; min: number; max: number; step: number };
 
-const OPTIONAL_ACTION_KEYS: OptionalActionKey[] = [
-  'hold_action',
-  'icon_hold_action',
-  'double_tap_action',
-  'icon_double_tap_action',
-];
+const VERSION = '1.0.0';
+console.info(
+  `%c TILE-SLIDER-CARD %c ${VERSION} `,
+  'color: pink; background: purple; font-weight: 700;',
+  'color: purple; background: pink; font-weight: 700;'
+);
 
-const DEFAULT_STATE_ACTIVE_COLOR = 'var(--state-active-color, var(--amber-color))';
+const HOLD_DELAY = 500;
+const DOUBLE_TAP_DELAY = 250;
+const DRAG_THRESHOLD = 6;
+const PENDING_TIMEOUT = 5000;
+const KEYBOARD_COMMIT_DELAY = 600;
 
-const STATE_ACTIVE_COLOR_BY_DOMAIN: Record<string, string> = {
-  binary_sensor: 'amber',
-  cover: 'purple',
-  device_tracker: 'blue',
-  fan: 'cyan',
-  lawn_mower: 'teal',
-  light: 'amber',
-  media_player: 'light-blue',
-  person: 'blue',
-  plant: 'red',
-  siren: 'red',
-  switch: 'amber',
-  update: 'orange',
-  vacuum: 'teal',
-  valve: 'blue',
-};
+const OPTIONAL_ACTION_KEYS = ['hold_action', 'icon_hold_action', 'double_tap_action', 'icon_double_tap_action'] as const;
 
-function stateActiveColor(entity?: HassEntity): string {
-  const domain = entity?.entity_id.split('.')[0];
-  const fallbackColor = domain ? STATE_ACTIVE_COLOR_BY_DOMAIN[domain] : undefined;
-  if (!domain || !fallbackColor) return DEFAULT_STATE_ACTIVE_COLOR;
-  return `var(--state-${domain}-active-color, var(--${fallbackColor}-color))`;
+// Same lists Home Assistant's frontend uses for the tile card.
+const DOMAINS_TOGGLE = new Set(['fan', 'input_boolean', 'light', 'switch', 'group', 'automation', 'humidifier', 'valve']);
+const TIMESTAMP_STATE_DOMAINS = new Set([
+  'ai_task', 'button', 'conversation', 'event', 'image', 'infrared', 'input_button', 'notify',
+  'radio_frequency', 'scene', 'stt', 'tag', 'tts', 'wake_word', 'datetime',
+]);
+const TIMESTAMP_CONTENTS = ['last_updated', 'last_changed', 'last_triggered'];
+const UNAVAILABLE_STATES = ['unavailable', 'unknown'];
+
+const domainOf = (entityId?: string) => (entityId || '').split('.')[0];
+
+function defaultIconAction(entityId?: string): string {
+  if (!entityId) return 'more-info';
+  const domain = domainOf(entityId);
+  return DOMAINS_TOGGLE.has(domain) || ['button', 'input_button', 'scene'].includes(domain) ? 'toggle' : 'none';
 }
 
-type TranslationSection =
-  | 'labels'
-  | 'helpers'
-  | 'attributes'
-  | 'sections'
-  | 'options'
-  | 'errors'
-  | 'aria'
-  | 'messages';
+/* ------------------------------------------------------------------ */
+/* Translations                                                        */
+/* ------------------------------------------------------------------ */
 
-type TranslationBundle = Partial<Record<TranslationSection, Record<string, string>>>;
-
-const EN_TRANSLATION: Required<TranslationBundle> = {
-  labels: {
-    entity: 'Entity',
-    name: 'Name',
-    icon: 'Icon',
-    color: 'Color',
-    show_entity_picture: 'Show entity picture',
-    hide_state: 'Hide state',
-    hide_state_when_off: 'Hide state when off',
-    hide_slider_when_off: 'Hide slider when off',
-    vertical: 'Vertical layout',
-    content_layout: 'Content layout',
-    show: 'Show state',
-    controllable: 'Allow sliding',
-    value_source: 'Slider value',
-    attribute: 'Slider attribute',
-    min: 'Minimum',
-    max: 'Maximum',
-    step: 'Step',
-    service: 'Custom service',
-    service_data: 'Service data',
-    state_content: 'State content',
-    tap_action: 'Tap action',
-    hold_action: 'Hold action',
-    double_tap_action: 'Double tap action',
-    icon_tap_action: 'Icon tap action',
-    icon_hold_action: 'Icon hold action',
-    icon_double_tap_action: 'Icon double tap action',
-  },
-  helpers: {
-    color: 'Inactive states, for example off or closed, will not be colored.',
-    hide_state_when_off: 'Hides the main state only when the entity is off.',
-    hide_slider_when_off: 'Removes the slider color only when the entity is off.',
-    controllable: 'Allows changing the value by dragging. Sensors are always read-only.',
-    attribute: 'Optional. Real entity attribute controlled by the slider. Leave empty to choose one automatically by domain.',
-    service: 'Select a Home Assistant service, or type domain.service manually.',
-    service_data: 'Optional. You can use {{ value }} and {{ entity_id }}.',
-    tap_action: 'Official Home Assistant action for tapping the tile.',
-    hold_action: 'Official Home Assistant action for holding the tile.',
-    double_tap_action: 'Official Home Assistant action for double tapping the tile.',
-    icon_tap_action: 'Official Home Assistant action for tapping the icon.',
-    icon_hold_action: 'Official Home Assistant action for holding the icon.',
-    icon_double_tap_action: 'Official Home Assistant action for double tapping the icon.',
-  },
-  attributes: {
-    brightness: 'Brightness',
-    color_temp_kelvin: 'Color temperature Kelvin',
-    current_position: 'Current position',
-    current_tilt_position: 'Current tilt',
-    position: 'Position',
-    percentage: 'Percentage',
-    preset_mode: 'Preset mode',
-    temperature: 'Target temperature',
-    current_temperature: 'Current temperature',
-    target_temp_low: 'Target low temperature',
-    target_temp_high: 'Target high temperature',
-    humidity: 'Humidity',
-    current_humidity: 'Current humidity',
-    battery_level: 'Battery',
-    effect: 'Effect',
-    color_temp: 'Color temperature',
-    rgb_color: 'RGB color',
-    hs_color: 'HS color',
-    device_class: 'Device class',
-    state_class: 'State class',
-    volume_level: 'Volume',
-    media_title: 'Title',
-    media_artist: 'Artist',
-    media_album_name: 'Album',
-    fan_speed: 'Speed',
-    status: 'Internal status',
-    mode: 'Mode',
-    min: 'Minimum',
-    max: 'Maximum',
-    min_temp: 'Minimum temperature',
-    max_temp: 'Maximum temperature',
-    target_temp_step: 'Temperature step',
-    unit_of_measurement: 'Unit of measurement',
-    friendly_name: 'Friendly name',
-  },
-  sections: {
-    content: 'Content',
-    interactions: 'Interactions',
-    features: 'Features',
-  },
-  options: {
-    state: 'State',
-    attribute: 'Attribute',
-    horizontal: 'Horizontal',
-    vertical: 'Vertical',
-  },
-  errors: {
-    error_title: 'Configuration error',
-    error_message: 'Specify an entity',
-  },
-  aria: {
-    icon_action: 'Icon action',
-    slider: 'Slider',
-  },
-  messages: {
-    entity_not_found: 'Entity not found',
-  },
+// Labels Home Assistant already translates into every language it supports.
+const EDITOR = 'ui.panel.lovelace.editor.card';
+const HA_KEYS: Record<string, string> = {
+  entity: `${EDITOR}.generic.entity`,
+  name: `${EDITOR}.generic.name`,
+  icon: `${EDITOR}.generic.icon`,
+  color: `${EDITOR}.tile.color`,
+  color_helper: `${EDITOR}.tile.color_helper`,
+  show_entity_picture: `${EDITOR}.tile.show_entity_picture`,
+  hide_state: `${EDITOR}.tile.hide_state`,
+  state_content: `${EDITOR}.tile.state_content`,
+  time_format: `${EDITOR}.generic.time_format`,
+  content_layout: `${EDITOR}.tile.content_layout`,
+  horizontal: `${EDITOR}.tile.content_layout_options.horizontal`,
+  vertical: `${EDITOR}.tile.content_layout_options.vertical`,
+  tap_action: `${EDITOR}.generic.tap_action`,
+  hold_action: `${EDITOR}.generic.hold_action`,
+  double_tap_action: `${EDITOR}.generic.double_tap_action`,
+  icon_tap_action: `${EDITOR}.tile.icon_tap_action`,
+  icon_hold_action: `${EDITOR}.tile.icon_hold_action`,
+  icon_double_tap_action: `${EDITOR}.tile.icon_double_tap_action`,
+  content: `${EDITOR}.generic.content`,
+  interactions: `${EDITOR}.generic.interactions`,
+  state: `${EDITOR}.generic.state`,
+  min: `${EDITOR}.generic.minimum`,
+  max: `${EDITOR}.generic.maximum`,
 };
 
-const TRANSLATIONS: Record<string, TranslationBundle> = {
-  en: EN_TRANSLATION,
+// Only the texts that exist in this card and not in Home Assistant.
+const STRINGS: Record<string, Record<string, string>> = {
+  en: {
+    slider: 'Slider',
+    controllable: 'Allow sliding',
+    controllable_helper: 'Change the value by dragging across the card. Sensors are always read-only.',
+    value_source: 'Slider value',
+    attribute_source: 'Attribute',
+    attribute: 'Slider attribute',
+    step: 'Step',
+    service: 'Custom action',
+    service_helper: 'Optional, as domain.action. It receives the value instead of the default action.',
+    service_data: 'Action data',
+    service_data_helper: 'Optional. You can use {{ value }} and {{ entity_id }}.',
+    hide_state_when_off: 'Hide state when off',
+    hide_slider_when_off: 'No slider color when off',
+    entity_required: 'Select an entity',
+    icon_action: 'icon',
+  },
   es: {
-    labels: {
-      entity: 'Entidad',
-      name: 'Nombre',
-      icon: 'Icono',
-      color: 'Color',
-      show_entity_picture: 'Mostrar imagen de entidad',
-      hide_state: 'Ocultar estado',
-      hide_state_when_off: 'Ocultar estado si est\u00e1 apagado',
-      hide_slider_when_off: 'Ocultar Slider si est\u00e1 apagado',
-      vertical: 'Dise\u00f1o vertical',
-      content_layout: 'Dise\u00f1o del contenido',
-      show: 'Mostrar estado',
-      controllable: 'Permitir deslizar',
-      value_source: 'Valor del Slider',
-      attribute: 'Atributo del slider',
-      min: 'M\u00ednimo',
-      max: 'M\u00e1ximo',
-      step: 'Paso',
-      service: 'Servicio personalizado',
-      service_data: 'Datos del servicio',
-      state_content: 'Contenido del estado',
-      tap_action: 'Acci\u00f3n al tocar',
-      hold_action: 'Acci\u00f3n al mantener',
-      double_tap_action: 'Acci\u00f3n de doble toque',
-      icon_tap_action: 'Acci\u00f3n al tocar el icono',
-      icon_hold_action: 'Acci\u00f3n al mantener el icono',
-      icon_double_tap_action: 'Acci\u00f3n de doble toque en el icono',
-    },
-    helpers: {
-      color: 'El estado inactivo (por ejemplo, apagado, cerrado) no se colorear\u00e1.',
-      hide_state_when_off: 'Oculta el estado principal solo cuando la entidad est\u00e1 apagada.',
-      hide_slider_when_off: 'Quita el color del slider solo cuando la entidad est\u00e1 apagada.',
-      controllable: 'Permite cambiar el valor arrastrando. Los sensores siempre quedan en solo lectura.',
-      attribute: 'Opcional. Atributo real de la entidad que controla el slider. Si lo dejas vac\u00edo se elige autom\u00e1ticamente seg\u00fan el dominio.',
-      service: 'Selecciona un servicio de Home Assistant, o escribe dominio.servicio manualmente.',
-      service_data: 'Opcional. Puedes usar {{ value }} y {{ entity_id }}.',
-      tap_action: 'Acci\u00f3n oficial de Home Assistant al tocar el tile.',
-      hold_action: 'Acci\u00f3n oficial de Home Assistant al mantener pulsado el tile.',
-      double_tap_action: 'Acci\u00f3n oficial de Home Assistant al hacer doble toque en el tile.',
-      icon_tap_action: 'Acci\u00f3n oficial de Home Assistant al tocar el icono.',
-      icon_hold_action: 'Acci\u00f3n oficial de Home Assistant al mantener pulsado el icono.',
-      icon_double_tap_action: 'Acci\u00f3n oficial de Home Assistant al hacer doble toque en el icono.',
-    },
-    attributes: {
-      brightness: 'Brillo',
-      color_temp_kelvin: 'Temperatura de color Kelvin',
-      current_position: 'Posici\u00f3n actual',
-      current_tilt_position: 'Inclinaci\u00f3n actual',
-      position: 'Posici\u00f3n',
-      percentage: 'Porcentaje',
-      preset_mode: 'Modo predefinido',
-      temperature: 'Temperatura objetivo',
-      current_temperature: 'Temperatura actual',
-      target_temp_low: 'Temperatura m\u00ednima objetivo',
-      target_temp_high: 'Temperatura m\u00e1xima objetivo',
-      humidity: 'Humedad',
-      current_humidity: 'Humedad actual',
-      battery_level: 'Bater\u00eda',
-      effect: 'Efecto',
-      color_temp: 'Temperatura de color',
-      rgb_color: 'Color RGB',
-      hs_color: 'Color HS',
-      device_class: 'Clase de dispositivo',
-      state_class: 'Clase de estado',
-      volume_level: 'Volumen',
-      media_title: 'T\u00edtulo',
-      media_artist: 'Artista',
-      media_album_name: '\u00c1lbum',
-      fan_speed: 'Velocidad',
-      status: 'Estado interno',
-      mode: 'Modo',
-      min: 'M\u00ednimo',
-      max: 'M\u00e1ximo',
-      min_temp: 'Temperatura m\u00ednima',
-      max_temp: 'Temperatura m\u00e1xima',
-      target_temp_step: 'Paso de temperatura',
-      unit_of_measurement: 'Unidad de medida',
-      friendly_name: 'Nombre amigable',
-    },
-    sections: {
-      content: 'Contenido',
-      interactions: 'Interacciones',
-      features: 'Funcionalidades',
-    },
-    options: {
-      state: 'Estado',
-      attribute: 'Atributo',
-      horizontal: 'Horizontal',
-      vertical: 'Vertical',
-    },
-    errors: {
-      error_title: 'Error de configuraci\u00f3n',
-      error_message: 'Especifica una entidad',
-    },
-    aria: {
-      icon_action: 'Acci\u00f3n del icono',
-      slider: 'Slider',
-    },
-    messages: {
-      entity_not_found: 'Entidad no encontrada',
-    },
+    slider: 'Deslizador',
+    controllable: 'Permitir deslizar',
+    controllable_helper: 'Cambia el valor arrastrando sobre la tarjeta. Los sensores son siempre de solo lectura.',
+    value_source: 'Valor del deslizador',
+    attribute_source: 'Atributo',
+    attribute: 'Atributo del deslizador',
+    step: 'Paso',
+    service: 'Acción personalizada',
+    service_helper: 'Opcional, como dominio.acción. Recibe el valor en lugar de la acción predeterminada.',
+    service_data: 'Datos de la acción',
+    service_data_helper: 'Opcional. Puedes usar {{ value }} y {{ entity_id }}.',
+    hide_state_when_off: 'Ocultar estado si está apagado',
+    hide_slider_when_off: 'Sin color en el deslizador si está apagado',
+    entity_required: 'Selecciona una entidad',
+    icon_action: 'icono',
+  },
+  ca: {
+    slider: 'Control lliscant',
+    controllable: 'Permet lliscar',
+    controllable_helper: 'Canvia el valor arrossegant sobre la targeta. Els sensors són sempre de només lectura.',
+    value_source: 'Valor del control lliscant',
+    attribute_source: 'Atribut',
+    attribute: 'Atribut del control lliscant',
+    step: 'Pas',
+    service: 'Acció personalitzada',
+    service_helper: "Opcional, com a domini.acció. Rep el valor en lloc de l'acció predeterminada.",
+    service_data: "Dades de l'acció",
+    service_data_helper: 'Opcional. Pots fer servir {{ value }} i {{ entity_id }}.',
+    hide_state_when_off: "Amaga l'estat si està apagat",
+    hide_slider_when_off: 'Sense color al control si està apagat',
+    entity_required: 'Selecciona una entitat',
+    icon_action: 'icona',
   },
   fr: {
-    sections: { content: 'Contenu', interactions: 'Interactions', features: 'Fonctionnalit\u00e9s' },
-    options: { state: '\u00c9tat', horizontal: 'Horizontal', vertical: 'Vertical' },
-    errors: { error_title: 'Erreur de configuration', error_message: 'Indiquez une entit\u00e9' },
-    messages: { entity_not_found: 'Entit\u00e9 introuvable' },
+    slider: 'Curseur',
+    controllable: 'Autoriser le glissement',
+    controllable_helper: 'Modifiez la valeur en glissant sur la carte. Les capteurs sont toujours en lecture seule.',
+    value_source: 'Valeur du curseur',
+    attribute_source: 'Attribut',
+    attribute: 'Attribut du curseur',
+    step: 'Pas',
+    service: 'Action personnalisée',
+    service_helper: "Facultatif, sous la forme domaine.action. Elle reçoit la valeur à la place de l'action par défaut.",
+    service_data: "Données de l'action",
+    service_data_helper: 'Facultatif. Vous pouvez utiliser {{ value }} et {{ entity_id }}.',
+    hide_state_when_off: "Masquer l'état si éteint",
+    hide_slider_when_off: 'Curseur sans couleur si éteint',
+    entity_required: 'Sélectionnez une entité',
+    icon_action: 'icône',
   },
   de: {
-    sections: { content: 'Inhalt', interactions: 'Interaktionen', features: 'Funktionen' },
-    options: { state: 'Status', horizontal: 'Horizontal', vertical: 'Vertikal' },
-    errors: { error_title: 'Konfigurationsfehler', error_message: 'Geben Sie eine Entit\u00e4t an' },
-    messages: { entity_not_found: 'Entit\u00e4t nicht gefunden' },
+    slider: 'Schieberegler',
+    controllable: 'Schieben erlauben',
+    controllable_helper: 'Wert durch Ziehen über die Karte ändern. Sensoren sind immer schreibgeschützt.',
+    value_source: 'Wert des Schiebereglers',
+    attribute_source: 'Attribut',
+    attribute: 'Attribut des Schiebereglers',
+    step: 'Schrittweite',
+    service: 'Eigene Aktion',
+    service_helper: 'Optional, als domain.aktion. Sie erhält den Wert anstelle der Standardaktion.',
+    service_data: 'Aktionsdaten',
+    service_data_helper: 'Optional. Du kannst {{ value }} und {{ entity_id }} verwenden.',
+    hide_state_when_off: 'Status ausblenden, wenn aus',
+    hide_slider_when_off: 'Schieberegler ohne Farbe, wenn aus',
+    entity_required: 'Wähle eine Entität',
+    icon_action: 'Symbol',
   },
   it: {
-    sections: { content: 'Contenuto', interactions: 'Interazioni', features: 'Funzionalit\u00e0' },
-    options: { state: 'Stato', horizontal: 'Orizzontale', vertical: 'Verticale' },
-    errors: { error_title: 'Errore di configurazione', error_message: 'Specifica una entit\u00e0' },
-    messages: { entity_not_found: 'Entit\u00e0 non trovata' },
+    slider: 'Cursore',
+    controllable: 'Consenti scorrimento',
+    controllable_helper: 'Cambia il valore trascinando sulla scheda. I sensori sono sempre di sola lettura.',
+    value_source: 'Valore del cursore',
+    attribute_source: 'Attributo',
+    attribute: 'Attributo del cursore',
+    step: 'Passo',
+    service: 'Azione personalizzata',
+    service_helper: "Facoltativo, come dominio.azione. Riceve il valore al posto dell'azione predefinita.",
+    service_data: "Dati dell'azione",
+    service_data_helper: 'Facoltativo. Puoi usare {{ value }} e {{ entity_id }}.',
+    hide_state_when_off: 'Nascondi stato se spento',
+    hide_slider_when_off: 'Cursore senza colore se spento',
+    entity_required: "Seleziona un'entità",
+    icon_action: 'icona',
   },
   pt: {
-    sections: { content: 'Conte\u00fado', interactions: 'Intera\u00e7\u00f5es', features: 'Funcionalidades' },
-    options: { state: 'Estado', horizontal: 'Horizontal', vertical: 'Vertical' },
-    errors: { error_title: 'Erro de configura\u00e7\u00e3o', error_message: 'Especifique uma entidade' },
-    messages: { entity_not_found: 'Entidade n\u00e3o encontrada' },
+    slider: 'Controlo deslizante',
+    controllable: 'Permitir deslizar',
+    controllable_helper: 'Altere o valor arrastando sobre o cartão. Os sensores são sempre só de leitura.',
+    value_source: 'Valor do controlo deslizante',
+    attribute_source: 'Atributo',
+    attribute: 'Atributo do controlo deslizante',
+    step: 'Passo',
+    service: 'Ação personalizada',
+    service_helper: 'Opcional, como domínio.ação. Recebe o valor em vez da ação predefinida.',
+    service_data: 'Dados da ação',
+    service_data_helper: 'Opcional. Pode usar {{ value }} e {{ entity_id }}.',
+    hide_state_when_off: 'Ocultar estado se desligado',
+    hide_slider_when_off: 'Controlo sem cor se desligado',
+    entity_required: 'Selecione uma entidade',
+    icon_action: 'ícone',
+  },
+  nl: {
+    slider: 'Schuifregelaar',
+    controllable: 'Schuiven toestaan',
+    controllable_helper: 'Wijzig de waarde door over de kaart te slepen. Sensoren zijn altijd alleen-lezen.',
+    value_source: 'Waarde van de schuifregelaar',
+    attribute_source: 'Attribuut',
+    attribute: 'Attribuut van de schuifregelaar',
+    step: 'Stap',
+    service: 'Aangepaste actie',
+    service_helper: 'Optioneel, als domein.actie. Krijgt de waarde in plaats van de standaardactie.',
+    service_data: 'Actiegegevens',
+    service_data_helper: 'Optioneel. Je kunt {{ value }} en {{ entity_id }} gebruiken.',
+    hide_state_when_off: 'Status verbergen als uit',
+    hide_slider_when_off: 'Schuifregelaar zonder kleur als uit',
+    entity_required: 'Selecteer een entiteit',
+    icon_action: 'pictogram',
   },
 };
 
-function normalizeLanguage(language?: string) {
-  return (language || 'en').toLowerCase().split('-')[0];
+function languageOf(hass?: HomeAssistant): string {
+  return String(hass?.locale?.language || hass?.language || (typeof navigator !== 'undefined' ? navigator.language : 'en') || 'en');
 }
 
-function getPreferredLanguage(hass?: HomeAssistant): string {
-  if (hass?.locale?.language) return normalizeLanguage(hass.locale.language);
-  const browserLanguage = typeof navigator !== 'undefined' ? navigator.language : 'en';
-  return normalizeLanguage(browserLanguage);
+function ownString(hass: HomeAssistant | undefined, key: string): string | undefined {
+  const full = languageOf(hass).toLowerCase();
+  const base = full.split('-')[0];
+  return STRINGS[full]?.[key] ?? STRINGS[base]?.[key] ?? STRINGS.en[key];
 }
 
-function translate(language: string | undefined, section: TranslationSection, key: string) {
-  const lang = normalizeLanguage(language);
-  return TRANSLATIONS[lang]?.[section]?.[key] ?? EN_TRANSLATION[section][key] ?? key;
+/** Home Assistant's own translation first, then this card's texts, then the key. */
+function t(hass: HomeAssistant | undefined, key: string): string {
+  const haKey = HA_KEYS[key];
+  if (haKey && hass?.localize) {
+    const text = hass.localize(haKey);
+    if (text && text !== haKey) return text;
+  }
+  return ownString(hass, key) ?? key;
 }
 
-function translateOptional(language: string | undefined, section: TranslationSection, key: string) {
-  const lang = normalizeLanguage(language);
-  return TRANSLATIONS[lang]?.[section]?.[key] ?? (EN_TRANSLATION[section] as Record<string, string | undefined>)[key];
-}
+/* ------------------------------------------------------------------ */
+/* Slider model                                                        */
+/* ------------------------------------------------------------------ */
 
-function computeLabel(schema: { name?: string }, language?: string) {
-  return schema.name ? translate(language, 'labels', schema.name) : undefined;
-}
+const num = (value: any, fallback?: number): number | undefined => {
+  if (value === null || value === undefined || value === '' || typeof value === 'boolean' || Array.isArray(value)) return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+};
 
-function computeHelper(schema: { name?: string }, language?: string) {
-  return schema.name ? translateOptional(language, 'helpers', schema.name) : undefined;
-}
-
-function attributeOptionsSignature(entity?: HassEntity) {
-  if (!entity) return 'missing';
-  const attrs = Object.keys(entity.attributes || {}).sort((a, b) => a.localeCompare(b));
-  const numericAttrs = attrs.filter((attr) => isNumericAttributeValue(entity.attributes[attr]));
-  return `${entity.entity_id}:${isNumericStateValue(entity.state)}:${attrs.join('|')}:${numericAttrs.join('|')}`;
-}
-
-function isNumericAttributeValue(value: any) {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-function isNumericStateValue(value: any) {
-  return (
-    value !== undefined &&
-    value !== null &&
-    value !== '' &&
-    typeof value !== 'boolean' &&
-    !Array.isArray(value) &&
-    Number.isFinite(Number(value))
-  );
+function isMeasurementSensor(entity: HassEntity): boolean {
+  if (domainOf(entity.entity_id) !== 'sensor' || num(entity.state) === undefined) return false;
+  const attrs = entity.attributes || {};
+  return Boolean(attrs.unit_of_measurement || attrs.state_class === 'measurement');
 }
 
 function defaultSliderAttribute(entity?: HassEntity): string | undefined {
   if (!entity) return undefined;
-  const domain = entity.entity_id.split('.')[0];
-  if (domain === 'light') return 'brightness';
-  if (domain === 'cover') return 'current_position';
-  if (domain === 'climate') return 'temperature';
-  if (domain === 'water_heater') return 'temperature';
-  if (domain === 'fan') return 'percentage';
-  if (domain === 'input_number' || domain === 'number') return 'state';
-  if (domain === 'sensor' && isMeasurementSensor(entity)) return 'state';
-  return undefined;
+  switch (domainOf(entity.entity_id)) {
+    case 'light':
+      return 'brightness';
+    case 'cover':
+    case 'valve':
+      return 'current_position';
+    case 'climate':
+    case 'water_heater':
+      return 'temperature';
+    case 'fan':
+      return 'percentage';
+    case 'humidifier':
+      return 'humidity';
+    case 'media_player':
+      return 'volume_level';
+    case 'input_number':
+    case 'number':
+      return 'state';
+    case 'sensor':
+      return isMeasurementSensor(entity) ? 'state' : undefined;
+    default:
+      return undefined;
+  }
 }
 
-function sliderValueSourceFromConfig(
-  config?: TileSliderCardConfig | TileSliderCardEditorData,
-  entity?: HassEntity
-): SliderValueSource {
-  const slider = config?.slider as SliderEditorConfig | undefined;
+function sliderValueSourceFromConfig(config?: { slider?: SliderConfig }, entity?: HassEntity): SliderValueSource {
+  const slider = config?.slider;
   if (slider?.value_source) return slider.value_source;
   if (slider?.attribute === 'state') return 'state';
   if (!slider?.attribute && defaultSliderAttribute(entity) === 'state') return 'state';
   return 'attribute';
 }
 
-function attributeLabel(entity: HassEntity, attr: string, hass?: HomeAssistant, language?: string) {
-  if (attr === 'state') return translate(language, 'options', 'state');
-  return hass?.formatEntityAttributeName?.(entity, attr) || prettyAttributeLabel(attr, language);
+function sliderAttribute(config: TileSliderCardConfig | undefined, entity: HassEntity): string | undefined {
+  const cfg = config?.slider || {};
+  if (cfg.enabled === false) return undefined;
+  if (cfg.value_source === 'state') return 'state';
+  const fallback = defaultSliderAttribute(entity);
+  if (cfg.value_source === 'attribute') {
+    if (cfg.attribute && cfg.attribute !== 'state') return cfg.attribute;
+    return fallback === 'state' ? undefined : fallback;
+  }
+  return cfg.attribute || fallback;
 }
 
-function sliderAttributeOptionsFromEntity(entity?: HassEntity, hass?: HomeAssistant, language?: string) {
+function defaultSensorMax(value: number): number {
+  const abs = Math.abs(value);
+  if (abs <= 1) return 1;
+  if (abs <= 100) return 100;
+  const magnitude = 10 ** Math.floor(Math.log10(abs));
+  return Math.ceil(abs / magnitude) * magnitude;
+}
+
+/** Natural range of a value, read from the entity whenever possible. */
+function defaultRange(entity: HassEntity | undefined, attribute: string | undefined, value?: number) {
+  const attrs = entity?.attributes || {};
+  const domain = domainOf(entity?.entity_id);
+  if (!entity || !attribute) return { min: 0, max: 100, step: 1 };
+
+  if (attribute === 'state') {
+    if (domain === 'input_number' || domain === 'number') {
+      return { min: num(attrs.min, 0)!, max: num(attrs.max, 100)!, step: num(attrs.step, 1)! };
+    }
+    return { min: 0, max: defaultSensorMax(value ?? num(entity.state, 0)!), step: 1 };
+  }
+
+  switch (attribute) {
+    case 'brightness':
+      return { min: 0, max: 255, step: 1 };
+    case 'color_temp_kelvin':
+      return { min: num(attrs.min_color_temp_kelvin, 2000)!, max: num(attrs.max_color_temp_kelvin, 6500)!, step: 50 };
+    case 'percentage':
+      return { min: 0, max: 100, step: num(attrs.percentage_step, 1)! };
+    case 'volume_level':
+      return { min: 0, max: 1, step: 0.01 };
+    case 'humidity':
+      return { min: num(attrs.min_humidity, 0)!, max: num(attrs.max_humidity, 100)!, step: 1 };
+    case 'temperature':
+    case 'target_temp_low':
+    case 'target_temp_high':
+    case 'current_temperature': {
+      const fahrenheit = String(attrs.unit_of_measurement || '').includes('F');
+      return {
+        min: num(attrs.min_temp, fahrenheit ? 45 : 7)!,
+        max: num(attrs.max_temp, fahrenheit ? 95 : 35)!,
+        step: num(attrs.target_temp_step, fahrenheit ? 1 : 0.5)!,
+      };
+    }
+    default:
+      return { min: 0, max: 100, step: 1 };
+  }
+}
+
+// Action called for each attribute the slider can change.
+type ServiceCall = [string, string, Record<string, any>];
+const VALUE_SERVICES: Record<string, (domain: string, value: number) => ServiceCall | undefined> = {
+  brightness: (d, v) => (d === 'light' ? ['light', 'turn_on', { brightness: Math.round(v) }] : undefined),
+  color_temp_kelvin: (d, v) => (d === 'light' ? ['light', 'turn_on', { color_temp_kelvin: Math.round(v) }] : undefined),
+  current_position: (d, v) =>
+    d === 'cover'
+      ? ['cover', 'set_cover_position', { position: Math.round(v) }]
+      : d === 'valve'
+        ? ['valve', 'set_valve_position', { position: Math.round(v) }]
+        : undefined,
+  current_tilt_position: (d, v) => (d === 'cover' ? ['cover', 'set_cover_tilt_position', { tilt_position: Math.round(v) }] : undefined),
+  temperature: (d, v) => (d === 'climate' || d === 'water_heater' ? [d, 'set_temperature', { temperature: v }] : undefined),
+  humidity: (d, v) => (d === 'humidifier' || d === 'climate' ? [d, 'set_humidity', { humidity: Math.round(v) }] : undefined),
+  percentage: (d, v) => (d === 'fan' ? ['fan', 'set_percentage', { percentage: Math.round(v) }] : undefined),
+  volume_level: (d, v) => (d === 'media_player' ? ['media_player', 'volume_set', { volume_level: v }] : undefined),
+  state: (d, v) => (d === 'input_number' || d === 'number' ? [d, 'set_value', { value: v }] : undefined),
+};
+
+// Attributes that disappear when the entity is off (brightness, percentage…): the slider shows them as empty.
+const EMPTY_WHEN_OFF = new Set(['brightness', 'percentage', 'color_temp_kelvin', 'volume_level']);
+
+function readSliderInfo(config: TileSliderCardConfig | undefined, entity: HassEntity): SliderInfo | null {
+  const attribute = sliderAttribute(config, entity);
+  if (!attribute) return null;
+
+  const range = defaultRange(entity, attribute, num(attribute === 'state' ? entity.state : entity.attributes?.[attribute]));
+  const cfg = config?.slider || {};
+  const min = num(cfg.min, range.min)!;
+  const max = num(cfg.max, range.max)!;
+  const step = num(cfg.step, 0)! > 0 ? num(cfg.step)! : range.step > 0 ? range.step : 1;
+  if (!(max > min)) return null;
+
+  let value = attribute === 'state' ? num(entity.state) : num(entity.attributes?.[attribute]);
+  if (value === undefined) {
+    if (EMPTY_WHEN_OFF.has(attribute) && ['off', 'idle', 'standby'].includes(entity.state)) value = min;
+    else return null;
+  }
+  return { attribute, value, min, max, step };
+}
+
+function stepPrecision(step: number) {
+  const text = String(step);
+  if (text.includes('e-')) return Number(text.split('e-')[1]);
+  return text.includes('.') ? text.split('.')[1].length : 0;
+}
+
+function snap(value: number, slider: SliderInfo) {
+  const clamped = Math.min(slider.max, Math.max(slider.min, value));
+  const snapped = slider.min + Math.round((clamped - slider.min) / slider.step) * slider.step;
+  return Number(Math.min(slider.max, snapped).toFixed(stepPrecision(slider.step)));
+}
+
+function templateData(data: any, value: number, entity: HassEntity): any {
+  if (typeof data === 'string') {
+    if (/^\s*\{\{\s*value\s*\}\}\s*$/.test(data)) return value;
+    return data.replace(/\{\{\s*value\s*\}\}/g, String(value)).replace(/\{\{\s*entity_id\s*\}\}/g, entity.entity_id);
+  }
+  if (Array.isArray(data)) return data.map((item) => templateData(item, value, entity));
+  if (data && typeof data === 'object') {
+    return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, templateData(v, value, entity)]));
+  }
+  return data;
+}
+
+function stateContentHasTimestamp(entity: HassEntity | undefined, content?: string | string[]): boolean {
+  const items = content === undefined || content === null ? [] : Array.isArray(content) ? content : [content];
+  if (items.some((item) => TIMESTAMP_CONTENTS.includes(item))) return true;
+  if (!entity) return false;
+  if (!items.length || items.includes('state')) {
+    if (TIMESTAMP_STATE_DOMAINS.has(domainOf(entity.entity_id))) return true;
+    if (domainOf(entity.entity_id) === 'sensor' && ['timestamp', 'uptime'].includes(entity.attributes?.device_class)) return true;
+  }
+  return false;
+}
+
+/* ------------------------------------------------------------------ */
+/* Editor                                                              */
+/* ------------------------------------------------------------------ */
+
+const ICON_TEXT = 'M4,9H20V11H4V9M4,13H14V15H4V13Z';
+const ICON_GESTURE =
+  'M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z';
+const ICON_SLIDER =
+  'M3,17V19H9V17H3M3,5V7H13V5H3M13,21V19H21V17H13V15H11V21H13M7,9V11H3V13H7V15H9V9H7M21,13V11H11V13H21M15,9H17V7H21V5H17V3H15V9Z';
+
+function attributeLabel(hass: HomeAssistant | undefined, entity: HassEntity, attribute: string) {
+  if (attribute === 'state') return t(hass, 'state');
+  return hass?.formatEntityAttributeName?.(entity, attribute) || attribute.replace(/_/g, ' ');
+}
+
+function sliderAttributeOptions(hass: HomeAssistant | undefined, entity?: HassEntity) {
   if (!entity) return [];
-
-  const defaultAttribute = defaultSliderAttribute(entity);
-  const options: { value: string; label: string }[] = [];
-  const seen = new Set<string>();
-
-  const addOption = (attr: string) => {
-    if (seen.has(attr)) return;
-    seen.add(attr);
-    options.push({
-      value: attr,
-      label: attributeLabel(entity, attr, hass, language),
-    });
-  };
-
-  if (defaultAttribute && defaultAttribute !== 'state') {
-    addOption(defaultAttribute);
-  }
-
-  const attrs = Object.keys(entity.attributes || {}).sort((a, b) => a.localeCompare(b));
-  for (const attr of attrs) {
-    if (attr !== defaultAttribute && !isNumericAttributeValue(entity.attributes[attr])) continue;
-    addOption(attr);
-  }
-
-  return options;
+  const fallback = defaultSliderAttribute(entity);
+  const attrs = Object.keys(entity.attributes || {})
+    .filter((attr) => typeof entity.attributes[attr] === 'number' && Number.isFinite(entity.attributes[attr]))
+    .sort((a, b) => a.localeCompare(b));
+  const list = fallback && fallback !== 'state' ? [fallback, ...attrs.filter((a) => a !== fallback)] : attrs;
+  return list.map((attr) => ({ value: attr, label: attributeLabel(hass, entity, attr) }));
 }
 
-function sliderAttributePlaceholder(entity?: HassEntity, hass?: HomeAssistant, language?: string) {
-  const defaultAttribute = defaultSliderAttribute(entity);
-  return entity && defaultAttribute && defaultAttribute !== 'state'
-    ? attributeLabel(entity, defaultAttribute, hass, language)
-    : undefined;
-}
-
-function isValidSliderAttribute(entity: HassEntity, attribute: string) {
-  if (attribute === 'state') return isNumericStateValue(entity.state);
-  return isNumericAttributeValue(entity.attributes?.[attribute]);
-}
-
-function serviceOptionsFromHass(hass?: HomeAssistant) {
-  const services = hass?.services || {};
-  return Object.entries(services)
-    .flatMap(([domain, domainServices]) =>
-      Object.entries(domainServices || {}).map(([service, serviceInfo]) => {
-        const value = `${domain}.${service}`;
-        const name = serviceInfo?.name || serviceInfo?.description;
-        return {
-          value,
-          label: name ? `${value} (${name})` : value,
-        };
-      })
-    )
-    .sort((a, b) => a.value.localeCompare(b.value));
-}
-
-function serviceOptionsSignature(hass?: HomeAssistant) {
-  return serviceOptionsFromHass(hass).map((option) => option.value).join('|');
-}
-
-function prettyAttributeLabel(attr: string, language?: string) {
-  const translated = translate(language, 'attributes', attr);
-  if (translated !== attr) return translated;
-
-  return attr.replace(/_/g, ' ');
-}
-
-function isMeasurementSensor(entity: HassEntity): boolean {
-  if (entity.entity_id.split('.')[0] !== 'sensor') return false;
-  if (!Number.isFinite(Number(entity.state))) return false;
-
-  const attrs = entity.attributes || {};
-  const deviceClass = String(attrs.device_class || '');
-  const stateClass = String(attrs.state_class || '');
-  return Boolean(
-    attrs.unit_of_measurement ||
-      stateClass === 'measurement' ||
-      ['power', 'energy', 'current', 'voltage', 'temperature', 'humidity', 'monetary'].includes(deviceClass)
-  );
-}
-
-function numberFromAttribute(entity: HassEntity, attr: string, fallback: number) {
-  const value = Number(entity.attributes[attr]);
-  return Number.isFinite(value) ? value : fallback;
-}
-
-function defaultTemperatureSliderValues(entity: HassEntity) {
-  const maxFallback = numberFromAttribute(entity, 'max_temp', 35);
-  return {
-    min: numberFromAttribute(entity, 'min_temp', 5),
-    max: numberFromAttribute(entity, 'temperature', maxFallback),
-    step: numberFromAttribute(entity, 'target_temp_step', 0.5),
-  };
-}
-
-function defaultSliderValues(entity?: HassEntity) {
-  if (!entity) {
-    return { min: 0, max: 100, step: 1 };
-  }
-
-  const domain = entity.entity_id.split('.')[0];
-  const attribute = defaultSliderAttribute(entity);
-
-  if (domain === 'climate' || domain === 'water_heater') {
-    return defaultTemperatureSliderValues(entity);
-  }
-
-  if (attribute === 'brightness') return { min: 0, max: 255, step: 1 };
-
-  return { min: 0, max: 100, step: 1 };
-}
-
-function editorSchema(
-  entity?: HassEntity,
-  config?: TileSliderCardEditorData,
-  contentExpanded = false,
-  sliderExpanded = false,
-  language?: string,
-  hass?: HomeAssistant
-) {
-  const attributeOptions = sliderAttributeOptionsFromEntity(entity, hass, language);
-  const valueSource = sliderValueSourceFromConfig(config, entity);
-  const sliderDefaults = defaultSliderValues(entity);
-  const stateVisibilitySchema = [
-    { name: 'show_entity_picture', default: false, selector: { boolean: {} } },
-    { name: 'hide_state', default: false, selector: { boolean: {} } },
-    { name: 'hide_state_when_off', default: false, selector: { boolean: {} } },
-    { name: 'hide_slider_when_off', default: false, selector: { boolean: {} } },
-  ];
+function editorSchema(hass: HomeAssistant | undefined, entity: HassEntity | undefined, data: TileSliderCardEditorData) {
+  const valueSource = data.slider?.value_source || sliderValueSourceFromConfig(data, entity);
+  const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
 
   return [
     { name: 'entity', selector: { entity: {} } },
     {
-      type: 'expandable',
       name: 'content',
-      title: translate(language, 'sections', 'content'),
-      icon: 'mdi:text-short',
+      type: 'expandable',
       flatten: true,
-      expanded: contentExpanded,
+      iconPath: ICON_TEXT,
       schema: [
+        { name: 'name', selector: { entity_name: {} }, context: { entity: 'entity' } },
         {
-          name: 'name',
-          selector: { entity_name: {} },
-          context: { entity: 'entity' },
-        },
-        {
-          type: 'grid',
           name: '',
-          flatten: true,
-          column_min_width: '200px',
+          type: 'grid',
           schema: [
-            {
-              name: 'icon',
-              selector: { icon: {} },
-              context: { icon_entity: 'entity' },
-            },
-            {
-              name: 'color',
-              selector: {
-                ui_color: {
-                  default_color: 'state',
-                  include_state: true,
-                },
-              },
-            },
+            { name: 'icon', selector: { icon: {} }, context: { icon_entity: 'entity' } },
+            { name: 'color', selector: { ui_color: { default_color: 'state', include_state: true } } },
+            { name: 'show_entity_picture', selector: { boolean: {} } },
+            { name: 'hide_state', selector: { boolean: {} } },
           ],
         },
         {
-          type: 'grid',
-          name: '',
-          flatten: true,
-          column_min_width: '200px',
-          schema: stateVisibilitySchema,
-        },
-        {
           name: 'state_content',
-          selector: {
-            ui_state_content: {
-              allow_context: true,
-            },
-          },
-          context: {
-            filter_entity: 'entity',
-          },
+          selector: { ui_state_content: { allow_context: true } },
+          context: { filter_entity: 'entity' },
+        },
+        ...(showTimeFormat ? [{ name: 'time_format', selector: { ui_time_format: {} } }] : []),
+        {
+          name: '',
+          type: 'grid',
+          schema: [
+            ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
+            { name: 'hide_slider_when_off', selector: { boolean: {} } },
+          ],
         },
         {
           name: 'content_layout',
@@ -654,46 +575,31 @@ function editorSchema(
           selector: {
             select: {
               mode: 'box',
-              options: [
-                {
-                  label: translate(language, 'options', 'horizontal'),
-                  value: 'horizontal',
-                  image: {
-                    src: '/static/images/form/tile_content_layout_horizontal.svg',
-                    src_dark: '/static/images/form/tile_content_layout_horizontal_dark.svg',
-                    flip_rtl: true,
-                  },
+              options: ['horizontal', 'vertical'].map((value) => ({
+                label: t(hass, value),
+                value,
+                image: {
+                  src: `/static/images/form/tile_content_layout_${value}.svg`,
+                  src_dark: `/static/images/form/tile_content_layout_${value}_dark.svg`,
+                  flip_rtl: true,
                 },
-                {
-                  label: translate(language, 'options', 'vertical'),
-                  value: 'vertical',
-                  image: {
-                    src: '/static/images/form/tile_content_layout_vertical.svg',
-                    src_dark: '/static/images/form/tile_content_layout_vertical_dark.svg',
-                    flip_rtl: true,
-                  },
-                },
-              ],
+              })),
             },
           },
         },
       ],
     },
     {
-      type: 'expandable',
       name: 'interactions',
-      title: translate(language, 'sections', 'interactions'),
-      icon: 'mdi:gesture-tap',
+      type: 'expandable',
       flatten: true,
+      iconPath: ICON_GESTURE,
       schema: [
-        {
-          name: 'tap_action',
-          selector: { ui_action: { default_action: 'more-info' } },
-          context: { entity_id: 'entity' },
-        },
+        { name: 'tap_action', selector: { ui_action: { default_action: 'more-info' } }, context: { entity_id: 'entity' } },
+        { name: '', type: 'divider' },
         {
           name: 'icon_tap_action',
-          selector: { ui_action: { default_action: 'toggle' } },
+          selector: { ui_action: { default_action: defaultIconAction(data.entity) } },
           context: { entity_id: 'entity' },
         },
         {
@@ -709,50 +615,39 @@ function editorSchema(
       ],
     },
     {
-      type: 'expandable',
       name: 'slider',
-      title: translate(language, 'sections', 'features'),
-      icon: 'mdi:list-box',
-      expanded: sliderExpanded,
+      type: 'expandable',
+      iconPath: ICON_SLIDER,
       schema: [
         { name: 'controllable', default: true, selector: { boolean: {} } },
         {
           name: 'value_source',
-          default: valueSource,
+          required: true,
           selector: {
-            button_toggle: {
+            select: {
+              mode: 'box',
               options: [
-                { value: 'state', label: translate(language, 'options', 'state') },
-                { value: 'attribute', label: translate(language, 'options', 'attribute') },
+                { value: 'attribute', label: t(hass, 'attribute_source') },
+                { value: 'state', label: t(hass, 'state') },
               ],
             },
           },
         },
         ...(valueSource === 'attribute'
-          ? [
-              {
-                name: 'attribute',
-                selector: {
-                  select: {
-                    mode: 'dropdown',
-                    custom_value: true,
-                    options: attributeOptions,
-                  },
-                },
-              },
-            ]
+          ? [{ name: 'attribute', selector: { select: { mode: 'dropdown', options: sliderAttributeOptions(hass, entity) } } }]
           : []),
         {
-          type: 'grid',
           name: '',
-          flatten: true,
-          column_min_width: '120px',
+          type: 'grid',
+          column_min_width: '100px',
           schema: [
-            { name: "min", default: sliderDefaults.min, selector: { number: { mode: "box" } } },
-            { name: "max", default: sliderDefaults.max, selector: { number: { mode: "box" } } },
-            { name: "step", default: sliderDefaults.step, selector: { number: { mode: "box", step: 0.1 } } }
+            { name: 'min', selector: { number: { mode: 'box', step: 'any' } } },
+            { name: 'max', selector: { number: { mode: 'box', step: 'any' } } },
+            { name: 'step', selector: { number: { mode: 'box', step: 'any', min: 0 } } },
           ],
         },
+        { name: 'service', selector: { text: {} } },
+        ...(data.slider?.service ? [{ name: 'service_data', selector: { object: {} } }] : []),
       ],
     },
   ];
@@ -761,1554 +656,989 @@ function editorSchema(
 class TileSliderCardEditor extends HTMLElement {
   private _hass?: HomeAssistant;
   private _config?: TileSliderCardConfig;
+  private _form?: any;
+  private _schemaKey?: string;
+  private _range = { min: 0, max: 100, step: 1 };
+
+  set hass(hass: HomeAssistant) {
+    this._hass = hass;
+    this.update();
+  }
+
+  setConfig(config: TileSliderCardConfig) {
+    this._config = { ...config };
+    this.update();
+  }
+
+  private entityFor(entityId?: string): HassEntity | undefined {
+    return entityId && this._hass ? this._hass.states[entityId] : undefined;
+  }
+
+  private editorData(config: TileSliderCardConfig): TileSliderCardEditorData {
+    const entity = this.entityFor(config.entity);
+    const slider: SliderConfig = { ...(config.slider || {}) };
+    slider.value_source = sliderValueSourceFromConfig(config, entity);
+    if (slider.value_source === 'state' || slider.attribute === 'state') delete slider.attribute;
+    if (slider.value_source === 'attribute' && !slider.attribute) {
+      const fallback = defaultSliderAttribute(entity);
+      if (fallback && fallback !== 'state') slider.attribute = fallback;
+    }
+    const data: TileSliderCardEditorData = { ...config, slider, content_layout: config.vertical ? 'vertical' : 'horizontal' };
+    if (config.state?.show === false && data.hide_state === undefined) data.hide_state = true;
+    if (!data.icon_tap_action && config.icon_action) data.icon_tap_action = config.icon_action;
+    return data;
+  }
+
+  private configFromEditorData(data: TileSliderCardEditorData): TileSliderCardConfig {
+    const { content_layout: layout, ...config } = { ...data } as TileSliderCardEditorData;
+    const entity = this.entityFor(config.entity);
+
+    if (layout === 'vertical') config.vertical = true;
+    else delete config.vertical;
+
+    // Same clean YAML as the built-in tile card: no legacy keys and no empty or default values.
+    delete config.state;
+    delete config.icon_action;
+    delete config.features_position;
+    if (!config.state_content || (Array.isArray(config.state_content) && !config.state_content.length)) {
+      delete config.state_content;
+    }
+    if (config.hide_state) delete config.hide_state_when_off;
+    if (!stateContentHasTimestamp(entity, config.state_content)) delete config.time_format;
+    for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off'] as const) {
+      if (!config[key]) delete config[key];
+    }
+    for (const key of OPTIONAL_ACTION_KEYS) {
+      if (!config[key]?.action) delete config[key];
+    }
+
+    const slider: SliderConfig = { ...(config.slider || {}) };
+    const fallback = defaultSliderAttribute(entity);
+    if (slider.value_source === 'state') delete slider.attribute;
+    else if (slider.attribute === 'state' || slider.attribute === fallback) delete slider.attribute;
+    if (slider.value_source === sliderValueSourceFromConfig({ slider: { attribute: slider.attribute } }, entity)) {
+      delete slider.value_source;
+    }
+    if (slider.controllable !== false) delete slider.controllable;
+    if (!slider.service) {
+      delete slider.service;
+      delete slider.service_data;
+    }
+    for (const key of ['min', 'max', 'step'] as const) {
+      if (num(slider[key]) === undefined) delete slider[key];
+    }
+    if (Object.keys(slider).length) config.slider = slider;
+    else delete config.slider;
+    return config;
+  }
+
+  private update() {
+    if (!this._config || !this._hass) return;
+    if (!this._form) {
+      this._form = document.createElement('ha-form');
+      this._form.computeLabel = (schema: { name?: string }) => this.computeLabel(schema);
+      this._form.computeHelper = (schema: { name?: string }) => this.computeHelper(schema);
+      this._form.addEventListener('value-changed', (ev: CustomEvent) => this.valueChanged(ev));
+      this.appendChild(this._form);
+    }
+    const data = this.editorData(this._config);
+    const entity = this.entityFor(data.entity);
+    const schemaKey = JSON.stringify([
+      languageOf(this._hass),
+      data.entity,
+      entity ? Object.keys(entity.attributes).sort() : null,
+      data.hide_state,
+      data.slider?.value_source,
+      data.slider?.attribute,
+      !!data.slider?.service,
+      stateContentHasTimestamp(entity, data.state_content),
+    ]);
+    const attribute = data.slider?.value_source === 'state' ? 'state' : data.slider?.attribute || defaultSliderAttribute(entity);
+    this._range = defaultRange(entity, attribute);
+    this._form.hass = this._hass;
+    if (schemaKey !== this._schemaKey) {
+      this._schemaKey = schemaKey;
+      this._form.schema = editorSchema(this._hass, entity, data);
+    }
+    this._form.data = data;
+  }
+
+  private valueChanged(ev: CustomEvent) {
+    ev.stopPropagation();
+    const value = ev.detail.value as TileSliderCardEditorData;
+    // Switching to another entity starts again from its default slider.
+    if (value.entity !== this._config?.entity && value.slider) {
+      delete value.slider.attribute;
+      delete value.slider.value_source;
+    }
+    const config = this.configFromEditorData(value);
+    this._config = config;
+    this.update();
+    this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
+  }
+
+  private computeLabel(schema: { name?: string }) {
+    const name = schema.name || '';
+    const label = t(this._hass, name);
+    // Show the value used when the field is empty, read from the entity.
+    if (name === 'min' || name === 'max' || name === 'step') return `${label} (${this._range[name]})`;
+    return label;
+  }
+
+  private computeHelper(schema: { name?: string }) {
+    switch (schema.name) {
+      case 'color':
+        return t(this._hass, 'color_helper');
+      case 'controllable':
+      case 'service':
+      case 'service_data':
+        return ownString(this._hass, `${schema.name}_helper`);
+      default:
+        return undefined;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Card                                                                */
+/* ------------------------------------------------------------------ */
+
+let tileElementsPromise: Promise<void> | undefined;
+
+/** Home Assistant's tile building blocks are lazy loaded: load them through a built-in tile card. */
+function loadTileElements(): Promise<void> {
+  if (customElements.get('ha-tile-icon') && customElements.get('ha-tile-info')) return Promise.resolve();
+  tileElementsPromise ??= (async () => {
+    try {
+      const helpers = await (window as any).loadCardHelpers?.();
+      helpers?.createCardElement?.({ type: 'tile', entity: 'sun.sun' });
+      await Promise.race([
+        Promise.all([customElements.whenDefined('ha-tile-icon'), customElements.whenDefined('ha-tile-info')]),
+        new Promise((resolve) => setTimeout(resolve, 5000)),
+      ]);
+    } catch (_err) {
+      // The card keeps working with its fallback styles.
+    }
+  })();
+  return tileElementsPromise;
+}
+
+type Gesture = {
+  pointerId: number;
+  surface: ActionSurface;
+  startX: number;
+  startY: number;
+  startValue?: number;
+  width: number;
+  dragging: boolean;
+  held: boolean;
+  holdTimer?: number;
+};
+
+class TileSliderCard extends HTMLElement {
+  private _hass?: HomeAssistant;
+  private _config?: TileSliderCardConfig;
   private _root: ShadowRoot;
-  private _lastEntityId?: string;
-  private _lastOptionSignature?: string;
-  private _lastDispatchedConfigSignature?: string;
+  private _structure?: string;
+  private _lastEntity?: HassEntity;
   private _lastLanguage?: string;
-  private _lastServiceSignature?: string;
-  private _expandContentOnNextRender = false;
-  private _expandSliderOnNextRender = false;
-  private _sliderValueSourceOverride?: { entityId?: string; source: SliderValueSource };
+  private _renderQueued = false;
+
+  private _gesture?: Gesture;
+  private _dragValue?: number;
+  private _pending?: { value: number; until: number };
+  private _pendingTimer?: number;
+  private _tapTimer?: number;
+  private _tapSurface?: ActionSurface;
+  private _keyTimer?: number;
 
   constructor() {
     super();
     this._root = this.attachShadow({ mode: 'open' });
   }
 
-  setConfig(config: TileSliderCardConfig) {
-    const nextConfig: TileSliderCardConfig = {
-      state: { show: true },
-      slider: { controllable: true },
-      features_position: 'inline',
-      ...config,
-    };
-    const entityId = nextConfig.entity;
-    const entity = entityId && this._hass ? this._hass.states[entityId] : undefined;
-    const optionSignature = attributeOptionsSignature(entity);
-    const language = getPreferredLanguage(this._hass);
-    const serviceSignature = serviceOptionsSignature(this._hass);
-    const form = this._root.querySelector('ha-form') as any;
-    const needsSchemaRender =
-      entityId !== this._lastEntityId ||
-      optionSignature !== this._lastOptionSignature ||
-      language !== this._lastLanguage ||
-      serviceSignature !== this._lastServiceSignature;
-    const isEchoFromForm = this.configSignature(config) === this._lastDispatchedConfigSignature;
-
-    if (!isEchoFromForm) {
-      this._sliderValueSourceOverride = undefined;
-    }
-    this._config = this.withoutEmptyOptionalActions(nextConfig);
-
-    if (!form || needsSchemaRender) {
-      this.render();
-      return;
-    }
-
-    if (!isEchoFromForm) {
-      form.data = this.editorData(this._config);
-    }
-  }
-
-  set hass(hass: HomeAssistant) {
-    this._hass = hass;
-    const entityId = this._config?.entity;
-    const entity = entityId ? hass.states[entityId] : undefined;
-    const optionSignature = attributeOptionsSignature(entity);
-    const language = getPreferredLanguage(hass);
-    const serviceSignature = serviceOptionsSignature(hass);
-
-    if (
-      entityId !== this._lastEntityId ||
-      optionSignature !== this._lastOptionSignature ||
-      language !== this._lastLanguage ||
-      serviceSignature !== this._lastServiceSignature
-    ) {
-      this._lastEntityId = entityId;
-      this._lastOptionSignature = optionSignature;
-      this._lastLanguage = language;
-      this._lastServiceSignature = serviceSignature;
-      this.render();
-      return;
-    }
-
-    const form = this._root.querySelector('ha-form') as any;
-    if (form) {
-      form.hass = hass;
-    } else {
-      this.render();
-    }
-  }
-
-  private configSignature(config: TileSliderCardConfig): string {
-    try {
-      return JSON.stringify(config);
-    } catch (_err) {
-      return '';
-    }
-  }
-
-  private editorSliderValueSource(
-    config?: TileSliderCardConfig | TileSliderCardEditorData,
-    entity?: HassEntity
-  ): SliderValueSource {
-    const entityId = config?.entity || entity?.entity_id;
-    if (this._sliderValueSourceOverride?.entityId === entityId) {
-      return this._sliderValueSourceOverride.source;
-    }
-    return sliderValueSourceFromConfig(config, entity);
-  }
-
-  private editorData(config: TileSliderCardConfig): TileSliderCardEditorData {
-    const cleanedConfig = this.withoutEmptyOptionalActions(config);
-    const entity = cleanedConfig.entity && this._hass ? this._hass.states[cleanedConfig.entity] : undefined;
-    const defaultAttribute = defaultSliderAttribute(entity);
-    const slider = cleanedConfig.slider
-      ? { ...cleanedConfig.slider } as SliderEditorConfig
-      : { value_source: 'attribute' } as SliderEditorConfig;
-    slider.value_source = this.editorSliderValueSource(cleanedConfig, entity);
-    if (slider?.attribute && slider.attribute === defaultAttribute) {
-      delete slider.attribute;
-    }
-    return {
-      ...cleanedConfig,
-      ...(slider ? { slider } : {}),
-      content_layout: config.vertical ? 'vertical' : 'horizontal',
-    };
-  }
-
-  private configFromEditorData(data: TileSliderCardEditorData): TileSliderCardConfig {
-    const { content_layout: contentLayout, ...config } = data;
-    const editorSlider = config.slider as SliderEditorConfig | undefined;
-    const entity = config.entity && this._hass ? this._hass.states[config.entity] : undefined;
-    const valueSource = editorSlider?.value_source ?? this.editorSliderValueSource(config, entity);
-    if (editorSlider) {
-      editorSlider.value_source = valueSource;
-      if (valueSource === 'state') {
-        editorSlider.attribute = 'state';
-      } else if (editorSlider.attribute === 'state') {
-        delete editorSlider.attribute;
-      }
-    }
-    const nextConfig = this.withoutEmptyOptionalActions({
-      ...config,
-      vertical: contentLayout ? contentLayout === 'vertical' : config.vertical === true,
-    });
-    if (!nextConfig.slider?.service) {
-      delete nextConfig.slider?.service_data;
-    }
-    const configuredAttribute = nextConfig.slider?.attribute;
-    if (entity && configuredAttribute === defaultSliderAttribute(entity)) {
-      delete nextConfig.slider?.attribute;
-    } else if (entity && configuredAttribute && configuredAttribute !== 'state' && !isValidSliderAttribute(entity, configuredAttribute)) {
-      delete nextConfig.slider?.attribute;
-    }
-    if (nextConfig.slider?.value_source) {
-      const sliderWithoutExplicitSource = { ...nextConfig.slider } as SliderEditorConfig;
-      delete sliderWithoutExplicitSource.value_source;
-      const implicitValueSource = sliderValueSourceFromConfig(
-        { ...nextConfig, slider: sliderWithoutExplicitSource },
-        entity
-      );
-      if (nextConfig.slider.value_source === implicitValueSource) {
-        delete nextConfig.slider.value_source;
-      }
-    }
-    return nextConfig;
-  }
-
-  private withoutEmptyOptionalActions<T extends TileSliderCardConfig>(config: T): T {
-    const cleanedConfig = { ...config };
-    for (const key of OPTIONAL_ACTION_KEYS) {
-      const action = cleanedConfig[key];
-      if (!action || action.action === undefined || action.action === 'none') {
-        delete cleanedConfig[key];
-      }
-    }
-    return cleanedConfig;
-  }
-
-  private dispatchConfigChanged(config: TileSliderCardConfig) {
-    this.dispatchEvent(
-      new CustomEvent('config-changed', {
-        bubbles: true,
-        composed: true,
-        detail: { config },
-      })
-    );
-  }
-
-  private render() {
-    if (!this._config) return;
-
-    const entity = this._config.entity && this._hass ? this._hass.states[this._config.entity] : undefined;
-    const language = getPreferredLanguage(this._hass);
-    const serviceSignature = serviceOptionsSignature(this._hass);
-    this._lastEntityId = this._config.entity;
-    this._lastOptionSignature = attributeOptionsSignature(entity);
-    this._lastLanguage = language;
-    this._lastServiceSignature = serviceSignature;
-
-    this._root.innerHTML = `
-      <style>
-        :host { display: block; }
-      </style>
-      <ha-form></ha-form>
-    `;
-
-    const form = this._root.querySelector('ha-form') as any;
-    form.hass = this._hass;
-    const data = this.editorData(this._config);
-    const expandContent = this._expandContentOnNextRender;
-    const expandSlider = this._expandSliderOnNextRender;
-    this._expandContentOnNextRender = false;
-    this._expandSliderOnNextRender = false;
-    form.data = data;
-    form.schema = editorSchema(entity, data, expandContent, expandSlider, language, this._hass);
-    form.computeLabel = (schema: { name?: string }) => computeLabel(schema, language);
-    form.computeHelper = (schema: { name?: string }) =>
-      schema.name === 'attribute' ? undefined : computeHelper(schema, language);
-    this.updateSliderAttributePicker(form, entity, language);
-    this.updateSliderValueSourceToggle(form, data.slider?.value_source || sliderValueSourceFromConfig(data, entity));
-
-    form.addEventListener('value-changed', (ev: CustomEvent) => {
-      ev.stopPropagation();
-      const rawEditorValue = ev.detail.value as TileSliderCardEditorData;
-      const selectedEntity = rawEditorValue.entity && this._hass ? this._hass.states[rawEditorValue.entity] : undefined;
-      const previousValueSource = this.editorSliderValueSource(this._config, selectedEntity);
-      const nextValueSource = rawEditorValue.slider?.value_source ?? previousValueSource;
-      const editorValue: TileSliderCardEditorData = {
-        ...rawEditorValue,
-        slider: {
-          ...(rawEditorValue.slider || {}),
-          value_source: nextValueSource,
-        },
-      };
-      this._sliderValueSourceOverride = {
-        entityId: editorValue.entity,
-        source: nextValueSource,
-      };
-      const selectedDefaultAttribute = defaultSliderAttribute(selectedEntity);
-      const selectedDefaultSliderAttribute =
-        !!selectedDefaultAttribute && editorValue.slider?.attribute === selectedDefaultAttribute;
-      const needsFormDataRefresh =
-        rawEditorValue.slider?.value_source === undefined || selectedDefaultSliderAttribute;
-      const nextConfig = this.configFromEditorData(editorValue);
-      const needsContentSchemaRender = false;
-      const needsSliderSchemaRender = nextValueSource !== previousValueSource;
-      const needsSchemaRender = needsContentSchemaRender || needsSliderSchemaRender;
-      this._config = nextConfig;
-      this._lastDispatchedConfigSignature = this.configSignature(nextConfig);
-
-      const nextEntityId = nextConfig.entity;
-      this.dispatchConfigChanged(nextConfig);
-
-      if (!needsSchemaRender && needsFormDataRefresh) {
-        form.data = this.editorData(nextConfig);
-        this.updateSliderAttributePicker(form, selectedEntity, language);
-      }
-      this.updateSliderValueSourceToggle(form, nextValueSource);
-
-      if (nextEntityId !== this._lastEntityId || needsSchemaRender) {
-        this._lastEntityId = nextEntityId;
-        this._expandContentOnNextRender = needsContentSchemaRender;
-        this._expandSliderOnNextRender = needsSliderSchemaRender;
-        this.render();
-      }
-    });
-  }
-
-  private findFormSelector(form: HTMLElement, name: string): any | undefined {
-    const findSelector = (root: ParentNode): any | undefined => {
-      const directSelector = Array.from(root.querySelectorAll?.('ha-selector') || [])
-        .find((selector: any) => selector.name === name) as any;
-      if (directSelector) return directSelector;
-
-      const elements = Array.from(root.querySelectorAll?.('*') || []) as HTMLElement[];
-      for (const element of elements) {
-        if (!element.shadowRoot) continue;
-        const selector = findSelector(element.shadowRoot);
-        if (selector) return selector;
-      }
-      return undefined;
-    };
-
-    return form.shadowRoot ? findSelector(form.shadowRoot) : undefined;
-  }
-
-  private updateSliderValueSourceToggle(form: HTMLElement, source: SliderValueSource) {
-    if (typeof window === 'undefined') return;
-
-    const applyValue = (attemptsLeft: number) => {
-      const selector = this.findFormSelector(form, 'value_source');
-      const buttonToggle = selector?.shadowRoot?.querySelector('ha-selector-button_toggle') as any;
-      const buttonGroup = buttonToggle?.shadowRoot?.querySelector('ha-button-toggle-group') as any;
-      if (!selector || !buttonToggle || !buttonGroup) {
-        if (attemptsLeft > 0) window.requestAnimationFrame(() => applyValue(attemptsLeft - 1));
-        return;
-      }
-
-      selector.value = source;
-      buttonToggle.value = source;
-      buttonGroup.active = source;
-      selector.requestUpdate?.();
-      buttonToggle.requestUpdate?.();
-      buttonGroup.requestUpdate?.();
-    };
-
-    window.requestAnimationFrame(() => applyValue(5));
-  }
-
-  private updateSliderAttributePicker(form: HTMLElement, entity: HassEntity | undefined, language: string) {
-    if (typeof window === 'undefined') return;
-
-    const placeholder = sliderAttributePlaceholder(entity, this._hass, language);
-    const label = translate(language, 'labels', 'attribute');
-
-    const applyPlaceholder = (attemptsLeft: number) => {
-      const attributeSelector = this.findFormSelector(form, 'attribute');
-      const selectorSelect = attributeSelector?.shadowRoot?.querySelector('ha-selector-select') as any;
-      const picker = selectorSelect?.shadowRoot?.querySelector('ha-generic-picker') as any;
-      if (!picker) {
-        if (attemptsLeft > 0) window.requestAnimationFrame(() => applyPlaceholder(attemptsLeft - 1));
-        return;
-      }
-      picker.label = label;
-      picker.placeholder = placeholder;
-      picker.useTopLabel = true;
-      picker.valueRenderer = (value: string) => {
-        const span = document.createElement('span');
-        span.slot = 'headline';
-        span.textContent = entity ? attributeLabel(entity, value, this._hass, language) : value;
-        return span;
-      };
-      // Keep ha-generic-picker for placeholder support, but limit choices to the numeric options we provide.
-      picker.allowCustomValue = false;
-      const pickerField = picker.shadowRoot?.querySelector('ha-picker-field') as any;
-      if (pickerField) {
-        pickerField.label = label;
-        pickerField.placeholder = placeholder;
-        pickerField.valueRenderer = picker.valueRenderer;
-        pickerField.requestUpdate?.();
-      }
-      picker.requestUpdate?.();
-    };
-
-    window.requestAnimationFrame(() => applyPlaceholder(5));
-  }
-}
-
-class TileSliderCard extends HTMLElement {
-  private _hass?: HomeAssistant;
-  private _config?: TileSliderCardConfig;
-  private _root?: ShadowRoot;
-  private _dragging = false;
-  private _hasRendered = false;
-  private _lastRenderSignature?: string;
-  private _lastFillRight?: number;
-  private _renderQueued = false;
-
   static getStubConfig(hass?: HomeAssistant) {
-    const preferredDomains = [
-      'cover.',
-      'light.',
-      'fan.',
-      'climate.',
-      'input_number.',
-      'number.',
-    ];
-
-    const entity = preferredDomains
-      .map((domain) =>
-        Object.keys(hass?.states || {}).find((entityId) => entityId.startsWith(domain))
-      )
+    const ids = Object.keys(hass?.states || {});
+    const entity = ['light.', 'cover.', 'fan.', 'climate.', 'media_player.', 'input_number.', 'number.']
+      .map((prefix) => ids.find((id) => id.startsWith(prefix)))
       .find(Boolean);
-
-    return {
-      type: 'custom:tile-slider-card',
-      ...(entity ? { entity } : {}),
-      state: { show: true },
-      slider: { controllable: true },
-      features_position: 'inline',
-    };
+    return { type: 'custom:tile-slider-card', ...(entity ? { entity } : {}) };
   }
 
   static async getConfigElement() {
+    await loadTileElements();
     return document.createElement('tile-slider-card-editor');
   }
 
   setConfig(config: TileSliderCardConfig) {
-    this._config = {
-      state: { show: true },
-      slider: { controllable: true },
-      features_position: 'inline',
-      ...config,
-    };
-    this._hasRendered = false;
-    this._lastRenderSignature = undefined;
-    this._lastFillRight = undefined;
+    if (!config) throw new Error('Invalid configuration');
+    this._config = { ...config };
+    this._structure = undefined;
+    this._pending = undefined;
     this.requestRender();
   }
 
   set hass(hass: HomeAssistant) {
+    const previous = this._hass;
     this._hass = hass;
-    if (this._dragging || !this._config) return;
-
-    const entity = this._config.entity ? hass.states[this._config.entity] : undefined;
-    const nextSignature = this.renderSignature(entity);
-    if (!this._hasRendered || nextSignature !== this._lastRenderSignature) {
+    const entity = this._config?.entity ? hass.states[this._config.entity] : undefined;
+    if (
+      !previous ||
+      entity !== this._lastEntity ||
+      languageOf(hass) !== this._lastLanguage ||
+      previous.entities !== hass.entities ||
+      previous.devices !== hass.devices ||
+      previous.areas !== hass.areas ||
+      previous.localize !== hass.localize
+    ) {
       this.requestRender();
     }
   }
 
-  getCardSize() { return 1; }
+  connectedCallback() {
+    loadTileElements().then(() => {
+      this._structure = undefined;
+      this.requestRender();
+    });
+  }
+
+  disconnectedCallback() {
+    this.endGesture();
+    window.clearTimeout(this._tapTimer);
+    window.clearTimeout(this._keyTimer);
+    window.clearTimeout(this._pendingTimer);
+  }
+
+  getCardSize() {
+    return this._config?.vertical ? 2 : 1;
+  }
 
   getGridOptions() {
     const vertical = this._config?.vertical === true;
-    return {
-      rows: vertical ? 2 : 1,
-      columns: 6,
-      min_rows: 1,
-      max_rows: vertical ? 2 : 1,
-      min_columns: 3,
-      max_columns: 12,
-    };
-  }
-
-  private render() {
-    if (!this._config || !this._hass) return;
-    if (!this._root) this._root = this.attachShadow({ mode: 'open' });
-
-    const entity = this._config.entity ? this._hass.states[this._config.entity] : undefined;
-    this._hasRendered = true;
-    this._lastRenderSignature = this.renderSignature(entity);
-
-    // Show configuration error if no entity is selected
-    if (!this._config.entity) {
-      const lang = this.getUserLanguage();
-      const errorCard = document.createElement('hui-error-card') as any;
-      errorCard.setConfig({
-        type: 'error',
-        error: translate(lang, 'errors', 'error_title'),
-        description: translate(lang, 'errors', 'error_message'),
-      });
-      this._root.innerHTML = '';
-      this._root.appendChild(errorCard);
-      return;
-    }
-
-    // Show not found error if entity was specified but not found
-    if (!entity) {
-      const entityNotFound = translate(this.getUserLanguage(), 'messages', 'entity_not_found');
-      this._root.innerHTML = `<ha-card class="tile-slider-card"><div class="tile error">${this.escape(entityNotFound)}: ${this.escape(this._config.entity)}</div></ha-card>`;
-      return;
-    }
-
-    const name = this.entityName(entity);
-    const icon = this._config.icon;
-    const picture = this._config.show_entity_picture ? this.entityPicture(entity) : undefined;
-    const slider = this.sliderInfo(entity);
-    const active = this.isActive(entity);
-    const useLegacyStateLine = this.shouldUseLegacyStateLine();
-    const stateDisplayContent = useLegacyStateLine ? undefined : this.stateDisplayContent(entity);
-    const stateLine = useLegacyStateLine
-      ? this.buildLegacyStateLine(entity)
-      : stateDisplayContent === null
-        ? ''
-        : '<state-display class="state-display"></state-display>';
-    const canSlide = !!slider;
-    const percent = canSlide && slider ? this.clamp(((slider.value - slider.min) / (slider.max - slider.min)) * 100, 0, 100) : 0;
-    const nextFillRight = 100 - percent;
-    const initialFillRight = this._lastFillRight ?? nextFillRight;
-    const controllable = this.sliderControllable(entity);
-    const vertical = this._config.vertical === true;
-    const activeColor = this.activeColor(this._config.color, entity);
-    const inactiveColor = this.inactiveColor(this._config.color, entity);
-    const language = this.getUserLanguage();
-    const iconHasAction = this.hasIconAction();
-    const hideSliderColor = this._config.hide_slider_when_off === true && entity.state === 'off';
-
-    this._root.innerHTML = `
-      <style>${this.styles()}</style>
-      <ha-card class="tile-slider-card ${active ? 'active' : 'inactive'} ${canSlide ? 'has-slider' : ''} ${vertical ? 'vertical' : ''} ${hideSliderColor ? 'hide-slider-color' : ''}" style="--tile-slider-active-color:${this.escapeAttribute(activeColor)}; --tile-slider-inactive-color:${this.escapeAttribute(inactiveColor)}">
-        <div class="fill" style="right:${initialFillRight}%"></div>
-        <div class="tile" role="button" tabindex="0">
-          ${entity.state === "unavailable" ? `<ha-tile-badge class="tile-badge"><ha-icon icon="mdi:exclamation-thick"></ha-icon></ha-tile-badge>` : ""}
-          <button class="icon-button ${iconHasAction ? '' : 'no-action'}" aria-label="${this.escapeAttribute(translate(language, 'aria', 'icon_action'))}">
-            ${picture ? `<img class="entity-picture" src="${this.escapeAttribute(picture)}" alt="" />` : icon ? `<ha-icon icon="${this.escapeAttribute(icon)}"></ha-icon>` : '<ha-state-icon></ha-state-icon>'}
-          </button>
-          <div class="content">
-            <div class="name">${this.escape(name)}</div>
-            <div class="state-line">${stateLine}</div>
-          </div>
-          ${canSlide ? `<input class="slider" type="range" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${slider.value}" ${controllable ? '' : 'disabled'} aria-label="${this.escapeAttribute(translate(language, 'aria', 'slider'))}" />` : ''}
-        </div>
-      </ha-card>
-    `;
-
-    const card = this._root.querySelector('.tile') as HTMLElement | null;
-    const iconButton = this._root.querySelector('.icon-button') as HTMLButtonElement | null;
-    const stateIcon = this._root.querySelector('ha-state-icon') as any;
-    const stateDisplay = this._root.querySelector('state-display') as any;
-    const input = this._root.querySelector('.slider') as HTMLInputElement | null;
-    const fill = this._root.querySelector('.fill') as HTMLElement | null;
-
-    if (fill) {
-      const applyNextFill = () => {
-        fill.style.right = `${nextFillRight}%`;
-        this._lastFillRight = nextFillRight;
-      };
-
-      if (initialFillRight !== nextFillRight && typeof window !== 'undefined' && window.requestAnimationFrame) {
-        window.requestAnimationFrame(() => window.requestAnimationFrame(applyNextFill));
-      } else {
-        applyNextFill();
-      }
-    }
-
-    if (stateIcon) {
-      stateIcon.hass = this._hass;
-      stateIcon.stateObj = entity;
-      stateIcon.state = entity;
-    }
-
-    if (stateDisplay) {
-      stateDisplay.hass = this._hass;
-      stateDisplay.stateObj = entity;
-      stateDisplay.content = stateDisplayContent === undefined ? undefined : stateDisplayContent;
-      stateDisplay.name = name;
-    }
-
-    if (card) this.attachActionListeners(card, entity, 'tile', iconHasAction ? '.icon-button,.slider' : '.slider');
-    if (iconButton && iconHasAction) this.attachActionListeners(iconButton, entity, 'icon');
-
-    let sliderPointer:
-      | {
-          id: number;
-          startX: number;
-          startY: number;
-          startValue: number;
-          value: number;
-          moved: boolean;
-        }
-      | undefined;
-
-    const updateFill = (value: number) => {
-      if (fill && slider) {
-        const nextPercent = this.clamp(((value - slider.min) / (slider.max - slider.min)) * 100, 0, 100);
-        const right = 100 - nextPercent;
-        fill.style.right = `${right}%`;
-        this._lastFillRight = right;
-      }
-    };
-
-    const sliderStepPrecision = () => {
-      if (!slider) return 0;
-      const stepText = String(slider.step);
-      if (stepText.includes('e-')) return Number(stepText.split('e-')[1]);
-      return stepText.includes('.') ? stepText.split('.')[1].length : 0;
-    };
-
-    const valueFromPointer = (clientX: number) => {
-      if (!input || !slider) return 0;
-      const rect = input.getBoundingClientRect();
-      const ratio = rect.width > 0 ? this.clamp((clientX - rect.left) / rect.width, 0, 1) : 0;
-      const rawValue = slider.min + ratio * (slider.max - slider.min);
-      const step = Number(slider.step);
-
-      if (!Number.isFinite(step) || step <= 0) return this.clamp(rawValue, slider.min, slider.max);
-
-      const snapped = slider.min + Math.round((rawValue - slider.min) / step) * step;
-      return Number(this.clamp(snapped, slider.min, slider.max).toFixed(sliderStepPrecision()));
-    };
-
-    const setInputValue = (value: number) => {
-      if (!input) return;
-      input.value = String(value);
-      updateFill(value);
-    };
-
-    input?.addEventListener('input', () => {
-      if (sliderPointer) return;
-      updateFill(Number(input.value));
-    });
-
-    input?.addEventListener('pointerdown', (ev) => {
-      ev.stopPropagation();
-      ev.preventDefault();
-      if (!slider) return;
-
-      const startValue = Number(input.value);
-      this._dragging = true;
-      this.toggleAttribute('dragging-slider', true);
-      sliderPointer = {
-        id: ev.pointerId,
-        startX: ev.clientX,
-        startY: ev.clientY,
-        startValue,
-        value: startValue,
-        moved: false,
-      };
-      input.setPointerCapture?.(ev.pointerId);
-    });
-
-    input?.addEventListener('pointermove', (ev) => {
-      if (!sliderPointer || sliderPointer.id !== ev.pointerId) return;
-      ev.preventDefault();
-
-      const distance = Math.hypot(ev.clientX - sliderPointer.startX, ev.clientY - sliderPointer.startY);
-      if (distance < 4 && !sliderPointer.moved) return;
-
-      sliderPointer.moved = true;
-      sliderPointer.value = valueFromPointer(ev.clientX);
-      setInputValue(sliderPointer.value);
-    });
-
-    input?.addEventListener('change', async () => {
-      if (sliderPointer) return;
-      await this.setValue(entity, Number(input.value));
-    });
-
-    input?.addEventListener('pointerup', async (ev) => {
-      ev.stopPropagation();
-      ev.preventDefault();
-      if (document.activeElement === input) input.blur();
-      input.releasePointerCapture?.(ev.pointerId);
-
-      if (!sliderPointer || sliderPointer.id !== ev.pointerId) return;
-
-      const pointer = sliderPointer;
-      sliderPointer = undefined;
-      this._dragging = false;
-      this.toggleAttribute('dragging-slider', false);
-
-      if (!pointer.moved) {
-        setInputValue(pointer.startValue);
-        this.dispatchHassAction(entity, 'tile', 'tap');
-        return;
-      }
-
-      await this.setValue(entity, pointer.value);
-    });
-
-    input?.addEventListener('pointercancel', (ev) => {
-      if (!sliderPointer || sliderPointer.id !== ev.pointerId) return;
-      setInputValue(sliderPointer.startValue);
-      sliderPointer = undefined;
-      this._dragging = false;
-      this.toggleAttribute('dragging-slider', false);
-    });
-
-    input?.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-    });
-  }
-
-  private attachActionListeners(element: HTMLElement, entity: HassEntity, surface: ActionSurface, ignoreSelector?: string) {
-    let holdTimer: number | undefined;
-    let tapTimer: number | undefined;
-    let held = false;
-    let trackingPointer: number | undefined;
-
-    const shouldIgnore = (ev: Event) => {
-      const target = ev.target as HTMLElement | null;
-      return !!ignoreSelector && !!target?.closest(ignoreSelector);
-    };
-    const clearHoldTimer = () => {
-      if (holdTimer !== undefined) {
-        window.clearTimeout(holdTimer);
-        holdTimer = undefined;
-      }
-    };
-    const clearTapTimer = () => {
-      if (tapTimer !== undefined) {
-        window.clearTimeout(tapTimer);
-        tapTimer = undefined;
-      }
-    };
-
-    element.addEventListener('pointerdown', (ev) => {
-      if (shouldIgnore(ev) || ev.button !== 0) return;
-      if (surface === 'icon') ev.stopPropagation();
-
-      held = false;
-      trackingPointer = ev.pointerId;
-      element.setPointerCapture?.(ev.pointerId);
-      clearHoldTimer();
-      holdTimer = window.setTimeout(() => {
-        held = true;
-        clearTapTimer();
-        this.dispatchHassAction(entity, surface, 'hold');
-      }, 500);
-    });
-
-    element.addEventListener('pointerup', (ev) => {
-      if (shouldIgnore(ev) || trackingPointer !== ev.pointerId) return;
-      if (surface === 'icon') ev.stopPropagation();
-
-      clearHoldTimer();
-      element.releasePointerCapture?.(ev.pointerId);
-      trackingPointer = undefined;
-
-      if (held) {
-        ev.preventDefault();
-        return;
-      }
-
-      if (tapTimer !== undefined) {
-        clearTapTimer();
-        this.dispatchHassAction(entity, surface, 'double_tap');
-        return;
-      }
-
-      tapTimer = window.setTimeout(() => {
-        tapTimer = undefined;
-        this.dispatchHassAction(entity, surface, 'tap');
-      }, 250);
-    });
-
-    const cancelPointer = (ev: PointerEvent) => {
-      if (trackingPointer !== ev.pointerId) return;
-      clearHoldTimer();
-      trackingPointer = undefined;
-    };
-    element.addEventListener('pointercancel', cancelPointer);
-    element.addEventListener('lostpointercapture', () => {
-      clearHoldTimer();
-      trackingPointer = undefined;
-    });
-
-    element.addEventListener('contextmenu', (ev) => {
-      if (shouldIgnore(ev)) return;
-      ev.preventDefault();
-      if (surface === 'icon') ev.stopPropagation();
-      clearHoldTimer();
-      clearTapTimer();
-      if (!held) this.dispatchHassAction(entity, surface, 'hold');
-      held = true;
-    });
-
-    element.addEventListener('click', (ev) => {
-      if ((ev as MouseEvent).detail !== 0 || shouldIgnore(ev)) return;
-      if (surface === 'icon') ev.stopPropagation();
-      this.dispatchHassAction(entity, surface, 'tap');
-    });
-  }
-
-  private dispatchHassAction(entity: HassEntity, surface: ActionSurface, action: HassAction) {
-    this.dispatchEvent(new CustomEvent('hass-action', {
-      bubbles: true,
-      composed: true,
-      detail: {
-        config: this.actionConfig(entity, surface),
-        action,
-      },
-    }));
-  }
-
-  private actionHasEffect(action?: ActionConfig): boolean {
-    const normalized = this.normalizeActionConfig(action);
-    return !!normalized?.action && normalized.action !== 'none';
-  }
-
-  private hasIconAction(): boolean {
-    const config = this._config || {} as TileSliderCardConfig;
-    const tapAction = this.normalizeActionConfig(config.icon_tap_action || config.icon_action) || { action: 'toggle' };
-
-    return (
-      this.actionHasEffect(tapAction) ||
-      this.actionHasEffect(config.icon_hold_action) ||
-      this.actionHasEffect(config.icon_double_tap_action)
-    );
-  }
-
-  private actionConfig(entity: HassEntity, surface: ActionSurface) {
-    const config = this._config || {} as TileSliderCardConfig;
-
-    if (surface === 'icon') {
-      return {
-        entity: entity.entity_id,
-        tap_action: this.normalizeActionConfig(config.icon_tap_action || config.icon_action) || { action: 'toggle' },
-        hold_action: this.normalizeActionConfig(config.icon_hold_action),
-        double_tap_action: this.normalizeActionConfig(config.icon_double_tap_action),
-      };
-    }
-
-    return {
-      entity: entity.entity_id,
-      tap_action: this.normalizeActionConfig(config.tap_action) || { action: 'more-info' },
-      hold_action: this.normalizeActionConfig(config.hold_action),
-      double_tap_action: this.normalizeActionConfig(config.double_tap_action),
-    };
-  }
-
-  private normalizeActionConfig(action?: ActionConfig): ActionConfig | undefined {
-    if (!action) return undefined;
-    if (action.action !== 'call-service') return action;
-
-    const normalized: ActionConfig = {
-      ...action,
-      action: 'perform-action',
-      perform_action: action.perform_action || action.service,
-      data: action.data || action.service_data,
-    };
-    delete normalized.service;
-    delete normalized.service_data;
-    return normalized;
+    return { rows: vertical ? 2 : 1, columns: 6, min_columns: 3, min_rows: 1 };
   }
 
   private requestRender() {
     if (this._renderQueued) return;
     this._renderQueued = true;
-
-    const run = () => {
+    requestAnimationFrame(() => {
       this._renderQueued = false;
-      if (!this._dragging) this.render();
-    };
-
-    if (typeof window !== 'undefined' && window.requestAnimationFrame) {
-      window.requestAnimationFrame(run);
-    } else {
-      setTimeout(run, 0);
-    }
-  }
-
-  private renderSignature(entity?: HassEntity): string {
-    if (!this._config) return '';
-    const language = this.getUserLanguage();
-    if (!entity) return `missing:${this._config.entity}:${language}`;
-
-    const attrs = entity.attributes || {};
-    const sliderAttribute = this.sliderAttribute(entity);
-    const configuredAttributes = this.attributeConfigs().map(attr => typeof attr === 'string' ? attr : attr.attribute);
-    const watchedAttributes = new Set([
-      'friendly_name',
-      'icon',
-      'entity_picture',
-      'picture',
-      'image',
-      'image_url',
-      'rgb_color',
-      'rgbw_color',
-      'rgbww_color',
-      'hs_color',
-      'unit_of_measurement',
-      'min_temp',
-      'max_temp',
-      'target_temp_step',
-      ...configuredAttributes,
-    ]);
-
-    if (sliderAttribute && sliderAttribute !== 'state') {
-      watchedAttributes.add(sliderAttribute);
-    }
-
-    for (const attr of Object.keys(attrs)) watchedAttributes.add(attr);
-
-    const watched: Record<string, any> = {};
-    for (const attr of watchedAttributes) watched[attr] = attrs[attr];
-
-    return JSON.stringify({
-      entity_id: entity.entity_id,
-      language,
-      state: entity.state,
-      name: this.entityName(entity),
-      slider_state: sliderAttribute === 'state' ? entity.state : undefined,
-      attributes: watched,
+      this.render();
     });
   }
 
-  private entityName(entity: HassEntity): string {
-    const configuredName = this._config?.name;
-    if (this._hass?.formatEntityName) {
-      return this._hass.formatEntityName(entity, configuredName);
-    }
+  /* ---------------------------- rendering ---------------------------- */
 
-    return this.entityNameFallback(entity, configuredName);
+  private get entity(): HassEntity | undefined {
+    return this._config?.entity && this._hass ? this._hass.states[this._config.entity] : undefined;
   }
 
-  private entityNameFallback(entity: HassEntity, configuredName?: EntityNameConfig): string {
-    if (configuredName === undefined) return entity.attributes.friendly_name || entity.entity_id;
-    if (typeof configuredName === 'string') return configuredName;
+  private render() {
+    if (!this._config || !this._hass) return;
+    const entity = this.entity;
+    this._lastEntity = entity;
+    this._lastLanguage = languageOf(this._hass);
 
-    const items = Array.isArray(configuredName) ? configuredName : [configuredName];
-    const parts = items.map((item) => this.entityNameItemFallback(entity, item)).filter(Boolean);
-    return parts.join(' ');
-  }
-
-  private entityNameItemFallback(entity: HassEntity, item: EntityNameItem): string | undefined {
-    if (typeof item === 'string') return item;
-    if (item.type === 'text') return item.text;
-    if (item.type === 'entity') return entity.attributes.friendly_name || entity.entity_id;
-
-    const entityEntry = this._hass?.entities?.[entity.entity_id];
-    const device = entityEntry?.device_id ? this._hass?.devices?.[entityEntry.device_id] : undefined;
-    const areaId = entityEntry?.area_id || device?.area_id;
-    const area = areaId ? this._hass?.areas?.[areaId] : undefined;
-    const floor = area?.floor_id ? this._hass?.floors?.[area.floor_id] : undefined;
-
-    if (item.type === 'device') return device?.name_by_user || device?.name;
-    if (item.type === 'area') return area?.name;
-    if (item.type === 'floor') return floor?.name;
-    return undefined;
-  }
-
-  private sliderAttribute(entity: HassEntity): string | undefined {
-    const cfg = this._config?.slider || {};
-    if (cfg.value_source === 'state') return 'state';
-    if (cfg.value_source === 'attribute') {
-      if (cfg.attribute && cfg.attribute !== 'state') return cfg.attribute;
-      const defaultAttribute = defaultSliderAttribute(entity);
-      return defaultAttribute === 'state' ? undefined : defaultAttribute;
-    }
-    if (cfg.attribute) return cfg.attribute;
-    return defaultSliderAttribute(entity);
-  }
-
-  private sliderInfo(entity: HassEntity) {
-    const cfg = this._config?.slider || {};
-    const domain = entity.entity_id.split('.')[0];
-    let attribute = this.sliderAttribute(entity);
-    let min = cfg.min;
-    let max = cfg.max;
-    let step = cfg.step ?? 1;
-    let value: number | undefined;
-
-    if (!attribute) return null;
-    value = attribute === 'state' ? Number(entity.state) : Number(entity.attributes[attribute]);
-    if (!Number.isFinite(value)) return null;
-
-    const usesTemperatureDefaults =
-      (domain === 'climate' || domain === 'water_heater') &&
-      (attribute === 'temperature' || attribute === 'current_temperature');
-
-    if (min === undefined) {
-      if (attribute === 'brightness') min = 0;
-      else if (usesTemperatureDefaults) min = numberFromAttribute(entity, 'min_temp', 5);
-      else min = 0;
-    }
-    if (max === undefined) {
-      if (attribute === 'brightness') max = 255;
-      else if (usesTemperatureDefaults) max = defaultTemperatureSliderValues(entity).max;
-      else if (domain === 'sensor' && attribute === 'state') max = this.defaultSensorMax(value, entity.attributes.unit_of_measurement);
-      else max = 100;
-    }
-    if (usesTemperatureDefaults) step = cfg.step ?? numberFromAttribute(entity, 'target_temp_step', 0.5);
-
-    return { attribute, value, min, max, step };
-  }
-
-  private sliderControllable(entity: HassEntity): boolean {
-    if (entity.entity_id.split('.')[0] === 'sensor') return false;
-    return this._config?.slider?.controllable !== false;
-  }
-
-  private isMeasurementSensor(entity: HassEntity): boolean {
-    if (entity.entity_id.split('.')[0] !== 'sensor') return false;
-    if (!Number.isFinite(Number(entity.state))) return false;
-
-    const attrs = entity.attributes || {};
-    const stateClass = String(attrs.state_class || '');
-    const deviceClass = String(attrs.device_class || '');
-    const unit = String(attrs.unit_of_measurement || '').toLowerCase();
-    const measurementUnits = new Set(['w', 'kw', 'wh', 'kwh', 'mw', 'var', 'kvar', 'va', 'kva']);
-
-    return (
-      stateClass === 'measurement' ||
-      ['power', 'energy', 'apparent_power', 'reactive_power'].includes(deviceClass) ||
-      measurementUnits.has(unit)
-    );
-  }
-
-  private defaultSensorMax(value: number, unit?: string): number {
-    const absValue = Math.abs(value);
-    const normalizedUnit = String(unit || '').toLowerCase();
-
-    if (normalizedUnit === 'w') {
-      if (absValue <= 1000) return 1000;
-      if (absValue <= 5000) return 5000;
-      return Math.ceil(absValue / 1000) * 1000;
-    }
-
-    if (normalizedUnit === 'kw') {
-      if (absValue <= 1) return 1;
-      if (absValue <= 5) return 5;
-      return Math.ceil(absValue);
-    }
-
-    if (normalizedUnit === 'wh') {
-      if (absValue <= 1000) return 1000;
-      return Math.ceil(absValue / 1000) * 1000;
-    }
-
-    if (normalizedUnit === 'kwh') {
-      if (absValue <= 10) return 10;
-      return Math.ceil(absValue / 10) * 10;
-    }
-
-    if (absValue <= 100) return 100;
-    if (absValue <= 1000) return 1000;
-    return Math.ceil(absValue / 100) * 100;
-  }
-
-  private async setValue(entity: HassEntity, value: number) {
-    if (!this._hass || !this._config) return;
-    const domain = entity.entity_id.split('.')[0];
-    const cfg = this._config.slider || {};
-
-    if (cfg.service) {
-      const [svcDomain, svcName] = cfg.service.split('.');
-      const data = this.templateData(cfg.service_data || {}, value, entity);
-      await this._hass.callService(svcDomain, svcName, { entity_id: entity.entity_id, ...data });
+    if (!this._config.entity || !entity) {
+      this.renderWarning();
       return;
     }
 
-    if (domain === 'light') await this._hass.callService('light', 'turn_on', { entity_id: entity.entity_id, brightness: Math.round(value) });
-    else if (domain === 'cover') await this._hass.callService('cover', 'set_cover_position', { entity_id: entity.entity_id, position: Math.round(value) });
-    else if (domain === 'climate') await this._hass.callService('climate', 'set_temperature', { entity_id: entity.entity_id, temperature: value });
-    else if (domain === 'water_heater') await this._hass.callService('water_heater', 'set_temperature', { entity_id: entity.entity_id, temperature: value });
-    else if (domain === 'fan') await this._hass.callService('fan', 'set_percentage', { entity_id: entity.entity_id, percentage: Math.round(value) });
-    else if (domain === 'input_number') await this._hass.callService('input_number', 'set_value', { entity_id: entity.entity_id, value });
-    else if (domain === 'number') await this._hass.callService('number', 'set_value', { entity_id: entity.entity_id, value });
+    const slider = readSliderInfo(this._config, entity);
+    const picture = this._config.show_entity_picture ? this.entityPicture(entity) : undefined;
+    const structure = JSON.stringify([entity.entity_id, !!picture]);
+    if (structure !== this._structure) this.build(structure, !!picture);
+    this.update(entity, slider, picture);
   }
 
-  private shouldUseLegacyStateLine(): boolean {
-    return this.stateContentItems().length === 0 && this.legacyAttributeConfigs().length > 0;
+  private renderWarning() {
+    this._structure = undefined;
+    const hass = this._hass;
+    const text = this._config?.entity
+      ? hass?.localize?.('ui.panel.lovelace.warning.entity_not_found', { entity: this._config.entity }) ||
+        `Entity not available: ${this._config.entity}`
+      : ownString(hass, 'entity_required')!;
+    this._root.innerHTML = `<style>${STYLES}</style><ha-card class="warning"><ha-icon icon="mdi:alert-outline"></ha-icon><span></span></ha-card>`;
+    this._root.querySelector('span')!.textContent = text;
   }
 
-  private stateDisplayContent(entity: HassEntity): string | string[] | undefined | null {
-    const stateContent = this.stateContentItems();
-
-    if (stateContent.length) {
-      const content = this.shouldShowState(entity)
-        ? stateContent
-        : stateContent.filter((item) => item !== 'state');
-      if (!content.length) return null;
-      return content.length === 1 ? content[0] : content;
-    }
-
-    return this.shouldShowState(entity) ? undefined : null;
-  }
-
-  private buildLegacyStateLine(entity: HassEntity): string {
-    const parts: string[] = [];
-    const stateContent = this.stateContentItems();
-
-    if (stateContent.length) {
-      for (const item of stateContent) {
-        const part = this.stateContentPart(entity, item);
-        if (part) parts.push(this.escape(part));
+  private build(structure: string, hasPicture: boolean) {
+    this._structure = structure;
+    this._root.innerHTML = `
+      <style>${STYLES}</style>
+      <ha-card>
+        <div class="fill"></div>
+        <div class="background" tabindex="0" aria-labelledby="name"></div>
+        <div class="container">
+          <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
+          <ha-tile-info>
+            <span slot="primary" class="primary" id="name"></span>
+            <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
+          </ha-tile-info>
+        </div>
+      </ha-card>
+    `;
+    const background = this._root.querySelector('.background') as HTMLElement;
+    const icon = this._root.querySelector('ha-tile-icon') as HTMLElement;
+    this.bindGestures(background, 'tile');
+    this.bindGestures(icon, 'icon');
+    background.addEventListener('keydown', (ev) => this.onKeyDown(ev));
+    icon.addEventListener('keydown', (ev) => {
+      if ((ev.key === 'Enter' || ev.key === ' ') && this.hasIconAction()) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!ev.repeat) this.fireAction('icon', 'tap');
       }
-    } else {
-      const state = this.stateContentPart(entity, 'state');
-      if (state) parts.push(this.escape(state));
-      for (const attr of this.legacyAttributeConfigs()) {
-        const part = this.stateContentPart(entity, attr);
-        if (part) parts.push(this.escape(part));
-      }
-    }
-    return parts.join('<span class="dot"> ⸱ </span>');
-  }
-
-  private stateContentPart(entity: HassEntity, attr: AttributeConfig): string | undefined {
-    const cfg = typeof attr === 'string' ? { attribute: attr } : attr;
-
-    if (cfg.attribute === 'state') {
-      if (!this.shouldShowState(entity)) return undefined;
-      return this.translateState(entity);
-    }
-
-    let raw = entity.attributes[cfg.attribute];
-    if (raw === undefined || raw === null || raw === '') return undefined;
-
-    if (typeof attr === 'string') {
-      const formattedAttribute = this._hass?.formatEntityAttributeValue?.(entity, attr);
-      if (formattedAttribute) return formattedAttribute;
-    }
-
-    if (cfg.attribute === 'brightness' && typeof raw === 'number') {
-      raw = Math.round(raw * 100 / 255);
-    }
-
-    const unit = cfg.unit ?? this.attributeUnit(entity, cfg.attribute);
-    const label = cfg.name ? `${cfg.name} ` : '';
-    return `${label}${this.formatValue(raw, cfg.format, unit)}${unit ? unit : ''}`;
-  }
-
-  private shouldShowState(entity: HassEntity): boolean {
-    const hideStateBecauseOff = this._config?.hide_state_when_off === true && entity.state === 'off';
-    return this._config?.hide_state !== true && this._config?.state?.show !== false && !hideStateBecauseOff;
-  }
-
-  private attributeConfigs(): AttributeConfig[] {
-    const stateContent = this.stateContentItems();
-    if (stateContent.length) return stateContent.filter((item) => item !== 'state');
-    return this.legacyAttributeConfigs();
-  }
-
-  private stateContentItems(): string[] {
-    const content = this._config?.state_content;
-    if (Array.isArray(content)) return content.filter((item) => typeof item === 'string' && item);
-    if (typeof content === 'string' && content) return [content];
-    return [];
-  }
-
-  private legacyAttributeConfigs(): AttributeConfig[] {
-    const configs: AttributeConfig[] = [];
-    const displayAttributes = [
-      this._config?.display_attribute,
-      this._config?.display_attribute_2,
-      this._config?.display_attribute_3,
-    ];
-    const attrs = this._config?.attributes;
-    for (const displayAttribute of displayAttributes) {
-      if (displayAttribute) configs.push(displayAttribute);
-    }
-
-    if (Array.isArray(attrs)) configs.push(...attrs);
-    else if (typeof attrs === 'string') configs.push(attrs);
-    else if (attrs && typeof attrs === 'object' && 'attribute' in attrs) configs.push(attrs as AttributeConfig);
-
-    const seen = new Set<string>();
-    return configs.filter((attr) => {
-      const key = typeof attr === 'string' ? attr : attr.attribute;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
     });
   }
 
-  private translateState(entity: HassEntity): string {
-    const domain = entity.entity_id.split('.')[0];
-    const state = entity.state;
-    const formattedState = this._hass?.formatEntityState?.(entity);
-    if (formattedState) return formattedState;
+  private update(entity: HassEntity, slider: SliderInfo | null, picture: string | undefined) {
+    const hass = this._hass!;
+    const config = this._config!;
+    const card = this._root.querySelector('ha-card') as HTMLElement;
+    const background = this._root.querySelector('.background') as HTMLElement;
+    const icon = this._root.querySelector('ha-tile-icon') as any;
+    const stateIcon = this._root.querySelector('ha-state-icon') as any;
+    const stateDisplay = this._root.querySelector('state-display') as any;
+    const name = this.entityName(entity);
+    const active = this.isActive(entity);
+    const controllable = this.sliderControllable(entity, slider);
+    const iconInteractive = this.hasIconAction();
 
-    const localize = this._hass?.localize;
+    card.classList.toggle('active', active);
+    card.classList.toggle('vertical', config.vertical === true);
+    card.classList.toggle('has-slider', !!slider);
+    card.classList.toggle('controllable', controllable);
+    card.classList.toggle('no-slider-color', config.hide_slider_when_off === true && entity.state === 'off');
+    card.style.setProperty('--tile-color', this.color(entity));
 
-    if (localize) {
-      const deviceClass = entity.attributes?.device_class;
-      const keys = [
-        ...(typeof deviceClass === 'string' ? [`component.${domain}.entity_component.${deviceClass}.state.${state}`] : []),
-        `component.${domain}.entity_component._.state.${state}`,
-        `component.${domain}.state.${state}`,
-        `state.default.${state}`,
-        `ui.components.${domain}.state.${state}`,
-        `ui.components.state.default.${state}`,
-      ];
-      for (const key of keys) {
-        const translation = localize(key);
-        if (translation && translation !== key) return translation;
-      }
+    icon.interactive = iconInteractive;
+    icon.toggleAttribute('interactive', iconInteractive);
+    icon.accessibleLabel = `${name}: ${ownString(hass, 'icon_action')}`;
+    icon.imageUrl = picture;
+    icon.classList.toggle('image', !!picture);
+    icon.dataset.domain = domainOf(entity.entity_id);
+    icon.dataset.state = entity.state;
+    if (stateIcon) {
+      stateIcon.hass = hass;
+      stateIcon.stateObj = entity;
+      stateIcon.icon = config.icon;
+    }
+    this.updateBadge(icon, entity);
+
+    (this._root.querySelector('.primary') as HTMLElement).textContent = name;
+    stateDisplay.hass = hass;
+    stateDisplay.stateObj = entity;
+    stateDisplay.content = this.visibleContent(entity);
+    stateDisplay.timeFormat = config.time_format;
+    stateDisplay.name = name;
+
+    if (controllable) {
+      background.setAttribute('role', 'slider');
+      background.setAttribute('aria-valuemin', String(slider!.min));
+      background.setAttribute('aria-valuemax', String(slider!.max));
+    } else {
+      background.setAttribute('role', 'button');
+      for (const attr of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext']) background.removeAttribute(attr);
     }
 
-    if (domain === 'sensor' && Number.isFinite(Number(state)) && entity.attributes.unit_of_measurement) {
-      return `${this.formatValue(Number(state), undefined, entity.attributes.unit_of_measurement)} ${entity.attributes.unit_of_measurement}`;
+    if (this._dragValue === undefined) this.showValue(this.displayValue(slider), slider, entity);
+  }
+
+  private updateBadge(icon: HTMLElement, entity: HassEntity) {
+    let badge = icon.querySelector('ha-tile-badge');
+    const unavailable = entity.state === 'unavailable';
+    if (unavailable && !badge) {
+      badge = document.createElement('ha-tile-badge');
+      badge.innerHTML = '<ha-icon icon="mdi:exclamation-thick"></ha-icon>';
+      icon.appendChild(badge);
+    } else if (!unavailable && badge) {
+      badge.remove();
     }
-
-    return state;
   }
 
-  private entityPicture(entity: HassEntity): string | undefined {
-    const attrs = entity.attributes || {};
-    const rawPicture = attrs.entity_picture || attrs.picture || attrs.image || attrs.image_url;
-    if (typeof rawPicture === 'string' && rawPicture.trim()) {
-      return this.resolveHassUrl(rawPicture.trim());
+  /** Value the slider shows: the one being dragged, the one just sent, or the entity's. */
+  private displayValue(slider: SliderInfo | null): number | undefined {
+    if (!slider) return undefined;
+    if (this._dragValue !== undefined) return this._dragValue;
+    if (this._pending) {
+      const reached = Math.abs(slider.value - this._pending.value) <= slider.step / 2 + 1e-9;
+      if (!reached && Date.now() < this._pending.until) return this._pending.value;
+      this._pending = undefined;
     }
+    return slider.value;
+  }
 
-    if (entity.entity_id.split('.')[0] === 'camera') {
-      return this.resolveHassUrl(`/api/camera_proxy/${entity.entity_id}`);
+  private showValue(value: number | undefined, slider: SliderInfo | null, entity: HassEntity) {
+    const fill = this._root.querySelector('.fill') as HTMLElement | null;
+    const background = this._root.querySelector('.background') as HTMLElement | null;
+    const label = this._root.querySelector('.slider-value') as HTMLElement | null;
+    const stateDisplay = this._root.querySelector('state-display') as HTMLElement | null;
+    const secondary = this._root.querySelector('.secondary') as HTMLElement | null;
+    if (!fill || !background || !label || !stateDisplay || !secondary) return;
+
+    const editing = this._dragValue !== undefined;
+    const ratio = slider && value !== undefined ? Math.min(1, Math.max(0, (value - slider.min) / (slider.max - slider.min))) : 0;
+    fill.style.setProperty('--slider-value', String(ratio));
+    const text = slider && value !== undefined ? this.formatSliderValue(entity, slider.attribute, value) : '';
+    if (background.getAttribute('role') === 'slider' && value !== undefined) {
+      background.setAttribute('aria-valuenow', String(value));
+      background.setAttribute('aria-valuetext', text);
     }
-
-    return undefined;
+    // While sliding, the state line shows the new value, like the built-in slider features.
+    label.textContent = editing ? text : '';
+    label.hidden = !editing;
+    stateDisplay.hidden = editing;
+    secondary.hidden = !editing && this.visibleContent(entity).length === 0;
   }
 
-  private resolveHassUrl(path: string): string {
-    if (/^(https?:|data:|blob:)/i.test(path)) return path;
-    return typeof this._hass?.hassUrl === 'function' ? this._hass.hassUrl(path) : path;
+  /* ----------------------------- helpers ----------------------------- */
+
+  private entityName(entity: HassEntity): string {
+    const configured = this._config?.name;
+    if (this._hass?.formatEntityName) return this._hass.formatEntityName(entity, configured);
+    if (typeof configured === 'string') return configured;
+    return entity.attributes.friendly_name || entity.entity_id;
   }
 
-  private activeColor(color?: string, entity?: HassEntity): string {
-    if (!color || color === 'state') return this.stateColor(entity);
-    if (color === 'entity') return this.entityColor(entity) || stateActiveColor(entity);
-    if (color === 'primary') return 'var(--primary-color)';
-    if (color === 'accent') return 'var(--accent-color)';
-    if (color === 'disabled') return 'var(--disabled-color, var(--secondary-text-color))';
-    if (color.startsWith('#') || color.startsWith('rgb(') || color.startsWith('rgba(') || color.startsWith('hsl(') || color.startsWith('hsla(') || color.startsWith('var(')) {
-      return color;
-    }
-    return `var(--${color}-color, ${color})`;
+  private stateContent(): string | string[] | undefined {
+    const content = this._config?.state_content;
+    if (content && !(Array.isArray(content) && !content.length)) return content;
+    // display_attribute* and attributes of older versions.
+    const config = this._config!;
+    const attrs = Array.isArray(config.attributes) ? config.attributes : config.attributes ? [config.attributes] : [];
+    const legacy = [config.display_attribute, config.display_attribute_2, config.display_attribute_3, ...attrs]
+      .map((item: any) => (typeof item === 'string' ? item : item?.attribute))
+      .filter(Boolean);
+    return legacy.length ? ['state', ...legacy] : undefined;
   }
 
-  private inactiveColor(color?: string, entity?: HassEntity): string {
-    if (!color || color === 'state') return 'var(--state-inactive-color, var(--disabled-color, var(--secondary-text-color)))';
-    if (color === 'entity') return this.entityColor(entity) || 'var(--state-inactive-color, var(--disabled-color, var(--secondary-text-color)))';
-    if (color === 'primary') return 'var(--disabled-color, var(--secondary-text-color))';
-    if (color === 'accent') return 'var(--disabled-color, var(--secondary-text-color))';
-    if (color === 'disabled') return 'var(--disabled-color, var(--secondary-text-color))';
-    if (color.startsWith('#') || color.startsWith('rgb(') || color.startsWith('rgba(') || color.startsWith('hsl(') || color.startsWith('hsla(') || color.startsWith('var(')) {
-      return color;
-    }
-    return `var(--disabled-color, var(--secondary-text-color))`;
+  /** Content of the state line. Hiding the state only removes the state itself, not the attributes chosen. */
+  private visibleContent(entity: HassEntity): string[] {
+    const content = this.stateContent();
+    const items = content === undefined ? ['state'] : Array.isArray(content) ? content : [content];
+    return this.showState(entity) ? items : items.filter((item) => item !== 'state');
   }
 
-  private stateColor(entity?: HassEntity): string {
-    return this.lightRgbColor(entity) || stateActiveColor(entity);
-  }
-
-  private lightRgbColor(entity?: HassEntity): string | undefined {
-    if (!entity || entity.entity_id.split('.')[0] !== 'light') return undefined;
-    return this.rgbColor(entity.attributes?.rgb_color);
-  }
-
-  private rgbColor(rgb: any): string | undefined {
-    if (!Array.isArray(rgb) || rgb.length < 3) return undefined;
-
-    const [r, g, b] = rgb.map((value: any) => Math.round(Number(value)));
-    if (![r, g, b].every(value => Number.isFinite(value))) return undefined;
-
-    return `rgb(${this.clamp(r, 0, 255)}, ${this.clamp(g, 0, 255)}, ${this.clamp(b, 0, 255)})`;
-  }
-
-  private entityColor(entity?: HassEntity): string | undefined {
-    if (!entity) return undefined;
-    const attrs = entity.attributes || {};
-    const rgb = attrs.rgb_color || attrs.rgbw_color || attrs.rgbww_color;
-    const rgbColor = this.rgbColor(rgb);
-    if (rgbColor) return rgbColor;
-
-    const hs = attrs.hs_color;
-    if (Array.isArray(hs) && hs.length >= 2) {
-      const [r, g, b] = this.hsToRgb(Number(hs[0]), Number(hs[1]));
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    // Default colors by domain
-    const domain = entity.entity_id.split('.')[0];
-    if (domain === 'light') {
-      return '#ffaa00'; // Yellow for lights
-    }
-    if (domain === 'cover') {
-      return '#8e44ad'; // Purple for covers
-    }
-    if (domain === 'climate') {
-      const hvacAction = attrs.hvac_action;
-      if (hvacAction === 'heating') return '#ff4444'; // Red for heating
-      if (hvacAction === 'cooling') return '#4444ff'; // Blue for cooling
-      return '#4444ff'; // Default blue for climate
-    }
-
-    return stateActiveColor(entity);
-  }
-
-  private hsToRgb(hue: number, saturation: number): [number, number, number] {
-    if (!Number.isFinite(hue) || !Number.isFinite(saturation)) return [255, 255, 255];
-    const h = ((hue % 360) + 360) % 360;
-    const s = this.clamp(saturation, 0, 100) / 100;
-    const c = s;
-    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
-    const m = 1 - c;
-    let r = 0;
-    let g = 0;
-    let b = 0;
-
-    if (h < 60) [r, g, b] = [c, x, 0];
-    else if (h < 120) [r, g, b] = [x, c, 0];
-    else if (h < 180) [r, g, b] = [0, c, x];
-    else if (h < 240) [r, g, b] = [0, x, c];
-    else if (h < 300) [r, g, b] = [x, 0, c];
-    else [r, g, b] = [c, 0, x];
-
-    return [
-      Math.round((r + m) * 255),
-      Math.round((g + m) * 255),
-      Math.round((b + m) * 255),
-    ];
-  }
-
-  private styles(): string {
-    return `
-      :host { display: block; }
-      ha-card.tile-slider-card {
-        position: relative;
-        overflow: hidden;
-        height: var(--tile-slider-card-height, 56px);
-        min-height: var(--tile-slider-card-height, 56px);
-        border-radius: var(--ha-card-border-radius, 12px);
-        background: var(--ha-card-background, var(--card-background-color));
-        box-sizing: border-box;
-        transition:
-          box-shadow 180ms ease,
-          transform 180ms ease,
-          background-color 180ms ease;
-      }
-      ha-card.tile-slider-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: var(--primary-text-color);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 160ms ease;
-      }
-      ha-card.tile-slider-card:hover {
-        box-shadow: var(--ha-card-box-shadow, 0 2px 6px rgba(0, 0, 0, .18));
-      }
-      ha-card.tile-slider-card:hover::after {
-        opacity: 0.02;
-      }
-      ha-card.tile-slider-card:active {
-        transform: scale(.995);
-      }
-      ha-card.tile-slider-card:active::after {
-        opacity: .07;
-      }
-      ha-card.tile-slider-card.vertical {
-        --tile-slider-card-height: 96px;
-      }
-      .fill {
-        position: absolute;
-        inset: 0;
-        background: color-mix(in srgb, var(--tile-slider-active-color, var(--state-active-color, var(--amber-color))) 22%, transparent);
-        pointer-events: none;
-        transition: right 1s ease, background-color 1s ease, filter 1s ease;
-        will-change: right;
-      }
-      ha-card.hide-slider-color .fill {
-        background: transparent;
-      }
-      :host([dragging-slider]) .fill {
-        transition: right 1s ease, background-color 1s ease, filter 1s ease;
-      }
-      .tile {
-        position: relative;
-        display: flex;
-        align-items: center;
-        height: var(--tile-slider-card-height, 56px);
-        min-height: var(--tile-slider-card-height, 56px);
-        padding: 8px 8px;
-        box-sizing: border-box;
-        gap: 12px;
-        cursor: pointer;
-        user-select: none;
-      }
-      ha-card.vertical .tile {
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        padding: 10px 8px;
-        text-align: center;
-      }
-      .tile-badge {
-        position: absolute;
-        top: 6px;
-        --tile-badge-background-color: var(--orange-color);
-        left: 32px;
-        z-index: 4;
-      }
-      .icon-button {
-        position: relative;
-        top: -1px;
-        left: 1px;
-        flex: 0 0 auto;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: none;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgb(189, 189, 189, 0.07);
-        color: var(--state-icon-color, var(--paper-item-icon-color));
-        cursor: pointer;
-        overflow: hidden;
-        transition:
-          transform 160ms cubic-bezier(.2, 0, 0, 1),
-          background-color 160ms ease,
-          color 160ms ease,
-          box-shadow 160ms ease;
-      }
-      .icon-button::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: currentColor;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 160ms ease;
-      }
-      // .icon-button:hover {
-      //   transform: scale(1.04);
-      //   box-shadow: 0 1px 4px rgba(0, 0, 0, .16);
-      // }
-      .icon-button:hover::after {
-        opacity: .1;
-      }
-      .icon-button:active {
-        transform: scale(1.1);
-      }
-      .icon-button:active::after {
-        opacity: .14;
-      }
-      .icon-button.no-action {
-        background: transparent;
-        cursor: inherit;
-        box-shadow: none;
-      }
-      .icon-button.no-action::after {
-        display: none;
-      }
-      .icon-button.no-action:hover,
-      .icon-button.no-action:active {
-        transform: none;
-      }
-      ha-card.active .icon-button { color: var(--tile-slider-active-color, var(--state-active-color, var(--amber-color))); }
-      ha-card.inactive .icon-button { color: var(--tile-slider-inactive-color, var(--state-inactive-color, var(--disabled-color, var(--secondary-text-color)))); }
-      .entity-picture {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .content { min-width: 0; flex: 1 1 auto; overflow: hidden; position: relative; left: -1px; top: -1px; }
-      ha-card.vertical .content {
-        flex: 0 1 auto;
-        width: 100%;
-      }
-      .name {
-        font-size: 14px;
-        /*line-height: 20px;*/
-        font-weight: 500;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: var(--primary-text-color);
-        letter-spacing: 0.1px;
-      }
-      .state-line {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: var(--ha-tile-info-secondary-font-size, var(--ha-font-size-s));
-        font-weight: var(--ha-tile-info-secondary-font-weight, var(--ha-font-weight-normal));
-        line-height: var(--ha-tile-info-secondary-line-height, var(--ha-line-height-condensed));
-        letter-spacing: var(--ha-tile-info-secondary-letter-spacing, 0.4px);
-        color: var(--ha-tile-info-secondary-color, var(--primary-text-color));
-        width: 100%;
-      }
-      .dot { opacity: .75; }
-      .slider {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        cursor: pointer;
-        z-index: 2;
-        touch-action: none;
-        transition: right 1s ease, background-color 1s ease, filter 1s ease;
-      }
-      .slider:active ~ .content,
-      .slider:focus-visible ~ .content {
-        opacity: .92;
-      }
-      .slider:disabled { cursor: default; pointer-events: none; }
-      .icon-button { z-index: 3; }
-      .content {
-        z-index: 1;
-        pointer-events: none;
-        transition: opacity 160ms ease;
-      }
-      .error { padding: 16px; color: var(--error-color); }
-      @media (prefers-reduced-motion: reduce) {
-        ha-card.tile-slider-card,
-        ha-card.tile-slider-card::after,
-        .fill,
-        .icon-button,
-        .icon-button::after,
-        .content {
-          transition: none;
-        }
-        ha-card.tile-slider-card:active,
-        .icon-button:hover,
-        .icon-button:active {
-          transform: none;
-        }
-      }
-    `;
+  private showState(entity: HassEntity): boolean {
+    const config = this._config!;
+    if (config.hide_state || config.state?.show === false) return false;
+    return !(config.hide_state_when_off && entity.state === 'off');
   }
 
   private isActive(entity: HassEntity): boolean {
-    return !['off', '0', '0.0', 'closed', 'unavailable', 'unknown'].includes(entity.state);
+    const domain = domainOf(entity.entity_id);
+    const state = entity.state;
+    if (UNAVAILABLE_STATES.includes(state)) return false;
+    const inactive: Record<string, string[]> = {
+      cover: ['closed'],
+      valve: ['closed'],
+      media_player: ['off', 'standby', 'idle'],
+      vacuum: ['docked', 'idle'],
+      lawn_mower: ['docked'],
+      lock: ['locked'],
+      person: ['not_home'],
+      device_tracker: ['not_home'],
+      alarm_control_panel: ['disarmed'],
+    };
+    if (domain === 'alert') return state !== 'idle';
+    return !(inactive[domain] || ['off']).includes(state);
   }
 
-  private attributeUnit(entity: HassEntity, attr: string): string {
-    if (attr.includes('temperature') || attr === 'current_temperature' || attr === 'temperature') return entity.attributes.unit_of_measurement || ' °C';
-    if (attr === 'brightness' || attr === 'humidity') return '%';
-    if (attr === 'current_position' || attr === 'position') return '%';
-    return '';
+  private color(entity: HassEntity): string {
+    const color = this._config?.color;
+    if (!this.isActive(entity)) return 'var(--state-inactive-color)';
+    if (!color || color === 'state') return this.stateColor(entity);
+    if (color === 'primary' || color === 'accent') return `var(--${color}-color)`;
+    if (/^(#|rgb|hsl|var\()/.test(color)) return color;
+    return `var(--${color}-color, ${color})`;
   }
 
-  private isWattsUnit(unit: string): boolean {
-    const normalized = unit.trim().toLowerCase();
-    return normalized === 'w' || normalized === 'kw' || normalized === 'watts' || normalized === 'watt';
-  }
-
-  private formatValue(v: any, format?: string, unit?: string): string {
-    if (Array.isArray(v)) return v.join(', ');
-    if (typeof v === 'object' && v !== null) return JSON.stringify(v);
-    if (typeof v === 'number') {
-      if (unit && this.isWattsUnit(unit)) {
-        return String(Math.round(v));
-      }
-      if (format !== undefined) {
-        const digits = Number(format);
-        if (Number.isFinite(digits)) {
-          return (Math.round(v * 10 ** digits) / 10 ** digits).toFixed(digits);
-        }
-      }
-      return Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
+  private stateColor(entity: HassEntity): string {
+    const domain = domainOf(entity.entity_id);
+    const rgb = entity.attributes?.rgb_color;
+    if (domain === 'light' && Array.isArray(rgb) && rgb.length >= 3) return `rgb(${rgb.slice(0, 3).join(', ')})`;
+    if (domain === 'climate') {
+      const action = entity.attributes?.hvac_action;
+      const byAction: Record<string, string> = { heating: 'heat', cooling: 'cool', drying: 'dry', fan: 'fan_only', preheating: 'heat', defrosting: 'heat' };
+      const mode = (action && byAction[action]) || entity.state;
+      return `var(--state-climate-${mode}-color, var(--state-climate-active-color, var(--state-active-color)))`;
     }
-    return String(v);
+    const deviceClass = entity.attributes?.device_class;
+    const domainColor = `var(--state-${domain}-active-color, var(--state-active-color))`;
+    return deviceClass ? `var(--state-${domain}-${deviceClass}-${entity.state}-color, var(--state-${domain}-${entity.state}-color, ${domainColor}))` : `var(--state-${domain}-${entity.state}-color, ${domainColor})`;
   }
 
-  private templateData(obj: Record<string, any>, value: number, entity: HassEntity): Record<string, any> {
-    const out: Record<string, any> = {};
-    for (const [k, v] of Object.entries(obj)) out[k] = v === '{{ value }}' ? value : v === '{{ entity_id }}' ? entity.entity_id : v;
-    return out;
+  private entityPicture(entity: HassEntity): string | undefined {
+    const raw = entity.attributes?.entity_picture;
+    if (typeof raw !== 'string' || !raw) return undefined;
+    if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+    return this._hass?.hassUrl ? this._hass.hassUrl(raw) : raw;
   }
 
-  private clamp(n: number, min: number, max: number) { return Math.min(max, Math.max(min, n)); }
-
-  private escape(value: any): string {
-    return String(value).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c] as string));
+  private sliderControllable(entity: HassEntity, slider: SliderInfo | null): boolean {
+    if (!slider || this._config?.slider?.controllable === false) return false;
+    if (domainOf(entity.entity_id) === 'sensor' || UNAVAILABLE_STATES.includes(entity.state)) return false;
+    if (this._config?.slider?.service) return true;
+    return !!VALUE_SERVICES[slider.attribute]?.(domainOf(entity.entity_id), 0);
   }
 
-  private escapeAttribute(value: any): string {
-    return this.escape(value).replace(/`/g, '&#96;');
+  private formatSliderValue(entity: HassEntity, attribute: string, value: number): string {
+    const hass = this._hass;
+    const language = languageOf(hass);
+    const percent = (ratio: number) => {
+      try {
+        return new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 }).format(ratio);
+      } catch (_err) {
+        return `${Math.round(ratio * 100)}%`;
+      }
+    };
+    if (attribute === 'brightness') return percent(value / 255);
+    if (attribute === 'volume_level') return percent(value);
+    const rounded = Number(value.toFixed(stepPrecision(readSliderInfo(this._config, entity)?.step ?? 1)));
+    try {
+      if (attribute === 'state' && hass?.formatEntityState) return hass.formatEntityState(entity, String(rounded));
+      if (attribute !== 'state' && hass?.formatEntityAttributeValue) return hass.formatEntityAttributeValue(entity, attribute, rounded);
+    } catch (_err) {
+      // Fall back to a plain number below.
+    }
+    return String(rounded);
   }
 
-  private getUserLanguage(): string {
-    return getPreferredLanguage(this._hass);
+  /* ----------------------------- actions ----------------------------- */
+
+  private hasAction(action?: ActionConfig) {
+    return !!action?.action && action.action !== 'none';
+  }
+
+  private iconTapAction(): ActionConfig {
+    const config = this._config!;
+    return config.icon_tap_action || config.icon_action || { action: defaultIconAction(config.entity) };
+  }
+
+  private hasIconAction(): boolean {
+    const config = this._config!;
+    return this.hasAction(this.iconTapAction()) || this.hasAction(config.icon_hold_action) || this.hasAction(config.icon_double_tap_action);
+  }
+
+  private actions(surface: ActionSurface): Record<HassAction, ActionConfig | undefined> {
+    const config = this._config!;
+    return surface === 'icon'
+      ? { tap: this.iconTapAction(), hold: config.icon_hold_action, double_tap: config.icon_double_tap_action }
+      : { tap: config.tap_action || { action: 'more-info' }, hold: config.hold_action, double_tap: config.double_tap_action };
+  }
+
+  private normalizeAction(action?: ActionConfig): ActionConfig | undefined {
+    if (!action || action.action !== 'call-service') return action;
+    const { service, service_data, ...rest } = action;
+    return { ...rest, action: 'perform-action', perform_action: action.perform_action || service, data: action.data || service_data };
+  }
+
+  private fireAction(surface: ActionSurface, action: HassAction) {
+    const actions = this.actions(surface);
+    if (!this.hasAction(actions[action])) return;
+    if (action === 'hold') navigator.vibrate?.(50);
+    this.dispatchEvent(
+      new CustomEvent('hass-action', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          config: {
+            entity: this._config?.entity,
+            tap_action: this.normalizeAction(actions.tap),
+            hold_action: this.normalizeAction(actions.hold),
+            double_tap_action: this.normalizeAction(actions.double_tap),
+          },
+          action,
+        },
+      })
+    );
+  }
+
+  /* ----------------------------- gestures ---------------------------- */
+
+  private bindGestures(element: HTMLElement, surface: ActionSurface) {
+    element.addEventListener('pointerdown', (ev) => this.onPointerDown(ev, surface, element));
+    element.addEventListener('pointermove', (ev) => this.onPointerMove(ev, element));
+    element.addEventListener('pointerup', (ev) => this.onPointerUp(ev, element));
+    element.addEventListener('pointercancel', (ev) => this.onPointerCancel(ev));
+    element.addEventListener('contextmenu', (ev) => {
+      if (this._gesture || this.hasAction(this.actions(surface).hold)) ev.preventDefault();
+    });
+  }
+
+  private onPointerDown(ev: PointerEvent, surface: ActionSurface, element: HTMLElement) {
+    if (ev.button !== 0 || this._gesture) return;
+    if (surface === 'icon') {
+      if (!this.hasIconAction()) return; // the tile below handles it
+      ev.stopPropagation();
+    }
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    const canSlide = surface === 'tile' && !!entity && this.sliderControllable(entity, slider);
+    const gesture: Gesture = {
+      pointerId: ev.pointerId,
+      surface,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      width: this.getBoundingClientRect().width || 1,
+      dragging: false,
+      held: false,
+      startValue: canSlide ? this.displayValue(slider) : undefined,
+    };
+    // Mouse and pen are captured straight away; touch waits to know whether the user is scrolling.
+    if (ev.pointerType !== 'touch') element.setPointerCapture?.(ev.pointerId);
+    if (this.hasAction(this.actions(surface).hold)) {
+      gesture.holdTimer = window.setTimeout(() => {
+        if (this._gesture !== gesture || gesture.dragging) return;
+        gesture.held = true;
+        this.fireAction(surface, 'hold');
+      }, HOLD_DELAY);
+    }
+    this._gesture = gesture;
+    this.toggleAttribute('pressed', true);
+  }
+
+  private onPointerMove(ev: PointerEvent, element: HTMLElement) {
+    const gesture = this._gesture;
+    if (!gesture || gesture.pointerId !== ev.pointerId || gesture.held) return;
+    const dx = ev.clientX - gesture.startX;
+    const dy = ev.clientY - gesture.startY;
+
+    if (!gesture.dragging) {
+      if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+      if (gesture.startValue === undefined || Math.abs(dy) > Math.abs(dx)) {
+        // Scrolling, or nothing to slide: it is no longer a tap.
+        element.releasePointerCapture?.(ev.pointerId);
+        this.endGesture();
+        return;
+      }
+      gesture.dragging = true;
+      window.clearTimeout(gesture.holdTimer);
+      element.setPointerCapture?.(ev.pointerId);
+      this._root.querySelector('ha-card')?.classList.add('dragging');
+    }
+
+    ev.preventDefault();
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider) return;
+    // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const delta = ((rtl ? -dx : dx) / gesture.width) * (slider.max - slider.min);
+    this._dragValue = snap(gesture.startValue! + delta, slider);
+    this.showValue(this._dragValue, slider, entity);
+  }
+
+  private onPointerUp(ev: PointerEvent, element: HTMLElement) {
+    const gesture = this._gesture;
+    if (!gesture || gesture.pointerId !== ev.pointerId) return;
+    if (gesture.surface === 'icon') ev.stopPropagation();
+    element.releasePointerCapture?.(ev.pointerId);
+
+    const value = this._dragValue;
+    this.endGesture();
+    if (gesture.dragging) {
+      if (value !== undefined) this.commit(value);
+    } else if (!gesture.held) {
+      this.handleTap(gesture.surface);
+    }
+  }
+
+  private onPointerCancel(ev: PointerEvent) {
+    if (this._gesture?.pointerId !== ev.pointerId) return;
+    this.endGesture();
+    this.render();
+  }
+
+  private endGesture() {
+    if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
+    this._gesture = undefined;
+    this._dragValue = undefined;
+    this.toggleAttribute('pressed', false);
+    this._root.querySelector('ha-card')?.classList.remove('dragging');
+  }
+
+  private handleTap(surface: ActionSurface) {
+    if (!this.hasAction(this.actions(surface).double_tap)) {
+      this.fireAction(surface, 'tap');
+      return;
+    }
+    if (this._tapTimer !== undefined && this._tapSurface === surface) {
+      window.clearTimeout(this._tapTimer);
+      this._tapTimer = undefined;
+      this.fireAction(surface, 'double_tap');
+      return;
+    }
+    window.clearTimeout(this._tapTimer);
+    this._tapSurface = surface;
+    this._tapTimer = window.setTimeout(() => {
+      this._tapTimer = undefined;
+      this.fireAction(surface, 'tap');
+    }, DOUBLE_TAP_DELAY);
+  }
+
+  private onKeyDown(ev: KeyboardEvent) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (!ev.repeat) this.fireAction('tile', 'tap');
+      return;
+    }
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider || !this.sliderControllable(entity, slider)) return;
+
+    const current = this._dragValue ?? this.displayValue(slider) ?? slider.min;
+    const big = Math.max(slider.step, (slider.max - slider.min) / 10);
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const deltas: Record<string, number> = {
+      ArrowUp: slider.step,
+      ArrowDown: -slider.step,
+      ArrowRight: rtl ? -slider.step : slider.step,
+      ArrowLeft: rtl ? slider.step : -slider.step,
+      PageUp: big,
+      PageDown: -big,
+    };
+    let next: number | undefined;
+    if (ev.key in deltas) next = current + deltas[ev.key];
+    else if (ev.key === 'Home') next = slider.min;
+    else if (ev.key === 'End') next = slider.max;
+    if (next === undefined) return;
+
+    ev.preventDefault();
+    this._dragValue = snap(next, slider);
+    this.showValue(this._dragValue, slider, entity);
+    // Sent after a short pause, so holding an arrow key makes a single call.
+    window.clearTimeout(this._keyTimer);
+    this._keyTimer = window.setTimeout(() => {
+      const value = this._dragValue;
+      this._dragValue = undefined;
+      if (value !== undefined) this.commit(value);
+    }, KEYBOARD_COMMIT_DELAY);
+  }
+
+  private commit(value: number) {
+    const entity = this.entity;
+    const slider = entity ? readSliderInfo(this._config, entity) : null;
+    if (!entity || !slider || !this._hass) return;
+    if (value === slider.value) {
+      this._pending = undefined;
+      this.showValue(value, slider, entity);
+      return;
+    }
+    // Keep showing the new value until Home Assistant reports it, so the slider does not jump back.
+    this._pending = { value, until: Date.now() + PENDING_TIMEOUT };
+    window.clearTimeout(this._pendingTimer);
+    this._pendingTimer = window.setTimeout(() => this.requestRender(), PENDING_TIMEOUT + 50);
+    this.showValue(value, slider, entity);
+    this.callValueService(entity, slider.attribute, value).catch((err) => {
+      this._pending = undefined;
+      this.requestRender();
+      this.dispatchEvent(
+        new CustomEvent('hass-notification', { bubbles: true, composed: true, detail: { message: err?.message || String(err) } })
+      );
+    });
+  }
+
+  private async callValueService(entity: HassEntity, attribute: string, value: number) {
+    const hass = this._hass!;
+    const cfg = this._config?.slider || {};
+    if (cfg.service) {
+      const [domain, service] = cfg.service.split('.');
+      const data = templateData(cfg.service_data || {}, value, entity);
+      const hasTarget = ['entity_id', 'device_id', 'area_id', 'floor_id', 'label_id'].some((key) => key in data);
+      await hass.callService(domain, service, hasTarget ? data : { entity_id: entity.entity_id, ...data });
+      return;
+    }
+    const call = VALUE_SERVICES[attribute]?.(domainOf(entity.entity_id), value);
+    if (call) await hass.callService(call[0], call[1], { entity_id: entity.entity_id, ...call[2] });
   }
 }
+
+const STYLES = `
+  :host {
+    display: block;
+    height: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ha-card {
+    --tile-color: var(--state-inactive-color);
+    position: relative;
+    height: 100%;
+    min-height: var(--row-height, 56px);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  ha-card.vertical {
+    min-height: calc(var(--row-height, 56px) * 2 + var(--row-gap, 8px));
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--tile-color);
+    opacity: var(--tile-slider-fill-opacity, 0.2);
+    transform-origin: left center;
+    transform: scaleX(var(--slider-value, 0));
+    transition: transform 300ms ease-in-out, background-color 180ms ease-in-out;
+    pointer-events: none;
+  }
+  :host(:dir(rtl)) .fill {
+    transform-origin: right center;
+  }
+  ha-card:not(.has-slider) .fill,
+  ha-card.no-slider-color .fill {
+    display: none;
+  }
+  ha-card.dragging .fill {
+    transition: none;
+  }
+  .background {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+  ha-card.controllable .background {
+    touch-action: pan-y;
+  }
+  .background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--tile-color);
+    opacity: 0;
+    transition: opacity 180ms ease-in-out;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .background:hover::after {
+      opacity: 0.04;
+    }
+  }
+  :host([pressed]) .background::after {
+    opacity: 0.08;
+  }
+  .background:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--tile-color);
+    border-radius: inherit;
+  }
+  .container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  ha-card.vertical .container {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 10px var(--ha-space-2, 8px);
+  }
+  ha-tile-icon {
+    --tile-icon-color: var(--tile-color);
+    position: relative;
+    flex: none;
+    padding: 6px;
+    margin: -6px;
+  }
+  ha-tile-icon[interactive] {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  ha-tile-icon.image {
+    --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius, 50%));
+  }
+  ha-tile-icon:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--tile-color);
+  }
+  ha-tile-badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    inset-inline-end: 3px;
+    inset-inline-start: initial;
+    --tile-badge-background-color: var(--orange-color);
+  }
+  ha-tile-info {
+    flex: 1;
+    min-width: 0;
+  }
+  ha-card.vertical ha-tile-info {
+    width: 100%;
+    flex: none;
+  }
+  ha-tile-info:not(:defined) {
+    display: flex;
+    flex-direction: column;
+  }
+  .primary,
+  .secondary {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  ha-tile-info:not(:defined) .primary {
+    font-size: var(--ha-font-size-m, 14px);
+    font-weight: var(--ha-font-weight-medium, 500);
+    line-height: var(--ha-line-height-normal, 20px);
+    color: var(--primary-text-color);
+  }
+  ha-tile-info:not(:defined) .secondary {
+    font-size: var(--ha-font-size-s, 12px);
+    line-height: var(--ha-line-height-condensed, 16px);
+    color: var(--primary-text-color);
+  }
+  .slider-value {
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  ha-card.warning {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    color: var(--primary-text-color);
+  }
+  ha-card.warning ha-icon {
+    color: var(--warning-color);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill,
+    .background::after {
+      transition: none;
+    }
+  }
+`;
 
 if (!customElements.get('tile-slider-card-editor')) {
   customElements.define('tile-slider-card-editor', TileSliderCardEditor);
 }
-
 if (!customElements.get('tile-slider-card')) {
   customElements.define('tile-slider-card', TileSliderCard);
 }
 
 (window as any).customCards = (window as any).customCards || [];
-(window as any).customCards.push({
-  type: 'tile-slider-card',
-  name: 'Tile Slider Card',
-  description: 'Control lights, covers, climate and more with an interactive slider',
-  preview: true,
-});
+if (!(window as any).customCards.some((card: any) => card.type === 'tile-slider-card')) {
+  (window as any).customCards.push({
+    type: 'tile-slider-card',
+    name: 'Tile Slider Card',
+    description: 'A tile card that is also a slider: lights, covers, fans, climate, media players and more.',
+    preview: true,
+    documentationURL: 'https://github.com/jjprz/tile-slider-card',
+  });
+}

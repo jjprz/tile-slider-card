@@ -1,480 +1,154 @@
 # Tile Slider Card
 
-A custom Home Assistant card that keeps the look and feel of the official `Tile` card, while adding a compact slider inside the same card footprint.
-
-> **Experimental project**
->
-> This card is currently experimental and still in testing. Options, behavior, and configuration details may change while the project evolves.
+A Home Assistant card that looks and behaves like the built-in **Tile** card, but the whole card is also a slider. Drag across it to dim a light, move a blind, set a temperature or change the volume, without spending an extra row on a slider feature.
 
 ![Tile Slider Card example](img/example.png)
 
-## Why This Exists
-
-The goal of this card is to preserve the visual style of Home Assistant's official `Tile` card while allowing you to control a value with a slider without using extra dashboard space.
-
-With the default Home Assistant setup, you often need one area for the entity itself and another row or feature for the slider. In dense dashboards, that usually means two visual spaces: one to see the entity and another one to control it.
-
-`Tile Slider Card` solves that by combining the name, state, icon, actions, and slider into one compact card.
-
 ## Features
 
-- Visual style inspired by Home Assistant's `Tile` card.
-- Slider integrated directly into the card.
-- Visual editor support.
-- Official Home Assistant actions support.
-- Configurable state content using Home Assistant's official `state_content` selector.
-- Slider value source selector: `State` or `Attribute`.
-- Dynamic list of numeric attributes from the selected entity.
-- Placeholder showing the default slider attribute.
-- Editor translations based on the user's language.
-- Horizontal or vertical content layout.
-- Option to always hide the state.
-- Option to hide the state only when the entity is off.
-- Option to remove the slider color when the entity is off.
-- Icon background is removed when the icon has no dedicated action.
-- Numeric sensors are shown as read-only progress bars.
+- **Built-in look.** It uses Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`), so icons, colors, badges, fonts and spacing match the Tile card and follow your theme.
+- **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are included in English, Spanish, Catalan, French, German, Italian, Portuguese and Dutch. Values are formatted in your language and units.
+- **Same editor as the Tile card**: name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
+- **A better slider:**
+  - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.
+  - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
+  - While you drag, the state line shows the new value.
+  - After you let go, it keeps the new value until Home Assistant confirms it, so it does not jump back and forth.
+  - Tap, hold and double tap still work on the whole card.
+  - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
+  - Right-to-left languages are supported.
+- Lights and fans that are off can be turned on by sliding.
+- Numeric sensors are shown as read-only bars.
 
-## Manual Installation
+## Installation
 
-1. Copy the compiled file:
+### Marketplace (HACS)
 
-```text
-dist/tile-slider-card.js
-```
+[![Open in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jjprz&repository=tile-slider-card&category=plugin)
 
-to your Home Assistant `www` folder:
+Search for **Tile Slider Card**, install it and reload the browser.
 
-```text
-/config/www/tile-slider-card.js
-```
+Until it is listed, add `https://github.com/jjprz/tile-slider-card` as a custom repository of type **Dashboard**.
 
-2. Add the resource in Home Assistant:
+### Manual
 
-```yaml
-url: /local/tile-slider-card.js?v=0.3.28
-type: module
-```
+1. Download `tile-slider-card.js` from the [latest release](https://github.com/jjprz/tile-slider-card/releases/latest) and copy it to `/config/www/`.
+2. Add it under **Settings → Dashboards → ⋮ → Resources** as `/local/tile-slider-card.js` (JavaScript module).
 
-You can do this from:
+Requires Home Assistant 2025.11 or newer.
 
-```text
-Settings > Dashboards > Resources
-```
+## Usage
 
-3. Reload your browser. If you do not see the latest version, clear the browser cache or change the `?v=` parameter.
-
-## HACS Custom Repository
-
-This card can be added to HACS as a custom Dashboard repository.
-
-1. Publish this project as a public GitHub repository.
-2. Make sure the compiled file exists at:
-
-```text
-dist/tile-slider-card.js
-```
-
-3. In Home Assistant, open HACS.
-4. Click the three-dot menu in the top-right corner.
-5. Select `Custom repositories`.
-6. Paste your GitHub repository URL.
-7. Select `Dashboard` as the repository type.
-8. Click `ADD`.
-9. Install the card from HACS.
-10. Refresh the browser cache after installation.
-
-HACS should then serve the card from:
-
-```text
-/hacsfiles/tile-slider-card/tile-slider-card.js
-```
-
-Use it in Lovelace with:
+Add it from the card picker (**Tile Slider Card**) or in YAML:
 
 ```yaml
 type: custom:tile-slider-card
 entity: light.living_room
 ```
 
-## Basic Usage
+The card chooses what to slide from the entity:
 
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-```
+| Domain | Slider value | Range | Action |
+| --- | --- | --- | --- |
+| `light` | `brightness` | 0–100 % | `light.turn_on` |
+| `cover` | `current_position` | 0–100 % | `cover.set_cover_position` |
+| `valve` | `current_position` | 0–100 % | `valve.set_valve_position` |
+| `fan` | `percentage` | 0–100 %, in the fan's own steps | `fan.set_percentage` |
+| `climate`, `water_heater` | `temperature` | `min_temp`–`max_temp`, step `target_temp_step` | `set_temperature` |
+| `humidifier` | `humidity` | `min_humidity`–`max_humidity` | `humidifier.set_humidity` |
+| `media_player` | `volume_level` | 0–100 % | `media_player.volume_set` |
+| `input_number`, `number` | state | the entity's `min`, `max` and `step` | `set_value` |
+| numeric `sensor` | state | 0 to a round number above the value | read-only |
 
-The card will automatically try to choose the best slider value for the selected entity domain.
+You can also pick another numeric attribute, for example `current_tilt_position` of a cover or `color_temp_kelvin` of a light.
 
-## Supported Entities
+## Options
 
-The card can display any entity as a compact tile. The slider appears when the entity has a compatible numeric value.
+All the options of the [Tile card](https://www.home-assistant.io/dashboards/tile/) are supported: `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` and `icon_double_tap_action`.
 
-| Domain | Default Slider Value | Control |
+Extra options:
+
+| Option | Default | Description |
 | --- | --- | --- |
-| `light` | `brightness` attribute | `light.turn_on` with `brightness` |
-| `cover` | `current_position` attribute | `cover.set_cover_position` |
-| `fan` | `percentage` attribute | `fan.set_percentage` |
-| `climate` | `temperature` attribute | `climate.set_temperature` |
-| `water_heater` | `temperature` attribute | `water_heater.set_temperature` |
-| `input_number` | entity state | `input_number.set_value` |
-| `number` | entity state | `number.set_value` |
-| numeric `sensor` | entity state | read-only |
+| `hide_state_when_off` | `false` | Hides the state while the entity is off. |
+| `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
+| `slider.controllable` | `true` | `false` shows the value without letting you change it. |
+| `slider.value_source` | automatic | `state` or `attribute`. |
+| `slider.attribute` | automatic | Numeric attribute to show and change. |
+| `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider. |
+| `slider.service` | – | Action called instead of the default one, as `domain.action`. |
+| `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
 
-Sensors are shown as progress bars only. They cannot be controlled from the slider.
-
-## Slider Defaults
-
-For most entities:
-
-```yaml
-min: 0
-max: 100
-step: 1
-```
-
-For lights:
-
-```yaml
-min: 0
-max: 255
-step: 1
-```
-
-For `climate` and `water_heater`:
-
-```yaml
-min: min_temp attribute
-max: temperature attribute
-step: target_temp_step attribute
-```
-
-If any of those attributes are missing, the card uses reasonable fallback values.
-
-## Slider Value
-
-In the visual editor, you can choose:
-
-- `State`: use the numeric state of the entity.
-- `Attribute`: use a numeric attribute from the entity.
-
-When `Attribute` is selected, the dropdown shows numeric attributes detected from the entity. If you do not choose one, the card uses the default attribute for the entity domain and shows it as a placeholder.
-
-Example:
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-slider:
-  attribute: brightness
-```
-
-Example using the entity state:
-
-```yaml
-type: custom:tile-slider-card
-entity: input_number.volume
-slider:
-  value_source: state
-```
-
-## Slider Configuration
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-slider:
-  value_source: attribute
-  attribute: brightness
-  min: 0
-  max: 255
-  step: 1
-  controllable: true
-```
-
-| Option | Type | Description |
-| --- | --- | --- |
-| `slider.value_source` | `state` / `attribute` | Chooses whether the slider uses the entity state or an attribute. |
-| `slider.attribute` | string | Numeric attribute controlled by the slider. |
-| `slider.min` | number | Minimum value. |
-| `slider.max` | number | Maximum value. |
-| `slider.step` | number | Slider increment. |
-| `slider.controllable` | boolean | If `false`, the slider is displayed but cannot change the value. |
-
-## State Content
-
-The `state_content` field uses Home Assistant's official selector. You can show the state, attributes, or other supported content.
-
-```yaml
-type: custom:tile-slider-card
-entity: climate.living_room
-state_content:
-  - state
-  - current_temperature
-  - temperature
-```
-
-If the state is hidden, the card removes `state` from the visible content when needed.
-
-## Content Layout
-
-You can choose the layout from the visual editor or YAML:
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-vertical: true
-```
-
-The default layout is horizontal.
-
-## Visual Options
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-name: Living room light
-icon: mdi:lamp
-color: amber
-show_entity_picture: false
-hide_state: false
-hide_state_when_off: true
-hide_slider_when_off: true
-```
-
-| Option | Description |
-| --- | --- |
-| `name` | Name shown in the card. Compatible with the official entity name selector. |
-| `icon` | Custom icon. |
-| `color` | Active color. It can also use state-based color. |
-| `show_entity_picture` | Shows the entity picture when available. |
-| `hide_state` | Always hides the state. |
-| `hide_state_when_off` | Hides the state only when the entity is `off`. |
-| `hide_slider_when_off` | Removes the slider color when the entity is `off`. |
-
-## Actions
-
-The card uses official Home Assistant actions.
-
-Defaults:
-
-- Tapping the card opens `more-info`.
-- Tapping the icon performs `toggle`.
-
-Example:
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-tap_action:
-  action: more-info
-icon_tap_action:
-  action: toggle
-```
-
-You can also configure hold and double-tap actions:
-
-```yaml
-type: custom:tile-slider-card
-entity: cover.living_room_blind
-tap_action:
-  action: more-info
-icon_tap_action:
-  action: toggle
-icon_hold_action:
-  action: more-info
-double_tap_action:
-  action: none
-```
-
-Available actions:
-
-- `tap_action`
-- `hold_action`
-- `double_tap_action`
-- `icon_tap_action`
-- `icon_hold_action`
-- `icon_double_tap_action`
-
-If the icon has no dedicated action, the card removes the icon background so it does not look like a separate button.
+`hide_state` hides the state itself, but any attribute chosen in `state_content` is still shown.
 
 ## Examples
 
-### Light
+Blind with its position on the state line, opening the details on hold:
 
 ```yaml
 type: custom:tile-slider-card
-entity: light.living_room
-state_content:
-  - state
-  - brightness
-icon_tap_action:
-  action: toggle
-```
-
-### Cover
-
-```yaml
-type: custom:tile-slider-card
-entity: cover.living_room_blind
+entity: cover.bedroom_blind
 state_content:
   - state
   - current_position
-icon_tap_action:
-  action: toggle
+hold_action:
+  action: more-info
 ```
 
-### Climate
+Thermostat that shows the target but can't be changed from the card:
 
 ```yaml
 type: custom:tile-slider-card
 entity: climate.living_room
 state_content:
-  - state
   - current_temperature
   - temperature
-slider:
-  attribute: temperature
-```
-
-### Read-Only Climate
-
-```yaml
-type: custom:tile-slider-card
-entity: climate.living_room
 slider:
   controllable: false
-state_content:
-  - current_temperature
-  - temperature
 ```
 
-### Water Heater
+Power sensor as a bar from 0 to 3,000 W:
 
 ```yaml
 type: custom:tile-slider-card
-entity: water_heater.boiler
-state_content:
-  - state
-  - temperature
+entity: sensor.washing_machine_power
 slider:
-  attribute: temperature
+  max: 3000
 ```
 
-### Fan
+Custom action:
 
 ```yaml
 type: custom:tile-slider-card
-entity: fan.living_room_fan
-state_content:
-  - state
-  - percentage
+entity: input_number.radio_volume
 slider:
-  attribute: percentage
+  service: script.set_radio_volume
+  service_data:
+    volume: "{{ value }}"
 ```
 
-### Input Number
+## Theming
 
-```yaml
-type: custom:tile-slider-card
-entity: input_number.volume
-slider:
-  value_source: state
-  min: 0
-  max: 100
-  step: 5
-```
+| Variable | Default | Description |
+| --- | --- | --- |
+| `--tile-slider-fill-opacity` | `0.2` | Opacity of the slider fill. |
 
-### Energy Sensor
+## Upgrading from 0.x
 
-```yaml
-type: custom:tile-slider-card
-entity: sensor.current_power
-slider:
-  value_source: state
-  min: 0
-  max: 5000
-state_content:
-  - state
-```
+Existing cards keep working. Options of older versions (`state.show`, `display_attribute*`, `attributes`, `icon_action`, `features_position`) are still read, and the editor removes them the next time you save the card.
 
-Numeric sensors are shown as read-only progress bars. For power usage, setting `max` manually usually gives a better result.
+Two changes to be aware of:
 
-### Hide State and Slider Color When Off
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-hide_state_when_off: true
-hide_slider_when_off: true
-```
-
-## Full Configuration
-
-```yaml
-type: custom:tile-slider-card
-entity: light.living_room
-name: Living room light
-icon: mdi:lamp
-color: amber
-show_entity_picture: false
-hide_state: false
-hide_state_when_off: false
-hide_slider_when_off: false
-vertical: false
-state_content:
-  - state
-  - brightness
-slider:
-  value_source: attribute
-  attribute: brightness
-  min: 0
-  max: 255
-  step: 1
-  controllable: true
-tap_action:
-  action: more-info
-icon_tap_action:
-  action: toggle
-hold_action:
-  action: none
-double_tap_action:
-  action: none
-icon_hold_action:
-  action: none
-icon_double_tap_action:
-  action: none
-```
-
-You do not need to define every option. Most of them have defaults.
+- Like the Tile card, the icon only toggles entities that can be toggled. For covers, climate and similar entities the icon does nothing unless you set `icon_tap_action`.
+- `climate` and `water_heater` now use `max_temp` as the top of the slider.
 
 ## Development
 
-Install dependencies:
-
 ```bash
-npm install
+npm ci
+npm run build   # writes dist/tile-slider-card.js
 ```
 
-Build:
+## License
 
-```bash
-npm run build
-```
-
-The final file is generated at:
-
-```text
-dist/tile-slider-card.js
-```
-
-Type-check:
-
-```bash
-node ./node_modules/typescript/bin/tsc --noEmit
-```
-
-## Notes
-
-- Custom service support exists internally, but it is currently hidden from the visual editor.
-- If Home Assistant does not show the latest change, reload the resource or change the JavaScript file version parameter.
-- Sensors are read-only even when displayed as a slider-like progress bar.
+MIT

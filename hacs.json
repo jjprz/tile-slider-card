@@ -1,5 +1,6 @@
 {
   "name": "Tile Slider Card",
   "filename": "tile-slider-card.js",
+  "homeassistant": "2025.11.0",
   "render_readme": true
 }
