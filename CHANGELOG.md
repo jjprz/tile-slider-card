@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.3
+
+- Fix: the fill could take the color of a theme variable with the same name (for example purple instead of the light's amber in Catppuccin). The card's CSS variables now have their own names.
+
 ## 1.6.2
 
 - Sliding an entity that is off (a light off, a closed blind…) colors the fill and the mark with its "on" color right away, instead of grey until Home Assistant reports it on. Also with "No slider color when off".

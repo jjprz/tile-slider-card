@@ -74,9 +74,9 @@ export const STYLES = `
     position: absolute;
     top: 0;
     bottom: 0;
-    inset-inline-start: calc(var(--slider-start, 0) * 100%);
-    inset-inline-end: calc((1 - var(--slider-end, 0)) * 100%);
-    background-color: var(--slider-color, var(--tile-color));
+    inset-inline-start: calc(var(--tile-slider-start, 0) * 100%);
+    inset-inline-end: calc((1 - var(--tile-slider-end, 0)) * 100%);
+    background-color: var(--tile-slider-color, var(--tile-color));
     opacity: var(--tile-slider-fill-opacity, 0.2);
     transition: inset-inline-start 300ms ease-in-out, inset-inline-end 300ms ease-in-out, background-color 180ms ease-in-out;
     pointer-events: none;
@@ -84,8 +84,8 @@ export const STYLES = `
   ha-card.vertical-slider .fill {
     inset-inline-start: 0;
     inset-inline-end: 0;
-    top: calc((1 - var(--slider-end, 0)) * 100%);
-    bottom: calc(var(--slider-start, 0) * 100%);
+    top: calc((1 - var(--tile-slider-end, 0)) * 100%);
+    bottom: calc(var(--tile-slider-start, 0) * 100%);
     transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
   }
   ha-card:not(.has-slider) .fill,
@@ -104,8 +104,8 @@ export const STYLES = `
     height: 50%;
     width: 4px;
     border-radius: 4px;
-    background-color: var(--slider-color, var(--tile-color));
-    inset-inline-start: calc(var(--slider-end, 0) * 100% - 10px);
+    background-color: var(--tile-slider-color, var(--tile-color));
+    inset-inline-start: calc(var(--tile-slider-end, 0) * 100% - 10px);
     transition: inset-inline-start 300ms ease-in-out;
     pointer-events: none;
   }
@@ -116,7 +116,7 @@ export const STYLES = `
     inset-inline-start: 25%;
     width: 50%;
     height: 4px;
-    top: calc((1 - var(--slider-end, 0)) * 100% + 6px);
+    top: calc((1 - var(--tile-slider-end, 0)) * 100% + 6px);
     transition: top 300ms ease-in-out;
   }
   ha-card.dragging .handle {

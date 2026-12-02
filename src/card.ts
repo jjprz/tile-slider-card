@@ -385,10 +385,10 @@ export class TileSliderCard extends HTMLElement {
     if (el.card.classList.contains('sliding') !== (this._drag !== undefined)) el.card.classList.toggle('sliding', this._drag !== undefined);
     // While changing (and until the device answers), the slider already has the "on" color.
     if (el.card.classList.contains('editing') !== editing) el.card.classList.toggle('editing', editing);
-    setStyle(el.card, '--slider-color', editing ? slidingColor(entity, this._config?.color) || '' : '');
+    setStyle(el.card, '--tile-slider-color', editing ? slidingColor(entity, this._config?.color) || '' : '');
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
-    setStyle(el.card, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
-    setStyle(el.card, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
+    setStyle(el.card, '--tile-slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
+    setStyle(el.card, '--tile-slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
 
     // The text is only worked out when the value changes (number formatting is not free).
     const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';

@@ -70,11 +70,24 @@ with sync_playwright() as p:
                     }
                   }
                   await new Promise((r) => setTimeout(r, 2500));
+                  // The fill must have the card's color (a theme variable with the same name once turned it purple).
+                  window.__fillErrors = [...box.querySelectorAll('tile-slider-card')].filter((c) => {
+                    const r = c.shadowRoot, fill = r.querySelector('.fill'), icon = r.querySelector('ha-tile-icon');
+                    if (!fill || !icon || getComputedStyle(fill).display === 'none') return false;
+                    const probe = document.createElement('span');
+                    probe.style.color = getComputedStyle(icon).getPropertyValue('--tile-icon-color');
+                    document.body.appendChild(probe);
+                    const expected = getComputedStyle(probe).color; probe.remove();
+                    return getComputedStyle(fill).backgroundColor !== expected;
+                  }).map((c) => c._config?.entity);
                   box.querySelectorAll('tile-slider-card').forEach((c) => c.shadowRoot.querySelector('.fill')?.style.setProperty('display', 'none'));
                   return entities.length;
                 }""",
                 [ENTITIES, variant, layout],
             )
+            for entity in page.evaluate("() => window.__fillErrors || []"):
+                failures += 1
+                print(f"DIFF {entity} {variant or 'horizontal'} {layout or 'masonry'} fill: not the card's color")
             cards = page.evaluate_handle("() => [...document.querySelector('home-assistant').shadowRoot.querySelectorAll('#compare > *')]")
             data = page.evaluate(MEASURE, cards)
             for i, entity in enumerate(ENTITIES):
