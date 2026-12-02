@@ -17,6 +17,13 @@ function attributeLabel(hass: HomeAssistant | undefined, entity: HassEntity, att
 }
 
 /** Values the slider can use: the default one first, then the state and the numeric attributes. */
+// Numeric attributes that are not values to show: feature flags, limits and steps of other values.
+const NOT_VALUES = new Set([
+  'supported_features', 'min', 'max', 'step', 'min_temp', 'max_temp', 'target_temp_step', 'min_humidity', 'max_humidity',
+  'min_color_temp_kelvin', 'max_color_temp_kelvin', 'min_mireds', 'max_mireds', 'percentage_step', 'speed_count',
+  'volume_step', 'brightness_step', 'precision',
+]);
+
 function sliderValueOptions(hass: HomeAssistant | undefined, entity?: HassEntity) {
   if (!entity) return [];
   const fallback = defaultSliderAttribute(entity);
@@ -25,7 +32,7 @@ function sliderValueOptions(hass: HomeAssistant | undefined, entity?: HassEntity
   if (fallback) list.push(fallback);
   if (num(entity.state) !== undefined || ['number', 'input_number'].includes(domain)) list.push('state');
   Object.keys(entity.attributes || {})
-    .filter((attr) => typeof entity.attributes[attr] === 'number' && Number.isFinite(entity.attributes[attr]))
+    .filter((attr) => !NOT_VALUES.has(attr) && typeof entity.attributes[attr] === 'number' && Number.isFinite(entity.attributes[attr]))
     .sort((a, b) => a.localeCompare(b))
     .forEach((attr) => list.push(attr));
   return [...new Set(list)].map((value) => ({ value, label: attributeLabel(hass, entity, value) }));
@@ -171,7 +178,6 @@ export function editorSchema(
               {
                 name: '',
                 type: 'grid',
-                column_min_width: '100px',
                 schema: [
                   // Empty fields show the entity's own value in grey; the device's limits apply.
                   {
@@ -184,11 +190,12 @@ export function editorSchema(
                     default: range.max,
                     selector: { number: numberField(range, range.lower, range.upper) },
                   },
-                  ...(ui.mode === 'slide'
-                    ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
-                    : []),
                 ],
               },
+              // On its own row: three narrow fields leave no room between the label and the unit.
+              ...(ui.mode === 'slide'
+                ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
+                : []),
               ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
                 ? []
                 : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),

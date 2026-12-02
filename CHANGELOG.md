@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2
+
+- The Value list no longer offers attributes that are not values (supported features, limits and steps of other values).
+- Step on its own row, so the unit no longer runs into the label in narrow fields.
+
 ## 1.4.1
 
 - Minimum, maximum and step in the editor: the unit is inside the field (%, °C, W…), the entity's own value is shown in grey when empty, values are kept within the device's limits, and a note appears if the maximum is not above the minimum.
