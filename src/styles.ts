@@ -76,7 +76,7 @@ export const STYLES = `
     bottom: 0;
     inset-inline-start: calc(var(--slider-start, 0) * 100%);
     inset-inline-end: calc((1 - var(--slider-end, 0)) * 100%);
-    background-color: var(--tile-color);
+    background-color: var(--slider-color, var(--tile-color));
     opacity: var(--tile-slider-fill-opacity, 0.2);
     transition: inset-inline-start 300ms ease-in-out, inset-inline-end 300ms ease-in-out, background-color 180ms ease-in-out;
     pointer-events: none;
@@ -89,7 +89,7 @@ export const STYLES = `
     transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
   }
   ha-card:not(.has-slider) .fill,
-  ha-card.no-slider-color .fill {
+  ha-card.no-slider-color:not(.editing) .fill {
     display: none;
   }
   ha-card.dragging .fill {
@@ -104,7 +104,7 @@ export const STYLES = `
     height: 50%;
     width: 4px;
     border-radius: 4px;
-    background-color: var(--tile-color);
+    background-color: var(--slider-color, var(--tile-color));
     inset-inline-start: calc(var(--slider-end, 0) * 100% - 10px);
     transition: inset-inline-start 300ms ease-in-out;
     pointer-events: none;
@@ -122,7 +122,7 @@ export const STYLES = `
   ha-card.dragging .handle {
     transition: none;
   }
-  ha-card.no-slider-color .handle {
+  ha-card.no-slider-color:not(.editing) .handle {
     display: none;
   }
   .background {

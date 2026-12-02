@@ -121,3 +121,34 @@ export function tileColor(entity: HassEntity, color?: string): string | undefine
   }
   return stateColorCss(entity, stateActive(entity));
 }
+
+/** State the entity will be in once the slider turns it on (light on, cover open…). */
+function onState(entity: HassEntity): string {
+  const attrs = entity.attributes || {};
+  switch (domainOf(entity.entity_id)) {
+    case 'cover':
+    case 'valve':
+      return 'open';
+    case 'climate':
+      return (attrs.hvac_modes || []).find((mode: string) => mode !== 'off') || 'heat';
+    case 'humidifier':
+      return 'on';
+    case 'media_player':
+      return 'playing';
+    case 'water_heater':
+      return (attrs.operation_list || []).find((mode: string) => mode !== 'off') || 'on';
+    default:
+      return 'on';
+  }
+}
+
+/**
+ * Color of the slider while it is being changed: the color the entity will have once it is on,
+ * so sliding a light that is off is not grey until Home Assistant reports it on.
+ */
+export function slidingColor(entity: HassEntity, color?: string): string | undefined {
+  if (stateActive(entity)) return tileColor(entity, color);
+  if (color && color !== 'state') return THEME_COLORS.has(color) ? `var(--${color}-color)` : color;
+  const state = onState(entity);
+  return stateColorCss(entity, stateActive(entity, state), state);
+}

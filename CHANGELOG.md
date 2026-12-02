@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- Sliding an entity that is off (a light off, a closed blind…) colors the fill and the mark with its "on" color right away, instead of grey until Home Assistant reports it on. Also with "No slider color when off".
+
 ## 1.6.1
 
 - The value mark is in the card's color and only shows while sliding.

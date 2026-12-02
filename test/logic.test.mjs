@@ -256,3 +256,14 @@ test('editor: value mark option is kept', () => {
   const config = { type: 'x', entity: 'light.a', slider: { show_handle: true } };
   assert.deepEqual(m.configFromEditorData(m.editorData(config, light), light), config);
 });
+
+test('sliding an entity that is off already uses its "on" color', () => {
+  assert.equal(m.slidingColor(e('light.a', 'off')), 'var(--state-light-on-color, var(--state-light-active-color, var(--state-active-color)))');
+  assert.equal(
+    m.slidingColor(e('cover.a', 'closed', { device_class: 'blind' })),
+    'var(--state-cover-blind-open-color, var(--state-cover-open-color, var(--state-cover-active-color, var(--state-active-color))))'
+  );
+  assert.equal(m.slidingColor(e('climate.a', 'off', { hvac_modes: ['off', 'cool'] })).startsWith('var(--state-climate-cool-color'), true);
+  assert.equal(m.slidingColor(e('light.a', 'off'), 'green'), 'var(--green-color)');
+  assert.equal(m.slidingColor(e('light.a', 'on', { rgb_color: [255, 0, 0] })).startsWith('rgb('), true);
+});

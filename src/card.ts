@@ -1,6 +1,6 @@
 import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
 import { tileBadge } from './badges';
-import { stateActive, tileColor } from './colors';
+import { slidingColor, stateActive, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
 import { languageOf, t } from './i18n';
@@ -383,6 +383,9 @@ export class TileSliderCard extends HTMLElement {
     const editing = this._drag !== undefined || (this._pending !== undefined && values === this._pending.values);
     // The value mark only shows while the value is being changed (pointer or keyboard).
     if (el.card.classList.contains('sliding') !== (this._drag !== undefined)) el.card.classList.toggle('sliding', this._drag !== undefined);
+    // While changing (and until the device answers), the slider already has the "on" color.
+    if (el.card.classList.contains('editing') !== editing) el.card.classList.toggle('editing', editing);
+    setStyle(el.card, '--slider-color', editing ? slidingColor(entity, this._config?.color) || '' : '');
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
     setStyle(el.card, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
     setStyle(el.card, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
