@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4
+
+- Smaller file (144 → 117 KB): texts in other scripts are stored as UTF-8 instead of `\u` escapes.
+
 ## 1.6.3
 
 - Fix: the fill could take the color of a theme variable with the same name (for example purple instead of the light's amber in Catppuccin). The card's CSS variables now have their own names.
