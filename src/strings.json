@@ -17,7 +17,8 @@
     "mode_show": "Read-only",
     "mode_hidden": "Hidden",
     "value_entity": "Value entity",
-    "value_entity_helper": "Optional. Takes the value from another entity, e.g. the power sensor of a plug. The card still shows the state of its own entity."
+    "value_entity_helper": "Optional. Takes the value from another entity, e.g. the power sensor of a plug. The card still shows the state of its own entity.",
+    "max_below_min": "Must be greater than the minimum."
   },
   "es": {
     "service": "Acción personalizada",
@@ -33,7 +34,8 @@
     "slider_mode": "Modo",
     "value_source": "Valor",
     "mode_show": "Solo lectura",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "max_below_min": "Debe ser mayor que el mínimo."
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -49,7 +51,8 @@
     "slider_mode": "Mode",
     "value_source": "Valor",
     "mode_show": "Només lectura",
-    "mode_hidden": "Amagat"
+    "mode_hidden": "Amagat",
+    "max_below_min": "Ha de ser més gran que el mínim."
   },
   "fr": {
     "service": "Action personnalisée",
@@ -65,7 +68,8 @@
     "slider_mode": "Mode",
     "value_source": "Valeur",
     "mode_show": "Lecture seule",
-    "mode_hidden": "Masqué"
+    "mode_hidden": "Masqué",
+    "max_below_min": "Doit être supérieur au minimum."
   },
   "de": {
     "service": "Eigene Aktion",
@@ -81,7 +85,8 @@
     "slider_mode": "Modus",
     "value_source": "Wert",
     "mode_show": "Schreibgeschützt",
-    "mode_hidden": "Ausgeblendet"
+    "mode_hidden": "Ausgeblendet",
+    "max_below_min": "Muss größer als das Minimum sein."
   },
   "it": {
     "service": "Azione personalizzata",
@@ -97,7 +102,8 @@
     "slider_mode": "Modalità",
     "value_source": "Valore",
     "mode_show": "Sola lettura",
-    "mode_hidden": "Nascosto"
+    "mode_hidden": "Nascosto",
+    "max_below_min": "Deve essere maggiore del minimo."
   },
   "pt": {
     "service": "Ação personalizada",
@@ -113,7 +119,8 @@
     "slider_mode": "Modo",
     "value_source": "Valor",
     "mode_show": "Só leitura",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "max_below_min": "Tem de ser maior do que o mínimo."
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -129,7 +136,8 @@
     "slider_mode": "Modus",
     "value_source": "Waarde",
     "mode_show": "Alleen-lezen",
-    "mode_hidden": "Verborgen"
+    "mode_hidden": "Verborgen",
+    "max_below_min": "Moet groter zijn dan het minimum."
   },
   "pl": {
     "service": "Własna akcja",
@@ -145,7 +153,8 @@
     "slider_mode": "Tryb",
     "value_source": "Wartość",
     "mode_show": "Tylko do odczytu",
-    "mode_hidden": "Ukryty"
+    "mode_hidden": "Ukryty",
+    "max_below_min": "Musi być większe niż minimum."
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -161,7 +170,8 @@
     "slider_mode": "Läge",
     "value_source": "Värde",
     "mode_show": "Skrivskyddad",
-    "mode_hidden": "Dold"
+    "mode_hidden": "Dold",
+    "max_below_min": "Måste vara större än minimum."
   },
   "da": {
     "service": "Egen handling",
@@ -177,7 +187,8 @@
     "slider_mode": "Tilstand",
     "value_source": "Værdi",
     "mode_show": "Skrivebeskyttet",
-    "mode_hidden": "Skjult"
+    "mode_hidden": "Skjult",
+    "max_below_min": "Skal være større end minimum."
   },
   "nb": {
     "service": "Egen handling",
@@ -193,7 +204,8 @@
     "slider_mode": "Modus",
     "value_source": "Verdi",
     "mode_show": "Skrivebeskyttet",
-    "mode_hidden": "Skjult"
+    "mode_hidden": "Skjult",
+    "max_below_min": "Må være større enn minimum."
   },
   "fi": {
     "service": "Oma toiminto",
@@ -209,7 +221,8 @@
     "slider_mode": "Tila",
     "value_source": "Arvo",
     "mode_show": "Vain luku",
-    "mode_hidden": "Piilotettu"
+    "mode_hidden": "Piilotettu",
+    "max_below_min": "On oltava suurempi kuin minimi."
   },
   "cs": {
     "service": "Vlastní akce",
@@ -225,7 +238,8 @@
     "slider_mode": "Režim",
     "value_source": "Hodnota",
     "mode_show": "Jen pro čtení",
-    "mode_hidden": "Skrytý"
+    "mode_hidden": "Skrytý",
+    "max_below_min": "Musí být větší než minimum."
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -241,7 +255,8 @@
     "slider_mode": "Režim",
     "value_source": "Hodnota",
     "mode_show": "Len na čítanie",
-    "mode_hidden": "Skrytý"
+    "mode_hidden": "Skrytý",
+    "max_below_min": "Musí byť väčšie ako minimum."
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -257,7 +272,8 @@
     "slider_mode": "Mód",
     "value_source": "Érték",
     "mode_show": "Csak olvasható",
-    "mode_hidden": "Rejtett"
+    "mode_hidden": "Rejtett",
+    "max_below_min": "Nagyobbnak kell lennie a minimumnál."
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -273,7 +289,8 @@
     "slider_mode": "Mod",
     "value_source": "Valoare",
     "mode_show": "Doar citire",
-    "mode_hidden": "Ascuns"
+    "mode_hidden": "Ascuns",
+    "max_below_min": "Trebuie să fie mai mare decât minimul."
   },
   "ru": {
     "service": "Своё действие",
@@ -289,7 +306,8 @@
     "slider_mode": "Режим",
     "value_source": "Значение",
     "mode_show": "Только чтение",
-    "mode_hidden": "Скрыт"
+    "mode_hidden": "Скрыт",
+    "max_below_min": "Должно быть больше минимума."
   },
   "uk": {
     "service": "Власна дія",
@@ -305,7 +323,8 @@
     "slider_mode": "Режим",
     "value_source": "Значення",
     "mode_show": "Лише читання",
-    "mode_hidden": "Прихований"
+    "mode_hidden": "Прихований",
+    "max_below_min": "Має бути більше за мінімум."
   },
   "tr": {
     "service": "Özel eylem",
@@ -321,7 +340,8 @@
     "slider_mode": "Mod",
     "value_source": "Değer",
     "mode_show": "Salt okunur",
-    "mode_hidden": "Gizli"
+    "mode_hidden": "Gizli",
+    "max_below_min": "Minimumdan büyük olmalıdır."
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -337,7 +357,8 @@
     "slider_mode": "Λειτουργία",
     "value_source": "Τιμή",
     "mode_show": "Μόνο ανάγνωση",
-    "mode_hidden": "Κρυφό"
+    "mode_hidden": "Κρυφό",
+    "max_below_min": "Πρέπει να είναι μεγαλύτερο από το ελάχιστο."
   },
   "ja": {
     "service": "カスタムアクション",
@@ -353,7 +374,8 @@
     "slider_mode": "モード",
     "value_source": "値",
     "mode_show": "読み取り専用",
-    "mode_hidden": "非表示"
+    "mode_hidden": "非表示",
+    "max_below_min": "最小値より大きくしてください。"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -369,7 +391,8 @@
     "slider_mode": "모드",
     "value_source": "값",
     "mode_show": "읽기 전용",
-    "mode_hidden": "숨김"
+    "mode_hidden": "숨김",
+    "max_below_min": "최솟값보다 커야 합니다."
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -385,7 +408,8 @@
     "slider_mode": "模式",
     "value_source": "数值",
     "mode_show": "只读",
-    "mode_hidden": "隐藏"
+    "mode_hidden": "隐藏",
+    "max_below_min": "必须大于最小值。"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -401,7 +425,8 @@
     "slider_mode": "模式",
     "value_source": "數值",
     "mode_show": "唯讀",
-    "mode_hidden": "隱藏"
+    "mode_hidden": "隱藏",
+    "max_below_min": "必須大於最小值。"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -417,7 +442,8 @@
     "slider_mode": "Modo",
     "value_source": "Valor",
     "mode_show": "Só lectura",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "max_below_min": "Debe ser maior que o mínimo."
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -433,7 +459,8 @@
     "slider_mode": "Modua",
     "value_source": "Balioa",
     "mode_show": "Irakurtzeko soilik",
-    "mode_hidden": "Ezkutatuta"
+    "mode_hidden": "Ezkutatuta",
+    "max_below_min": "Minimoa baino handiagoa izan behar du."
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -449,7 +476,8 @@
     "slider_mode": "Modus",
     "value_source": "Waarde",
     "mode_show": "Leesalleen",
-    "mode_hidden": "Versteek"
+    "mode_hidden": "Versteek",
+    "max_below_min": "Moet groter as die minimum wees."
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -465,7 +493,8 @@
     "slider_mode": "الوضع",
     "value_source": "القيمة",
     "mode_show": "للقراءة فقط",
-    "mode_hidden": "مخفي"
+    "mode_hidden": "مخفي",
+    "max_below_min": "يجب أن يكون أكبر من الحد الأدنى."
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -481,7 +510,8 @@
     "slider_mode": "Режим",
     "value_source": "Стойност",
     "mode_show": "Само за четене",
-    "mode_hidden": "Скрит"
+    "mode_hidden": "Скрит",
+    "max_below_min": "Трябва да е по-голямо от минимума."
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -497,7 +527,8 @@
     "slider_mode": "মোড",
     "value_source": "মান",
     "mode_show": "শুধু পড়ার জন্য",
-    "mode_hidden": "লুকানো"
+    "mode_hidden": "লুকানো",
+    "max_below_min": "সর্বনিম্নের চেয়ে বড় হতে হবে।"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -513,7 +544,8 @@
     "slider_mode": "Način",
     "value_source": "Vrijednost",
     "mode_show": "Samo za čitanje",
-    "mode_hidden": "Skriveno"
+    "mode_hidden": "Skriveno",
+    "max_below_min": "Mora biti veće od minimuma."
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -529,7 +561,8 @@
     "slider_mode": "Modd",
     "value_source": "Gwerth",
     "mode_show": "Darllen yn unig",
-    "mode_hidden": "Cudd"
+    "mode_hidden": "Cudd",
+    "max_below_min": "Rhaid iddo fod yn fwy na'r lleiafswm."
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -545,7 +578,8 @@
     "slider_mode": "Reĝimo",
     "value_source": "Valoro",
     "mode_show": "Nur legebla",
-    "mode_hidden": "Kaŝita"
+    "mode_hidden": "Kaŝita",
+    "max_below_min": "Devas esti pli granda ol la minimumo."
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -561,7 +595,8 @@
     "slider_mode": "Režiim",
     "value_source": "Väärtus",
     "mode_show": "Kirjutuskaitstud",
-    "mode_hidden": "Peidetud"
+    "mode_hidden": "Peidetud",
+    "max_below_min": "Peab olema suurem kui miinimum."
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -577,7 +612,8 @@
     "slider_mode": "حالت",
     "value_source": "مقدار",
     "mode_show": "فقط خواندنی",
-    "mode_hidden": "پنهان"
+    "mode_hidden": "پنهان",
+    "max_below_min": "باید بزرگ‌تر از حداقل باشد."
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -593,7 +629,8 @@
     "slider_mode": "Modus",
     "value_source": "Wearde",
     "mode_show": "Allinnich-lêze",
-    "mode_hidden": "Ferburgen"
+    "mode_hidden": "Ferburgen",
+    "max_below_min": "Moat grutter wêze as it minimum."
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -609,7 +646,8 @@
     "slider_mode": "Mód",
     "value_source": "Luach",
     "mode_show": "Inléite amháin",
-    "mode_hidden": "Folaithe"
+    "mode_hidden": "Folaithe",
+    "max_below_min": "Caithfidh sé a bheith níos mó ná an íosmhéid."
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -625,7 +663,8 @@
     "slider_mode": "Modus",
     "value_source": "Wärt",
     "mode_show": "Nur läse",
-    "mode_hidden": "Uusbländet"
+    "mode_hidden": "Uusbländet",
+    "max_below_min": "Muess grösser als s Minimum sii."
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -641,7 +680,8 @@
     "slider_mode": "מצב",
     "value_source": "ערך",
     "mode_show": "קריאה בלבד",
-    "mode_hidden": "מוסתר"
+    "mode_hidden": "מוסתר",
+    "max_below_min": "חייב להיות גדול מהמינימום."
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -657,7 +697,8 @@
     "slider_mode": "मोड",
     "value_source": "मान",
     "mode_show": "केवल पढ़ने योग्य",
-    "mode_hidden": "छिपा हुआ"
+    "mode_hidden": "छिपा हुआ",
+    "max_below_min": "न्यूनतम से बड़ा होना चाहिए।"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -673,7 +714,8 @@
     "slider_mode": "Način",
     "value_source": "Vrijednost",
     "mode_show": "Samo za čitanje",
-    "mode_hidden": "Skriveno"
+    "mode_hidden": "Skriveno",
+    "max_below_min": "Mora biti veće od minimuma."
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -689,7 +731,8 @@
     "slider_mode": "Ռեժիմ",
     "value_source": "Արժեք",
     "mode_show": "Միայն կարդալու",
-    "mode_hidden": "Թաքնված"
+    "mode_hidden": "Թաքնված",
+    "max_below_min": "Պետք է մեծ լինի նվազագույնից։"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -705,7 +748,8 @@
     "slider_mode": "Mode",
     "value_source": "Nilai",
     "mode_show": "Hanya baca",
-    "mode_hidden": "Tersembunyi"
+    "mode_hidden": "Tersembunyi",
+    "max_below_min": "Harus lebih besar dari minimum."
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -721,7 +765,8 @@
     "slider_mode": "Hamur",
     "value_source": "Gildi",
     "mode_show": "Aðeins lesanlegt",
-    "mode_hidden": "Falið"
+    "mode_hidden": "Falið",
+    "max_below_min": "Verður að vera stærra en lágmarkið."
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -737,7 +782,8 @@
     "slider_mode": "რეჟიმი",
     "value_source": "მნიშვნელობა",
     "mode_show": "მხოლოდ წასაკითხი",
-    "mode_hidden": "დამალული"
+    "mode_hidden": "დამალული",
+    "max_below_min": "უნდა იყოს მინიმუმზე მეტი."
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -753,7 +799,8 @@
     "slider_mode": "Modus",
     "value_source": "Wäert",
     "mode_show": "Nëmme liesen",
-    "mode_hidden": "Verstoppt"
+    "mode_hidden": "Verstoppt",
+    "max_below_min": "Muss méi grouss wéi de Minimum sinn."
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -769,7 +816,8 @@
     "slider_mode": "Režimas",
     "value_source": "Reikšmė",
     "mode_show": "Tik skaityti",
-    "mode_hidden": "Paslėpta"
+    "mode_hidden": "Paslėpta",
+    "max_below_min": "Turi būti didesnis už minimumą."
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -785,7 +833,8 @@
     "slider_mode": "Režīms",
     "value_source": "Vērtība",
     "mode_show": "Tikai lasāms",
-    "mode_hidden": "Paslēpts"
+    "mode_hidden": "Paslēpts",
+    "max_below_min": "Jābūt lielākam par minimumu."
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -801,7 +850,8 @@
     "slider_mode": "Режим",
     "value_source": "Вредност",
     "mode_show": "Само за читање",
-    "mode_hidden": "Скриено"
+    "mode_hidden": "Скриено",
+    "max_below_min": "Мора да биде поголемо од минимумот."
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -817,7 +867,8 @@
     "slider_mode": "മോഡ്",
     "value_source": "മൂല്യം",
     "mode_show": "വായന മാത്രം",
-    "mode_hidden": "മറച്ചത്"
+    "mode_hidden": "മറച്ചത്",
+    "max_below_min": "ഏറ്റവും കുറഞ്ഞതിനേക്കാൾ വലുതായിരിക്കണം."
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -833,7 +884,8 @@
     "slider_mode": "Mod",
     "value_source": "Nilai",
     "mode_show": "Baca sahaja",
-    "mode_hidden": "Tersembunyi"
+    "mode_hidden": "Tersembunyi",
+    "max_below_min": "Mesti lebih besar daripada minimum."
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -849,7 +901,8 @@
     "slider_mode": "Modus",
     "value_source": "Verdi",
     "mode_show": "Skriveverna",
-    "mode_hidden": "Skjult"
+    "mode_hidden": "Skjult",
+    "max_below_min": "Må vere større enn minimum."
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -865,7 +918,8 @@
     "slider_mode": "Modo",
     "value_source": "Valor",
     "mode_show": "Somente leitura",
-    "mode_hidden": "Oculto"
+    "mode_hidden": "Oculto",
+    "max_below_min": "Deve ser maior que o mínimo."
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -881,7 +935,8 @@
     "slider_mode": "Način",
     "value_source": "Vrednost",
     "mode_show": "Samo za branje",
-    "mode_hidden": "Skrito"
+    "mode_hidden": "Skrito",
+    "max_below_min": "Mora biti večje od minimuma."
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -897,7 +952,8 @@
     "slider_mode": "Modaliteti",
     "value_source": "Vlera",
     "mode_show": "Vetëm për lexim",
-    "mode_hidden": "I fshehur"
+    "mode_hidden": "I fshehur",
+    "max_below_min": "Duhet të jetë më i madh se minimumi."
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -913,7 +969,8 @@
     "slider_mode": "Режим",
     "value_source": "Вредност",
     "mode_show": "Само за читање",
-    "mode_hidden": "Сакривено"
+    "mode_hidden": "Сакривено",
+    "max_below_min": "Мора бити веће од минимума."
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -929,7 +986,8 @@
     "slider_mode": "Režim",
     "value_source": "Vrednost",
     "mode_show": "Samo za čitanje",
-    "mode_hidden": "Sakriveno"
+    "mode_hidden": "Sakriveno",
+    "max_below_min": "Mora biti veće od minimuma."
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -945,7 +1003,8 @@
     "slider_mode": "பயன்முறை",
     "value_source": "மதிப்பு",
     "mode_show": "படிக்க மட்டும்",
-    "mode_hidden": "மறைக்கப்பட்டது"
+    "mode_hidden": "மறைக்கப்பட்டது",
+    "max_below_min": "குறைந்தபட்சத்தை விட அதிகமாக இருக்க வேண்டும்."
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -961,7 +1020,8 @@
     "slider_mode": "మోడ్",
     "value_source": "విలువ",
     "mode_show": "చదవడానికి మాత్రమే",
-    "mode_hidden": "దాచబడింది"
+    "mode_hidden": "దాచబడింది",
+    "max_below_min": "కనిష్ఠం కంటే ఎక్కువగా ఉండాలి."
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -977,7 +1037,8 @@
     "slider_mode": "โหมด",
     "value_source": "ค่า",
     "mode_show": "อ่านอย่างเดียว",
-    "mode_hidden": "ซ่อน"
+    "mode_hidden": "ซ่อน",
+    "max_below_min": "ต้องมากกว่าค่าต่ำสุด"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -993,7 +1054,8 @@
     "slider_mode": "موڈ",
     "value_source": "قدر",
     "mode_show": "صرف پڑھنے کے لیے",
-    "mode_hidden": "پوشیدہ"
+    "mode_hidden": "پوشیدہ",
+    "max_below_min": "کم از کم سے زیادہ ہونا چاہیے۔"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1009,6 +1071,7 @@
     "slider_mode": "Chế độ",
     "value_source": "Giá trị",
     "mode_show": "Chỉ đọc",
-    "mode_hidden": "Ẩn"
+    "mode_hidden": "Ẩn",
+    "max_below_min": "Phải lớn hơn giá trị tối thiểu."
   }
 }

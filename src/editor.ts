@@ -1,7 +1,7 @@
-import { PERCENT_SCALE, SliderEditorData, configFromEditorData, editorData, toDisplay } from './editor-config';
+import { SliderEditorData, configFromEditorData, editorData, editorRange } from './editor-config';
 import { ICON_FEATURES, editorSchema } from './editor-schema';
-import { EDITOR, blankBeforePercent, languageOf, ownString, t } from './i18n';
-import { defaultRange, stateContentHasTimestamp } from './model';
+import { EDITOR, languageOf, ownString, t } from './i18n';
+import { stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardConfig, TileSliderCardEditorData } from './types';
 
 export class TileSliderCardEditor extends HTMLElement {
@@ -9,8 +9,6 @@ export class TileSliderCardEditor extends HTMLElement {
   private _config?: TileSliderCardConfig;
   private _form?: any;
   private _schemaKey?: string;
-  private _range = { min: 0, max: 100, step: 1 };
-  private _unit = '';
 
   set hass(hass: HomeAssistant) {
     this._hass = hass;
@@ -54,14 +52,12 @@ export class TileSliderCardEditor extends HTMLElement {
       Object.keys((this._hass as any)?.services || {}).length,
       stateContentHasTimestamp(entity, data.state_content),
     ]);
-    const attribute = (data.slider as SliderEditorData)?.value;
-    const range = defaultRange(valueEntity, attribute);
-    this._range = { min: toDisplay(attribute, range.min)!, max: toDisplay(attribute, range.max)!, step: toDisplay(attribute, range.step)! };
-    this._unit = attribute && PERCENT_SCALE[attribute] ? `${blankBeforePercent(languageOf(this._hass))}%` : '';
+    const ui = data.slider as SliderEditorData;
+    const range = editorRange(valueEntity, ui?.value, (this._hass as any)?.config?.unit_system?.temperature);
     this._form.hass = this._hass;
     if (schemaKey !== this._schemaKey) {
       this._schemaKey = schemaKey;
-      this._form.schema = editorSchema(this._hass, entity, data, valueEntity);
+      this._form.schema = editorSchema(this._hass, entity, data, valueEntity, range);
     }
     this._form.data = data;
   }
@@ -156,15 +152,19 @@ export class TileSliderCardEditor extends HTMLElement {
   private computeLabel(schema: { name?: string; label_key?: string }) {
     if (schema.label_key) return t(this._hass, schema.label_key);
     const name = schema.name || '';
-    const label = t(this._hass, name);
-    // Show the value used when the field is empty, read from the entity.
-    if (name === 'min' || name === 'max' || name === 'step') return `${label} (${this._range[name]}${this._unit})`;
-    return label;
+    return t(this._hass, name);
   }
 
   private computeHelper(schema: { name?: string; label_key?: string }) {
     if (schema.label_key) return ownString(this._hass, `${schema.label_key}_helper`);
     switch (schema.name) {
+      case 'max': {
+        // Checked here, without rebuilding the form, so typing is never interrupted.
+        const ui = this._config?.slider;
+        const min = ui?.min;
+        const max = ui?.max;
+        return typeof min === 'number' && typeof max === 'number' && max <= min ? ownString(this._hass, 'max_below_min') : undefined;
+      }
       case 'color':
         return t(this._hass, 'color_helper');
       case 'service':

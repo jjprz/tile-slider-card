@@ -8,7 +8,7 @@
 import { TileSliderCard } from './card';
 import { TileSliderCardEditor } from './editor';
 
-const VERSION = '1.4.0';
+const VERSION = '1.4.1';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',
@@ -38,6 +38,6 @@ export { defaultIconAction } from './const';
 export { HA_KEYS, STRINGS, t } from './i18n';
 export { defaultRange, defaultSliderAttribute, moveThumb, readSliderInfo, serviceCall, sliderControllable, snap, supportsAttribute, stateContent, stateContentHasTimestamp, templateData, VALUE_SERVICES } from './model';
 export { actionEventConfig, hasIconAction } from './actions';
-export { configFromEditorData, editorData } from './editor-config';
+export { configFromEditorData, editorData, editorRange } from './editor-config';
 export { stateColorCss } from './colors';
 export { TileSliderCard, TileSliderCardEditor };

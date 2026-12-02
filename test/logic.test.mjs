@@ -205,3 +205,16 @@ test('editor: value from another entity', () => {
   assert.deepEqual(m.configFromEditorData(data, plug, power), config);
   assert.deepEqual(m.readSliderInfo(config, power).values, [0]);
 });
+
+test('editor: unit, defaults and device limits for min, max and step', () => {
+  const light = e('light.a', 'on', { brightness: 3, supported_color_modes: ['brightness'] });
+  assert.deepEqual(m.editorRange(light, 'brightness'), { min: 0, max: 100, step: 1, unit: '%', lower: 0, upper: 100 });
+  const heater = e('climate.a', 'heat', { temperature: 21, min_temp: 7, max_temp: 30, target_temp_step: 0.5 });
+  assert.deepEqual(m.editorRange(heater, 'temperature', '°C'), { min: 7, max: 30, step: 0.5, unit: '°C', lower: 7, upper: 30 });
+  const termo = e('water_heater.t', 'eco', { current_temperature: 48, min_temp: 30, max_temp: 75 });
+  assert.equal(m.editorRange(termo, 'current_temperature', '°C').upper, undefined);
+  const power = e('sensor.p', '12', { unit_of_measurement: 'W' });
+  assert.deepEqual(m.editorRange(power, 'state'), { min: 0, max: 100, step: 1, unit: 'W' });
+  const n = e('number.n', '3', { min: 1, max: 9, step: 2, unit_of_measurement: 'h' });
+  assert.deepEqual(m.editorRange(n, 'state'), { min: 1, max: 9, step: 2, unit: 'h', lower: 1, upper: 9 });
+});

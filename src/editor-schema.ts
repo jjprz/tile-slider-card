@@ -1,5 +1,5 @@
 import { OPTIONAL_ACTION_KEYS, defaultIconAction, domainOf } from './const';
-import { SliderEditorData } from './editor-config';
+import { EditorRange, SliderEditorData, editorRange } from './editor-config';
 import { t } from './i18n';
 import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardEditorData } from './types';
@@ -46,11 +46,22 @@ function serviceOptions(hass: HomeAssistant | undefined) {
   return options.sort((a, b) => a.value.localeCompare(b.value));
 }
 
+function numberField(range: EditorRange, min: number | undefined, max: number | undefined) {
+  return {
+    mode: 'box' as const,
+    step: 'any' as const,
+    ...(range.unit ? { unit_of_measurement: range.unit } : {}),
+    ...(min !== undefined ? { min } : {}),
+    ...(max !== undefined ? { max } : {}),
+  };
+}
+
 export function editorSchema(
   hass: HomeAssistant | undefined,
   entity: HassEntity | undefined,
   data: TileSliderCardEditorData,
-  valueEntity: HassEntity | undefined = entity
+  valueEntity: HassEntity | undefined = entity,
+  range: EditorRange = editorRange(valueEntity, (data.slider as SliderEditorData | undefined)?.value)
 ) {
   const ui = (data.slider || {}) as SliderEditorData;
   // Sensors are read-only; anything else can slide (with a custom action if needed).
@@ -162,9 +173,20 @@ export function editorSchema(
                 type: 'grid',
                 column_min_width: '100px',
                 schema: [
-                  { name: 'min', selector: { number: { mode: 'box', step: 'any' } } },
-                  { name: 'max', selector: { number: { mode: 'box', step: 'any' } } },
-                  { name: 'step', selector: { number: { mode: 'box', step: 'any', min: 0 } } },
+                  // Empty fields show the entity's own value in grey; the device's limits apply.
+                  {
+                    name: 'min',
+                    default: range.min,
+                    selector: { number: numberField(range, range.lower, range.upper) },
+                  },
+                  {
+                    name: 'max',
+                    default: range.max,
+                    selector: { number: numberField(range, range.lower, range.upper) },
+                  },
+                  ...(ui.mode === 'slide'
+                    ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
+                    : []),
                 ],
               },
               ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))

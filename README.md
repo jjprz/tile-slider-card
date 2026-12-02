@@ -82,7 +82,7 @@ The editor is the Tile card's one, with the same **Content**, **Interactions** a
 | Mode | **Can slide**, **Show only** (a read-only bar) or **Hidden**. Sensors only offer the last two. |
 | Value entity | Optional. Takes the value from another entity (see `slider.entity`). |
 | Value | The state or one of the numeric attributes. The default one comes first. |
-| Minimum, Maximum, Step | Empty means the entity's own range, shown in the label. Brightness and volume are in %. |
+| Minimum, Maximum, Step | With the unit inside the field (%, °C, W…). Empty means the entity's own value, shown in grey. Values are kept within the device's limits, and a note appears if the maximum is not above the minimum. Step only appears when the card can slide. Brightness and volume are in %. |
 | No slider color when off | Hides the bar while the entity is off. |
 | Slide up and down | Only with the vertical layout. |
 | Custom action | Picked from the actions of your Home Assistant, with **Action data** once one is chosen. |

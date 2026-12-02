@@ -82,7 +82,7 @@ Es el editor de la tarjeta Tile, con los mismos grupos **Contenido**, **Interacc
 | Modo | **Se puede deslizar**, **Solo mostrar** (barra de solo lectura) u **Oculto**. Con un sensor solo salen las dos últimas. |
 | Entidad del valor | Opcional. Toma el valor de otra entidad (ver `slider.entity`). |
 | Valor | El estado o uno de los atributos numéricos. El de por defecto sale primero. |
-| Mínimo, Máximo, Paso | Vacío es el rango de la propia entidad, que aparece en la etiqueta. El brillo y el volumen van en %. |
+| Mínimo, Máximo, Paso | Con la unidad dentro del campo (%, °C, W…). Vacío es el valor de la propia entidad, que se ve en gris. Los valores se limitan a los del aparato, y sale un aviso si el máximo no es mayor que el mínimo. El paso solo aparece si se puede deslizar. El brillo y el volumen van en %. |
 | Sin color en el deslizador si está apagado | Oculta la barra mientras la entidad está apagada. |
 | Deslizar de arriba abajo | Solo con el diseño vertical. |
 | Acción personalizada | Se elige de las acciones de tu Home Assistant; al elegir una aparece **Datos de la acción**. |

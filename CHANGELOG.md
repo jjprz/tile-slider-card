@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+
+- Minimum, maximum and step in the editor: the unit is inside the field (%, °C, W…), the entity's own value is shown in grey when empty, values are kept within the device's limits, and a note appears if the maximum is not above the minimum.
+- Step only appears when the card can slide.
+
 ## 1.4.0
 
 - The card's own texts are now in every language Home Assistant offers (65, with Brazilian Portuguese, Serbian in Latin script and Norwegian Nynorsk as their own).

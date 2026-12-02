@@ -1,5 +1,5 @@
 import { OPTIONAL_ACTION_KEYS, domainOf } from './const';
-import { VALUE_SERVICES, defaultSliderAttribute, supportsAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
+import { VALUE_SERVICES, defaultRange, defaultSliderAttribute, supportsAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
 import { HassEntity, SliderConfig, TileSliderCardConfig, TileSliderCardEditorData } from './types';
 
 // Values shown in percent in the editor and on the card, stored in the entity's own unit.
@@ -117,3 +117,55 @@ export function configFromEditorData(
   return config;
 }
 
+
+/** What the editor shows for minimum, maximum and step: defaults, unit and the limits of the device. */
+export type EditorRange = {
+  min: number;
+  max: number;
+  step: number;
+  unit?: string;
+  lower?: number;
+  upper?: number;
+};
+
+const PERCENT_ATTRIBUTES = new Set(['brightness', 'volume_level', 'current_position', 'current_tilt_position', 'percentage', 'humidity']);
+const TEMPERATURE_ATTRIBUTES = new Set(['temperature', 'target_temp_low', 'target_temp_high', 'current_temperature']);
+
+export function editorRange(
+  entity: HassEntity | undefined,
+  attribute: string | undefined,
+  temperatureUnit?: string
+): EditorRange {
+  const range = defaultRange(entity, attribute);
+  const out: EditorRange = {
+    min: toDisplay(attribute, range.min)!,
+    max: toDisplay(attribute, range.max)!,
+    step: toDisplay(attribute, range.step)!,
+  };
+  if (!entity || !attribute) return out;
+  const attrs = entity.attributes || {};
+  const domain = domainOf(entity.entity_id);
+  if (PERCENT_ATTRIBUTES.has(attribute)) {
+    out.unit = '%';
+    out.lower = 0;
+    out.upper = 100;
+  } else if (TEMPERATURE_ATTRIBUTES.has(attribute)) {
+    out.unit = attrs.unit_of_measurement || temperatureUnit;
+    // Limits of the device for its target; a reading (current temperature) can go beyond them.
+    if (attribute !== 'current_temperature') {
+      out.lower = num(attrs.min_temp);
+      out.upper = num(attrs.max_temp);
+    }
+  } else if (attribute === 'color_temp_kelvin') {
+    out.unit = 'K';
+    out.lower = num(attrs.min_color_temp_kelvin);
+    out.upper = num(attrs.max_color_temp_kelvin);
+  } else if (attribute === 'state') {
+    out.unit = attrs.unit_of_measurement;
+    if (domain === 'number' || domain === 'input_number') {
+      out.lower = num(attrs.min);
+      out.upper = num(attrs.max);
+    }
+  }
+  return out;
+}
