@@ -18,7 +18,9 @@
     "mode_hidden": "Hidden",
     "value_entity": "Value entity",
     "value_entity_helper": "Optional. Takes the value from another entity, e.g. the power sensor of a plug. The card still shows the state of its own entity.",
-    "max_below_min": "Must be greater than the minimum."
+    "max_below_min": "Must be greater than the minimum.",
+    "show_handle": "Show value mark",
+    "show_handle_helper": "A line at the end of the fill, like Home Assistant's sliders."
   },
   "es": {
     "service": "Acción personalizada",
@@ -35,7 +37,9 @@
     "value_source": "Valor",
     "mode_show": "Solo lectura",
     "mode_hidden": "Oculto",
-    "max_below_min": "Debe ser mayor que el mínimo."
+    "max_below_min": "Debe ser mayor que el mínimo.",
+    "show_handle": "Mostrar marca del valor",
+    "show_handle_helper": "Una rayita al final del relleno, como en las barras de Home Assistant."
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -52,7 +56,9 @@
     "value_source": "Valor",
     "mode_show": "Només lectura",
     "mode_hidden": "Amagat",
-    "max_below_min": "Ha de ser més gran que el mínim."
+    "max_below_min": "Ha de ser més gran que el mínim.",
+    "show_handle": "Mostra la marca del valor",
+    "show_handle_helper": "Una ratlleta al final del farcit, com a les barres de Home Assistant."
   },
   "fr": {
     "service": "Action personnalisée",
@@ -69,7 +75,9 @@
     "value_source": "Valeur",
     "mode_show": "Lecture seule",
     "mode_hidden": "Masqué",
-    "max_below_min": "Doit être supérieur au minimum."
+    "max_below_min": "Doit être supérieur au minimum.",
+    "show_handle": "Afficher le repère de la valeur",
+    "show_handle_helper": "Un trait à la fin du remplissage, comme dans les curseurs de Home Assistant."
   },
   "de": {
     "service": "Eigene Aktion",
@@ -86,7 +94,9 @@
     "value_source": "Wert",
     "mode_show": "Schreibgeschützt",
     "mode_hidden": "Ausgeblendet",
-    "max_below_min": "Muss größer als das Minimum sein."
+    "max_below_min": "Muss größer als das Minimum sein.",
+    "show_handle": "Wertmarkierung anzeigen",
+    "show_handle_helper": "Ein Strich am Ende der Füllung, wie bei den Schiebereglern von Home Assistant."
   },
   "it": {
     "service": "Azione personalizzata",
@@ -103,7 +113,9 @@
     "value_source": "Valore",
     "mode_show": "Sola lettura",
     "mode_hidden": "Nascosto",
-    "max_below_min": "Deve essere maggiore del minimo."
+    "max_below_min": "Deve essere maggiore del minimo.",
+    "show_handle": "Mostra il segno del valore",
+    "show_handle_helper": "Una lineetta alla fine del riempimento, come nei cursori di Home Assistant."
   },
   "pt": {
     "service": "Ação personalizada",
@@ -120,7 +132,9 @@
     "value_source": "Valor",
     "mode_show": "Só leitura",
     "mode_hidden": "Oculto",
-    "max_below_min": "Tem de ser maior do que o mínimo."
+    "max_below_min": "Tem de ser maior do que o mínimo.",
+    "show_handle": "Mostrar marca do valor",
+    "show_handle_helper": "Um traço no fim do preenchimento, como nos controlos deslizantes do Home Assistant."
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -137,7 +151,9 @@
     "value_source": "Waarde",
     "mode_show": "Alleen-lezen",
     "mode_hidden": "Verborgen",
-    "max_below_min": "Moet groter zijn dan het minimum."
+    "max_below_min": "Moet groter zijn dan het minimum.",
+    "show_handle": "Waardemarkering tonen",
+    "show_handle_helper": "Een streepje aan het einde van de vulling, zoals in de schuifregelaars van Home Assistant."
   },
   "pl": {
     "service": "Własna akcja",
@@ -154,7 +170,9 @@
     "value_source": "Wartość",
     "mode_show": "Tylko do odczytu",
     "mode_hidden": "Ukryty",
-    "max_below_min": "Musi być większe niż minimum."
+    "max_below_min": "Musi być większe niż minimum.",
+    "show_handle": "Pokaż znacznik wartości",
+    "show_handle_helper": "Kreska na końcu wypełnienia, jak w suwakach Home Assistant."
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -171,7 +189,9 @@
     "value_source": "Värde",
     "mode_show": "Skrivskyddad",
     "mode_hidden": "Dold",
-    "max_below_min": "Måste vara större än minimum."
+    "max_below_min": "Måste vara större än minimum.",
+    "show_handle": "Visa värdemarkering",
+    "show_handle_helper": "Ett streck i slutet av fyllningen, som i Home Assistants reglage."
   },
   "da": {
     "service": "Egen handling",
@@ -188,7 +208,9 @@
     "value_source": "Værdi",
     "mode_show": "Skrivebeskyttet",
     "mode_hidden": "Skjult",
-    "max_below_min": "Skal være større end minimum."
+    "max_below_min": "Skal være større end minimum.",
+    "show_handle": "Vis værdimarkering",
+    "show_handle_helper": "En streg for enden af udfyldningen, som i Home Assistants skydere."
   },
   "nb": {
     "service": "Egen handling",
@@ -205,7 +227,9 @@
     "value_source": "Verdi",
     "mode_show": "Skrivebeskyttet",
     "mode_hidden": "Skjult",
-    "max_below_min": "Må være større enn minimum."
+    "max_below_min": "Må være større enn minimum.",
+    "show_handle": "Vis verdimarkering",
+    "show_handle_helper": "En strek på slutten av fyllet, som i Home Assistants glidebrytere."
   },
   "fi": {
     "service": "Oma toiminto",
@@ -222,7 +246,9 @@
     "value_source": "Arvo",
     "mode_show": "Vain luku",
     "mode_hidden": "Piilotettu",
-    "max_below_min": "On oltava suurempi kuin minimi."
+    "max_below_min": "On oltava suurempi kuin minimi.",
+    "show_handle": "Näytä arvon merkki",
+    "show_handle_helper": "Viiva täytön lopussa, kuten Home Assistantin liukusäätimissä."
   },
   "cs": {
     "service": "Vlastní akce",
@@ -239,7 +265,9 @@
     "value_source": "Hodnota",
     "mode_show": "Jen pro čtení",
     "mode_hidden": "Skrytý",
-    "max_below_min": "Musí být větší než minimum."
+    "max_below_min": "Musí být větší než minimum.",
+    "show_handle": "Zobrazit značku hodnoty",
+    "show_handle_helper": "Čárka na konci výplně, jako u posuvníků Home Assistant."
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -256,7 +284,9 @@
     "value_source": "Hodnota",
     "mode_show": "Len na čítanie",
     "mode_hidden": "Skrytý",
-    "max_below_min": "Musí byť väčšie ako minimum."
+    "max_below_min": "Musí byť väčšie ako minimum.",
+    "show_handle": "Zobraziť značku hodnoty",
+    "show_handle_helper": "Čiarka na konci výplne, ako pri posúvačoch Home Assistant."
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -273,7 +303,9 @@
     "value_source": "Érték",
     "mode_show": "Csak olvasható",
     "mode_hidden": "Rejtett",
-    "max_below_min": "Nagyobbnak kell lennie a minimumnál."
+    "max_below_min": "Nagyobbnak kell lennie a minimumnál.",
+    "show_handle": "Értékjelölő megjelenítése",
+    "show_handle_helper": "Egy vonal a kitöltés végén, mint a Home Assistant csúszkáin."
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -290,7 +322,9 @@
     "value_source": "Valoare",
     "mode_show": "Doar citire",
     "mode_hidden": "Ascuns",
-    "max_below_min": "Trebuie să fie mai mare decât minimul."
+    "max_below_min": "Trebuie să fie mai mare decât minimul.",
+    "show_handle": "Afișează marcajul valorii",
+    "show_handle_helper": "O liniuță la capătul umplerii, ca la glisoarele Home Assistant."
   },
   "ru": {
     "service": "Своё действие",
@@ -307,7 +341,9 @@
     "value_source": "Значение",
     "mode_show": "Только чтение",
     "mode_hidden": "Скрыт",
-    "max_below_min": "Должно быть больше минимума."
+    "max_below_min": "Должно быть больше минимума.",
+    "show_handle": "Показывать отметку значения",
+    "show_handle_helper": "Чёрточка в конце заливки, как у ползунков Home Assistant."
   },
   "uk": {
     "service": "Власна дія",
@@ -324,7 +360,9 @@
     "value_source": "Значення",
     "mode_show": "Лише читання",
     "mode_hidden": "Прихований",
-    "max_below_min": "Має бути більше за мінімум."
+    "max_below_min": "Має бути більше за мінімум.",
+    "show_handle": "Показувати позначку значення",
+    "show_handle_helper": "Риска в кінці заливки, як у повзунках Home Assistant."
   },
   "tr": {
     "service": "Özel eylem",
@@ -341,7 +379,9 @@
     "value_source": "Değer",
     "mode_show": "Salt okunur",
     "mode_hidden": "Gizli",
-    "max_below_min": "Minimumdan büyük olmalıdır."
+    "max_below_min": "Minimumdan büyük olmalıdır.",
+    "show_handle": "Değer işaretini göster",
+    "show_handle_helper": "Home Assistant kaydırıcılarındaki gibi dolgunun sonunda bir çizgi."
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -358,7 +398,9 @@
     "value_source": "Τιμή",
     "mode_show": "Μόνο ανάγνωση",
     "mode_hidden": "Κρυφό",
-    "max_below_min": "Πρέπει να είναι μεγαλύτερο από το ελάχιστο."
+    "max_below_min": "Πρέπει να είναι μεγαλύτερο από το ελάχιστο.",
+    "show_handle": "Εμφάνιση σήματος τιμής",
+    "show_handle_helper": "Μια γραμμή στο τέλος του γεμίσματος, όπως στα ρυθμιστικά του Home Assistant."
   },
   "ja": {
     "service": "カスタムアクション",
@@ -375,7 +417,9 @@
     "value_source": "値",
     "mode_show": "読み取り専用",
     "mode_hidden": "非表示",
-    "max_below_min": "最小値より大きくしてください。"
+    "max_below_min": "最小値より大きくしてください。",
+    "show_handle": "値のマークを表示",
+    "show_handle_helper": "Home Assistant のスライダーのように、塗りの端に線を表示します。"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -392,7 +436,9 @@
     "value_source": "값",
     "mode_show": "읽기 전용",
     "mode_hidden": "숨김",
-    "max_below_min": "최솟값보다 커야 합니다."
+    "max_below_min": "최솟값보다 커야 합니다.",
+    "show_handle": "값 표시선 보기",
+    "show_handle_helper": "Home Assistant 슬라이더처럼 채우기 끝에 선을 표시합니다."
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -409,7 +455,9 @@
     "value_source": "数值",
     "mode_show": "只读",
     "mode_hidden": "隐藏",
-    "max_below_min": "必须大于最小值。"
+    "max_below_min": "必须大于最小值。",
+    "show_handle": "显示数值标记",
+    "show_handle_helper": "在填充末端显示一条短线，与 Home Assistant 的滑块相同。"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -426,7 +474,9 @@
     "value_source": "數值",
     "mode_show": "唯讀",
     "mode_hidden": "隱藏",
-    "max_below_min": "必須大於最小值。"
+    "max_below_min": "必須大於最小值。",
+    "show_handle": "顯示數值標記",
+    "show_handle_helper": "在填充末端顯示一條短線，與 Home Assistant 的滑桿相同。"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -443,7 +493,9 @@
     "value_source": "Valor",
     "mode_show": "Só lectura",
     "mode_hidden": "Oculto",
-    "max_below_min": "Debe ser maior que o mínimo."
+    "max_below_min": "Debe ser maior que o mínimo.",
+    "show_handle": "Mostrar marca do valor",
+    "show_handle_helper": "Unha raiña ao final do recheo, como nas barras de Home Assistant."
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -460,7 +512,9 @@
     "value_source": "Balioa",
     "mode_show": "Irakurtzeko soilik",
     "mode_hidden": "Ezkutatuta",
-    "max_below_min": "Minimoa baino handiagoa izan behar du."
+    "max_below_min": "Minimoa baino handiagoa izan behar du.",
+    "show_handle": "Erakutsi balioaren marka",
+    "show_handle_helper": "Marra bat betegarriaren amaieran, Home Assistant-en graduatzaileetan bezala."
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -477,7 +531,9 @@
     "value_source": "Waarde",
     "mode_show": "Leesalleen",
     "mode_hidden": "Versteek",
-    "max_below_min": "Moet groter as die minimum wees."
+    "max_below_min": "Moet groter as die minimum wees.",
+    "show_handle": "Wys waardemerk",
+    "show_handle_helper": "'n Streep aan die einde van die vulling, soos in Home Assistant se skuifbalke."
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -494,7 +550,9 @@
     "value_source": "القيمة",
     "mode_show": "للقراءة فقط",
     "mode_hidden": "مخفي",
-    "max_below_min": "يجب أن يكون أكبر من الحد الأدنى."
+    "max_below_min": "يجب أن يكون أكبر من الحد الأدنى.",
+    "show_handle": "إظهار علامة القيمة",
+    "show_handle_helper": "خط في نهاية التعبئة، كما في أشرطة التمرير في Home Assistant."
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -511,7 +569,9 @@
     "value_source": "Стойност",
     "mode_show": "Само за четене",
     "mode_hidden": "Скрит",
-    "max_below_min": "Трябва да е по-голямо от минимума."
+    "max_below_min": "Трябва да е по-голямо от минимума.",
+    "show_handle": "Показване на маркер на стойността",
+    "show_handle_helper": "Черта в края на запълването, както при плъзгачите на Home Assistant."
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -528,7 +588,9 @@
     "value_source": "মান",
     "mode_show": "শুধু পড়ার জন্য",
     "mode_hidden": "লুকানো",
-    "max_below_min": "সর্বনিম্নের চেয়ে বড় হতে হবে।"
+    "max_below_min": "সর্বনিম্নের চেয়ে বড় হতে হবে।",
+    "show_handle": "মানের চিহ্ন দেখান",
+    "show_handle_helper": "Home Assistant-এর স্লাইডারের মতো ভরাট অংশের শেষে একটি দাগ।"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -545,7 +607,9 @@
     "value_source": "Vrijednost",
     "mode_show": "Samo za čitanje",
     "mode_hidden": "Skriveno",
-    "max_below_min": "Mora biti veće od minimuma."
+    "max_below_min": "Mora biti veće od minimuma.",
+    "show_handle": "Prikaži oznaku vrijednosti",
+    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistantu."
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -562,7 +626,9 @@
     "value_source": "Gwerth",
     "mode_show": "Darllen yn unig",
     "mode_hidden": "Cudd",
-    "max_below_min": "Rhaid iddo fod yn fwy na'r lleiafswm."
+    "max_below_min": "Rhaid iddo fod yn fwy na'r lleiafswm.",
+    "show_handle": "Dangos marc y gwerth",
+    "show_handle_helper": "Llinell ar ddiwedd y llenwad, fel llithryddion Home Assistant."
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -579,7 +645,9 @@
     "value_source": "Valoro",
     "mode_show": "Nur legebla",
     "mode_hidden": "Kaŝita",
-    "max_below_min": "Devas esti pli granda ol la minimumo."
+    "max_below_min": "Devas esti pli granda ol la minimumo.",
+    "show_handle": "Montri markon de la valoro",
+    "show_handle_helper": "Streketo ĉe la fino de la plenigo, kiel en la ŝoviloj de Home Assistant."
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -596,7 +664,9 @@
     "value_source": "Väärtus",
     "mode_show": "Kirjutuskaitstud",
     "mode_hidden": "Peidetud",
-    "max_below_min": "Peab olema suurem kui miinimum."
+    "max_below_min": "Peab olema suurem kui miinimum.",
+    "show_handle": "Näita väärtuse märki",
+    "show_handle_helper": "Joon täite lõpus, nagu Home Assistanti liugurites."
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -613,7 +683,9 @@
     "value_source": "مقدار",
     "mode_show": "فقط خواندنی",
     "mode_hidden": "پنهان",
-    "max_below_min": "باید بزرگ‌تر از حداقل باشد."
+    "max_below_min": "باید بزرگ‌تر از حداقل باشد.",
+    "show_handle": "نمایش نشانگر مقدار",
+    "show_handle_helper": "یک خط در انتهای پرشدگی، مانند لغزنده‌های Home Assistant."
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -630,7 +702,9 @@
     "value_source": "Wearde",
     "mode_show": "Allinnich-lêze",
     "mode_hidden": "Ferburgen",
-    "max_below_min": "Moat grutter wêze as it minimum."
+    "max_below_min": "Moat grutter wêze as it minimum.",
+    "show_handle": "Weardemarkearring sjen litte",
+    "show_handle_helper": "In streekje oan de ein fan de folling, lykas yn de skúfbalken fan Home Assistant."
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -647,7 +721,9 @@
     "value_source": "Luach",
     "mode_show": "Inléite amháin",
     "mode_hidden": "Folaithe",
-    "max_below_min": "Caithfidh sé a bheith níos mó ná an íosmhéid."
+    "max_below_min": "Caithfidh sé a bheith níos mó ná an íosmhéid.",
+    "show_handle": "Taispeáin marc an luacha",
+    "show_handle_helper": "Líne ag deireadh an líonta, mar atá i sleamhnáin Home Assistant."
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -664,7 +740,9 @@
     "value_source": "Wärt",
     "mode_show": "Nur läse",
     "mode_hidden": "Uusbländet",
-    "max_below_min": "Muess grösser als s Minimum sii."
+    "max_below_min": "Muess grösser als s Minimum sii.",
+    "show_handle": "Wärtmarkierig aazeige",
+    "show_handle_helper": "En Strich am Änd vo de Füllig, wie bi de Schieberegler vo Home Assistant."
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -681,7 +759,9 @@
     "value_source": "ערך",
     "mode_show": "קריאה בלבד",
     "mode_hidden": "מוסתר",
-    "max_below_min": "חייב להיות גדול מהמינימום."
+    "max_below_min": "חייב להיות גדול מהמינימום.",
+    "show_handle": "הצגת סימון ערך",
+    "show_handle_helper": "קו בסוף המילוי, כמו במחוונים של Home Assistant."
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -698,7 +778,9 @@
     "value_source": "मान",
     "mode_show": "केवल पढ़ने योग्य",
     "mode_hidden": "छिपा हुआ",
-    "max_below_min": "न्यूनतम से बड़ा होना चाहिए।"
+    "max_below_min": "न्यूनतम से बड़ा होना चाहिए।",
+    "show_handle": "मान का निशान दिखाएँ",
+    "show_handle_helper": "Home Assistant के स्लाइडरों की तरह भराव के अंत में एक रेखा।"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -715,7 +797,9 @@
     "value_source": "Vrijednost",
     "mode_show": "Samo za čitanje",
     "mode_hidden": "Skriveno",
-    "max_below_min": "Mora biti veće od minimuma."
+    "max_below_min": "Mora biti veće od minimuma.",
+    "show_handle": "Prikaži oznaku vrijednosti",
+    "show_handle_helper": "Crtica na kraju ispune, kao na klizačima Home Assistanta."
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -732,7 +816,9 @@
     "value_source": "Արժեք",
     "mode_show": "Միայն կարդալու",
     "mode_hidden": "Թաքնված",
-    "max_below_min": "Պետք է մեծ լինի նվազագույնից։"
+    "max_below_min": "Պետք է մեծ լինի նվազագույնից։",
+    "show_handle": "Ցույց տալ արժեքի նշիչը",
+    "show_handle_helper": "Գիծ լցման վերջում, ինչպես Home Assistant-ի սահիչներում։"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -749,7 +835,9 @@
     "value_source": "Nilai",
     "mode_show": "Hanya baca",
     "mode_hidden": "Tersembunyi",
-    "max_below_min": "Harus lebih besar dari minimum."
+    "max_below_min": "Harus lebih besar dari minimum.",
+    "show_handle": "Tampilkan tanda nilai",
+    "show_handle_helper": "Garis di ujung isian, seperti penggeser Home Assistant."
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -766,7 +854,9 @@
     "value_source": "Gildi",
     "mode_show": "Aðeins lesanlegt",
     "mode_hidden": "Falið",
-    "max_below_min": "Verður að vera stærra en lágmarkið."
+    "max_below_min": "Verður að vera stærra en lágmarkið.",
+    "show_handle": "Sýna gildismerki",
+    "show_handle_helper": "Strik við enda fyllingarinnar, eins og í sleðum Home Assistant."
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -783,7 +873,9 @@
     "value_source": "მნიშვნელობა",
     "mode_show": "მხოლოდ წასაკითხი",
     "mode_hidden": "დამალული",
-    "max_below_min": "უნდა იყოს მინიმუმზე მეტი."
+    "max_below_min": "უნდა იყოს მინიმუმზე მეტი.",
+    "show_handle": "მნიშვნელობის ნიშნის ჩვენება",
+    "show_handle_helper": "ხაზი შევსების ბოლოს, როგორც Home Assistant-ის სლაიდერებში."
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -800,7 +892,9 @@
     "value_source": "Wäert",
     "mode_show": "Nëmme liesen",
     "mode_hidden": "Verstoppt",
-    "max_below_min": "Muss méi grouss wéi de Minimum sinn."
+    "max_below_min": "Muss méi grouss wéi de Minimum sinn.",
+    "show_handle": "Wäertmarkéierung weisen",
+    "show_handle_helper": "E Strech um Enn vun der Füllung, wéi bei de Schiebereegler vun Home Assistant."
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -817,7 +911,9 @@
     "value_source": "Reikšmė",
     "mode_show": "Tik skaityti",
     "mode_hidden": "Paslėpta",
-    "max_below_min": "Turi būti didesnis už minimumą."
+    "max_below_min": "Turi būti didesnis už minimumą.",
+    "show_handle": "Rodyti reikšmės žymą",
+    "show_handle_helper": "Brūkšnys užpildo gale, kaip Home Assistant slankikliuose."
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -834,7 +930,9 @@
     "value_source": "Vērtība",
     "mode_show": "Tikai lasāms",
     "mode_hidden": "Paslēpts",
-    "max_below_min": "Jābūt lielākam par minimumu."
+    "max_below_min": "Jābūt lielākam par minimumu.",
+    "show_handle": "Rādīt vērtības atzīmi",
+    "show_handle_helper": "Svītra aizpildījuma beigās, kā Home Assistant slīdņos."
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -851,7 +949,9 @@
     "value_source": "Вредност",
     "mode_show": "Само за читање",
     "mode_hidden": "Скриено",
-    "max_below_min": "Мора да биде поголемо од минимумот."
+    "max_below_min": "Мора да биде поголемо од минимумот.",
+    "show_handle": "Прикажи ознака на вредноста",
+    "show_handle_helper": "Цртичка на крајот од полнењето, како кај лизгачите на Home Assistant."
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -868,7 +968,9 @@
     "value_source": "മൂല്യം",
     "mode_show": "വായന മാത്രം",
     "mode_hidden": "മറച്ചത്",
-    "max_below_min": "ഏറ്റവും കുറഞ്ഞതിനേക്കാൾ വലുതായിരിക്കണം."
+    "max_below_min": "ഏറ്റവും കുറഞ്ഞതിനേക്കാൾ വലുതായിരിക്കണം.",
+    "show_handle": "മൂല്യത്തിന്റെ അടയാളം കാണിക്കുക",
+    "show_handle_helper": "Home Assistant സ്ലൈഡറുകളിലേതുപോലെ നിറത്തിന്റെ അറ്റത്ത് ഒരു വര."
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -885,7 +987,9 @@
     "value_source": "Nilai",
     "mode_show": "Baca sahaja",
     "mode_hidden": "Tersembunyi",
-    "max_below_min": "Mesti lebih besar daripada minimum."
+    "max_below_min": "Mesti lebih besar daripada minimum.",
+    "show_handle": "Tunjukkan tanda nilai",
+    "show_handle_helper": "Garisan di hujung isian, seperti peleret Home Assistant."
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -902,7 +1006,9 @@
     "value_source": "Verdi",
     "mode_show": "Skriveverna",
     "mode_hidden": "Skjult",
-    "max_below_min": "Må vere større enn minimum."
+    "max_below_min": "Må vere større enn minimum.",
+    "show_handle": "Vis verdimarkering",
+    "show_handle_helper": "Ein strek på slutten av fyllet, som i glidebrytarane til Home Assistant."
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -919,7 +1025,9 @@
     "value_source": "Valor",
     "mode_show": "Somente leitura",
     "mode_hidden": "Oculto",
-    "max_below_min": "Deve ser maior que o mínimo."
+    "max_below_min": "Deve ser maior que o mínimo.",
+    "show_handle": "Mostrar marca do valor",
+    "show_handle_helper": "Um traço no fim do preenchimento, como nos controles deslizantes do Home Assistant."
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -936,7 +1044,9 @@
     "value_source": "Vrednost",
     "mode_show": "Samo za branje",
     "mode_hidden": "Skrito",
-    "max_below_min": "Mora biti večje od minimuma."
+    "max_below_min": "Mora biti večje od minimuma.",
+    "show_handle": "Prikaži oznako vrednosti",
+    "show_handle_helper": "Črtica na koncu polnila, kot pri drsnikih Home Assistanta."
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -953,7 +1063,9 @@
     "value_source": "Vlera",
     "mode_show": "Vetëm për lexim",
     "mode_hidden": "I fshehur",
-    "max_below_min": "Duhet të jetë më i madh se minimumi."
+    "max_below_min": "Duhet të jetë më i madh se minimumi.",
+    "show_handle": "Shfaq shenjën e vlerës",
+    "show_handle_helper": "Një vijë në fund të mbushjes, si te rrëshqitësit e Home Assistant."
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -970,7 +1082,9 @@
     "value_source": "Вредност",
     "mode_show": "Само за читање",
     "mode_hidden": "Сакривено",
-    "max_below_min": "Мора бити веће од минимума."
+    "max_below_min": "Мора бити веће од минимума.",
+    "show_handle": "Прикажи ознаку вредности",
+    "show_handle_helper": "Цртица на крају испуне, као код клизача у Home Assistant-у."
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -987,7 +1101,9 @@
     "value_source": "Vrednost",
     "mode_show": "Samo za čitanje",
     "mode_hidden": "Sakriveno",
-    "max_below_min": "Mora biti veće od minimuma."
+    "max_below_min": "Mora biti veće od minimuma.",
+    "show_handle": "Prikaži oznaku vrednosti",
+    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistant-u."
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -1004,7 +1120,9 @@
     "value_source": "மதிப்பு",
     "mode_show": "படிக்க மட்டும்",
     "mode_hidden": "மறைக்கப்பட்டது",
-    "max_below_min": "குறைந்தபட்சத்தை விட அதிகமாக இருக்க வேண்டும்."
+    "max_below_min": "குறைந்தபட்சத்தை விட அதிகமாக இருக்க வேண்டும்.",
+    "show_handle": "மதிப்புக் குறியைக் காட்டு",
+    "show_handle_helper": "Home Assistant ஸ்லைடர்களைப் போல நிரப்பின் முடிவில் ஒரு கோடு."
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -1021,7 +1139,9 @@
     "value_source": "విలువ",
     "mode_show": "చదవడానికి మాత్రమే",
     "mode_hidden": "దాచబడింది",
-    "max_below_min": "కనిష్ఠం కంటే ఎక్కువగా ఉండాలి."
+    "max_below_min": "కనిష్ఠం కంటే ఎక్కువగా ఉండాలి.",
+    "show_handle": "విలువ గుర్తును చూపించు",
+    "show_handle_helper": "Home Assistant స్లైడర్‌ల మాదిరిగా నింపు చివర ఒక గీత."
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -1038,7 +1158,9 @@
     "value_source": "ค่า",
     "mode_show": "อ่านอย่างเดียว",
     "mode_hidden": "ซ่อน",
-    "max_below_min": "ต้องมากกว่าค่าต่ำสุด"
+    "max_below_min": "ต้องมากกว่าค่าต่ำสุด",
+    "show_handle": "แสดงเครื่องหมายค่า",
+    "show_handle_helper": "เส้นที่ปลายส่วนที่เติม เหมือนแถบเลื่อนของ Home Assistant"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -1055,7 +1177,9 @@
     "value_source": "قدر",
     "mode_show": "صرف پڑھنے کے لیے",
     "mode_hidden": "پوشیدہ",
-    "max_below_min": "کم از کم سے زیادہ ہونا چاہیے۔"
+    "max_below_min": "کم از کم سے زیادہ ہونا چاہیے۔",
+    "show_handle": "قدر کا نشان دکھائیں",
+    "show_handle_helper": "Home Assistant کے سلائیڈرز کی طرح بھراؤ کے آخر میں ایک لکیر۔"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1072,6 +1196,8 @@
     "value_source": "Giá trị",
     "mode_show": "Chỉ đọc",
     "mode_hidden": "Ẩn",
-    "max_below_min": "Phải lớn hơn giá trị tối thiểu."
+    "max_below_min": "Phải lớn hơn giá trị tối thiểu.",
+    "show_handle": "Hiện dấu giá trị",
+    "show_handle_helper": "Một vạch ở cuối phần tô, giống thanh trượt của Home Assistant."
   }
 }

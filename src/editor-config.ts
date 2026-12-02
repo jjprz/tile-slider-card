@@ -29,6 +29,7 @@ export type SliderEditorData = {
   max?: number;
   step?: number;
   hide_when_off?: boolean;
+  show_handle?: boolean;
   vertical?: boolean;
   service?: string;
   service_data?: Record<string, any>;
@@ -50,6 +51,7 @@ export function editorData(
     max: toDisplay(value, num(cfg.max)),
     step: toDisplay(value, num(cfg.step)),
     hide_when_off: config.hide_slider_when_off === true,
+    show_handle: cfg.show_handle === true,
     vertical: cfg.vertical === true,
     service: cfg.service,
     service_data: cfg.service_data,
@@ -107,6 +109,7 @@ export function configFromEditorData(
     if (n !== undefined) slider[key] = n;
   }
   if (ui.vertical && config.vertical && ui.mode === 'slide') slider.vertical = true;
+  if (ui.show_handle) slider.show_handle = true;
   if (ui.service && ui.mode === 'slide') {
     slider.service = ui.service;
     if (ui.service_data && Object.keys(ui.service_data).length) slider.service_data = ui.service_data;

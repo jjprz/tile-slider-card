@@ -42,6 +42,8 @@ export type SliderConfig = {
   service?: string;
   service_data?: Record<string, any>;
   vertical?: boolean;
+  /** Mark at the end of the fill, like Home Assistant's sliders. */
+  show_handle?: boolean;
   /** Entity the slider reads and changes, when it is not the card's entity. */
   entity?: string;
 };

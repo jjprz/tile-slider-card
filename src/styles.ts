@@ -95,6 +95,36 @@ export const STYLES = `
   ha-card.dragging .fill {
     transition: none;
   }
+  /* Optional mark at the end of the fill, as in Home Assistant's sliders (ha-control-slider):
+     white, 4px wide, half the height. Below the texts so it never hides them. */
+  .handle {
+    display: none;
+    position: absolute;
+    top: 25%;
+    height: 50%;
+    width: 4px;
+    border-radius: 4px;
+    background-color: white;
+    inset-inline-start: calc(var(--slider-end, 0) * 100% - 10px);
+    transition: inset-inline-start 300ms ease-in-out;
+    pointer-events: none;
+  }
+  ha-card.show-handle .handle {
+    display: block;
+  }
+  ha-card.vertical-slider .handle {
+    inset-inline-start: 25%;
+    width: 50%;
+    height: 4px;
+    top: calc((1 - var(--slider-end, 0)) * 100% + 6px);
+    transition: top 300ms ease-in-out;
+  }
+  ha-card.dragging .handle {
+    transition: none;
+  }
+  ha-card.no-slider-color .handle {
+    display: none;
+  }
   .background {
     position: absolute;
     inset: 0;
@@ -247,7 +277,8 @@ export const STYLES = `
     color: var(--warning-color);
   }
   @media (prefers-reduced-motion: reduce) {
-    .fill {
+    .fill,
+    .handle {
       transition: none;
     }
   }

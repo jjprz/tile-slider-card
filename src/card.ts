@@ -199,6 +199,7 @@ export class TileSliderCard extends HTMLElement {
       <ha-card>
         <div class="main">
           <div class="fill"></div>
+          <div class="handle"></div>
           <div class="background" tabindex="0" aria-labelledby="name"><ha-ripple></ha-ripple></div>
           <div class="container">
             <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
@@ -260,6 +261,7 @@ export class TileSliderCard extends HTMLElement {
       controllable,
       'no-slider-color': config.hide_slider_when_off === true && entity.state === 'off',
       'vertical-slider': vertical,
+      'show-handle': config.slider?.show_handle === true && !!slider,
       'has-features': !!featureLayout(config).below.length,
       'has-inline-feature': !!featureLayout(config).inline.length,
     };
@@ -380,8 +382,8 @@ export class TileSliderCard extends HTMLElement {
     // the state line shows that value: otherwise it would show the old one for a few seconds.
     const editing = this._drag !== undefined || (this._pending !== undefined && values === this._pending.values);
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
-    setStyle(el.fill, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
-    setStyle(el.fill, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
+    setStyle(el.card, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
+    setStyle(el.card, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
 
     // The text is only worked out when the value changes (number formatting is not free).
     const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- New option **Show value mark** (`slider.show_handle`): a white mark at the end of the fill, like Home Assistant's sliders, below the texts. Off by default.
+
 ## 1.5.4
 
 - Same badges on the icon as the built-in tile card: what a climate or humidifier is doing (heating, cooling, idle…) in the color of that mode, and the zone of a person or device tracker (home, away or the zone's icon).

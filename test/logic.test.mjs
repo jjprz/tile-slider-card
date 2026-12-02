@@ -250,3 +250,9 @@ test('badges like the built-in tile card', () => {
   assert.equal(m.tileBadge(e('person.a', 'not_home'), hass).icon, 'mdi:home-export-outline');
   assert.equal(m.tileBadge(e('person.a', 'Trabajo'), hass).icon, 'mdi:briefcase');
 });
+
+test('editor: value mark option is kept', () => {
+  const light = e('light.a', 'on', { brightness: 3, supported_color_modes: ['brightness'] });
+  const config = { type: 'x', entity: 'light.a', slider: { show_handle: true } };
+  assert.deepEqual(m.configFromEditorData(m.editorData(config, light), light), config);
+});

@@ -84,6 +84,7 @@ Es el editor de la tarjeta Tile, con los mismos grupos **Contenido**, **Interacc
 | Valor | El estado o uno de los atributos numéricos. El de por defecto sale primero. |
 | Mínimo, Máximo, Paso | Con la unidad dentro del campo (%, °C, W…). Vacío es el valor de la propia entidad, que se ve en gris. Los valores se limitan a los del aparato, y sale un aviso si el máximo no es mayor que el mínimo. El paso solo aparece si se puede deslizar. El brillo y el volumen van en %. |
 | Sin color en el deslizador si está apagado | Oculta la barra mientras la entidad está apagada. |
+| Mostrar marca del valor | Rayita opcional al final del relleno (`slider.show_handle`). |
 | Deslizar de arriba abajo | Solo con el diseño vertical. |
 | Acción personalizada | Se elige de las acciones de tu Home Assistant; al elegir una aparece **Datos de la acción**. |
 
@@ -101,6 +102,7 @@ Opciones propias:
 | `hide_slider_when_off` | `false` | Oculta la barra mientras la entidad está apagada. |
 | `slider.enabled` | `true` | `false` quita el deslizador (editor: Modo → Oculto). |
 | `slider.controllable` | `true` | `false` muestra el valor sin dejar cambiarlo (editor: Modo → Solo mostrar). |
+| `slider.show_handle` | `false` | Una rayita blanca al final del relleno, como en las barras de Home Assistant. Va por debajo del texto, así que se sigue leyendo. |
 | `slider.vertical` | `false` | Con `vertical: true`, desliza de arriba abajo. Arrastrar sobre la tarjeta deja de desplazar la página en horizontal. |
 | `slider.value_source` | automático | `state` o `attribute`. |
 | `slider.attribute` | automático | Atributo numérico que se muestra y cambia. |

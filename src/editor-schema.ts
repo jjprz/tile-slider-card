@@ -194,6 +194,7 @@ export function editorSchema(
               ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
                 ? []
                 : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),
+              { name: 'show_handle', label_key: 'show_handle', selector: { boolean: {} } },
               ...(ui.mode === 'slide' && data.content_layout === 'vertical'
                 ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }]
                 : []),

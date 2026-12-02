@@ -84,6 +84,7 @@ The editor is the Tile card's one, with the same **Content**, **Interactions** a
 | Value | The state or one of the numeric attributes. The default one comes first. |
 | Minimum, Maximum, Step | With the unit inside the field (%, °C, W…). Empty means the entity's own value, shown in grey. Values are kept within the device's limits, and a note appears if the maximum is not above the minimum. Step only appears when the card can slide. Brightness and volume are in %. |
 | No slider color when off | Hides the bar while the entity is off. |
+| Show value mark | Optional mark at the end of the fill (`slider.show_handle`). |
 | Slide up and down | Only with the vertical layout. |
 | Custom action | Picked from the actions of your Home Assistant, with **Action data** once one is chosen. |
 
@@ -101,6 +102,7 @@ Extra options:
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
+| `slider.show_handle` | `false` | A white mark at the end of the fill, like Home Assistant's sliders. It goes below the texts, so they stay readable. |
 | `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
