@@ -1,4 +1,4 @@
-import { OPTIONAL_ACTION_KEYS, defaultIconAction, domainOf } from './const';
+import { OPTIONAL_ACTION_KEYS, STATE_COLOR_PREFIX, defaultIconAction, domainOf } from './const';
 import { EditorRange, SliderEditorData, editorRange } from './editor-config';
 import { t } from './i18n';
 import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
@@ -63,6 +63,36 @@ function numberField(range: EditorRange, min: number | undefined, max: number | 
   };
 }
 
+/** Possible states of the entity that picks the color, when they are known. */
+export function knownStates(entity: HassEntity | undefined): string[] | undefined {
+  if (!entity) return undefined;
+  const options = entity.attributes?.options;
+  if (Array.isArray(options) && options.length) return options.map(String);
+  const domain = domainOf(entity.entity_id);
+  if (['binary_sensor', 'input_boolean', 'switch', 'light', 'fan'].includes(domain)) return ['on', 'off'];
+  if (domain === 'climate' && Array.isArray(entity.attributes?.hvac_modes)) return entity.attributes.hvac_modes;
+  return undefined;
+}
+
+function stateColorFields(hass: HomeAssistant | undefined, data: TileSliderCardEditorData) {
+  if (!data.color_entity) return [];
+  const reference = hass?.states?.[data.color_entity];
+  const states = knownStates(reference);
+  if (!states) return [{ name: 'state_colors', label_key: 'state_colors', selector: { object: {} } }];
+  return [
+    {
+      name: '',
+      type: 'grid',
+      schema: states.map((state) => ({
+        name: `${STATE_COLOR_PREFIX}${state}`,
+        // Home Assistant's own name for that state, in the user's language
+        label_text: (reference && hass?.formatEntityState?.(reference, state)) || state,
+        selector: { ui_color: {} },
+      })),
+    },
+  ];
+}
+
 export function editorSchema(
   hass: HomeAssistant | undefined,
   entity: HassEntity | undefined,
@@ -97,6 +127,9 @@ export function editorSchema(
             ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
           ],
         },
+        // Color by the state of another entity: one color for each of its states.
+        { name: 'color_entity', label_key: 'color_entity', selector: { entity: {} } },
+        ...stateColorFields(hass, data),
         // As in the built-in tile card editor: no state content when the state is hidden.
         ...(data.hide_state
           ? []

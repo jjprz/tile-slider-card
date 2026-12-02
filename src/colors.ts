@@ -152,3 +152,18 @@ export function slidingColor(entity: HassEntity, color?: string): string | undef
   const state = onState(entity);
   return stateColorCss(entity, stateActive(entity, state), state);
 }
+
+const themeColor = (color: string) => (THEME_COLORS.has(color) ? `var(--${color}-color)` : color);
+
+/** Color chosen in state_colors for the current state of color_entity (or of the card's entity). */
+export function stateMappedColor(
+  entity: HassEntity,
+  config: { color_entity?: string; state_colors?: Record<string, string> } | undefined,
+  states: Record<string, HassEntity> | undefined
+): string | undefined {
+  const map = config?.state_colors;
+  if (!map) return undefined;
+  const reference = config?.color_entity ? states?.[config.color_entity] : entity;
+  const color = reference ? map[reference.state] : undefined;
+  return color ? themeColor(color) : undefined;
+}

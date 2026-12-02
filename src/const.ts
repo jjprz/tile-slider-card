@@ -22,3 +22,6 @@ export function defaultIconAction(entityId?: string): string {
   const domain = domainOf(entityId);
   return DOMAINS_TOGGLE.has(domain) || ['button', 'input_button', 'scene'].includes(domain) ? 'toggle' : 'none';
 }
+
+/** Editor fields for one color per state (state_colors). */
+export const STATE_COLOR_PREFIX = 'state_color__';

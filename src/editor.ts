@@ -199,7 +199,8 @@ export class TileSliderCardEditor extends HTMLElement {
     this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
   }
 
-  private computeLabel(schema: { name?: string; label_key?: string }) {
+  private computeLabel(schema: { name?: string; label_key?: string; label_text?: string }) {
+    if (schema.label_text) return schema.label_text;
     if (schema.label_key) return t(this._hass, schema.label_key);
     const name = schema.name || '';
     return t(this._hass, name);

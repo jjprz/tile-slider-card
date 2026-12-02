@@ -1,4 +1,4 @@
-import { OPTIONAL_ACTION_KEYS, domainOf } from './const';
+import { OPTIONAL_ACTION_KEYS, STATE_COLOR_PREFIX, domainOf } from './const';
 import { VALUE_SERVICES, defaultRange, defaultSliderAttribute, supportsAttribute, num, sliderAttribute, stateContentHasTimestamp } from './model';
 import { HassEntity, SliderConfig, TileSliderCardConfig, TileSliderCardEditorData } from './types';
 
@@ -57,7 +57,10 @@ export function editorData(
     service_data: cfg.service_data,
     entity: cfg.entity,
   };
-  const data: TileSliderCardEditorData = { ...config, slider: slider as any, content_layout: config.vertical ? 'vertical' : 'horizontal' };
+  const stateColors = Object.fromEntries(
+    Object.entries(config.state_colors || {}).map(([state, color]) => [`${STATE_COLOR_PREFIX}${state}`, color])
+  );
+  const data: TileSliderCardEditorData = { ...config, ...stateColors, slider: slider as any, content_layout: config.vertical ? 'vertical' : 'horizontal' };
   if (config.state?.show === false && data.hide_state === undefined) data.hide_state = true;
   if (!data.icon_tap_action && config.icon_action) data.icon_tap_action = config.icon_action;
   return data;
@@ -74,6 +77,20 @@ export function configFromEditorData(
 
   if (layout === 'vertical') config.vertical = true;
   else delete config.vertical;
+
+  // One color per state, from the form fields; kept only with a color entity.
+  const stateColors: Record<string, string> = { ...(config.state_colors || {}) };
+  for (const key of Object.keys(config)) {
+    if (!key.startsWith(STATE_COLOR_PREFIX)) continue;
+    const state = key.slice(STATE_COLOR_PREFIX.length);
+    const color = (config as any)[key];
+    if (color) stateColors[state] = color;
+    else delete stateColors[state];
+    delete (config as any)[key];
+  }
+  if (config.color_entity && Object.keys(stateColors).length) config.state_colors = stateColors;
+  else delete config.state_colors;
+  if (!config.color_entity) delete config.color_entity;
 
   // Same clean YAML as the built-in tile card: no legacy keys and no empty or default values.
   delete config.state;

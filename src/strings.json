@@ -21,7 +21,10 @@
     "max_below_min": "Must be greater than the minimum.",
     "show_handle": "Show value mark",
     "show_handle_helper": "A line at the end of the fill, like Home Assistant's sliders.",
-    "icon_off": "Icon when off"
+    "icon_off": "Icon when off",
+    "color_entity": "Color by entity",
+    "color_entity_helper": "Optional. Pick a color for each state of this entity (use the card's own entity to color by its state).",
+    "state_colors": "Colors by state"
   },
   "es": {
     "service": "Acción personalizada",
@@ -41,7 +44,10 @@
     "max_below_min": "Debe ser mayor que el mínimo.",
     "show_handle": "Mostrar marca del valor",
     "show_handle_helper": "Una rayita al final del relleno, como en las barras de Home Assistant.",
-    "icon_off": "Icono si está apagado"
+    "icon_off": "Icono si está apagado",
+    "color_entity": "Color según la entidad",
+    "color_entity_helper": "Opcional. Elige un color para cada estado de esta entidad (pon la propia de la tarjeta para colorear por su estado).",
+    "state_colors": "Colores por estado"
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -61,7 +67,10 @@
     "max_below_min": "Ha de ser més gran que el mínim.",
     "show_handle": "Mostra la marca del valor",
     "show_handle_helper": "Una ratlleta al final del farcit, com a les barres de Home Assistant.",
-    "icon_off": "Icona si està apagat"
+    "icon_off": "Icona si està apagat",
+    "color_entity": "Color segons l'entitat",
+    "color_entity_helper": "Opcional. Tria un color per a cada estat d'aquesta entitat (posa la de la targeta per acolorir pel seu estat).",
+    "state_colors": "Colors per estat"
   },
   "fr": {
     "service": "Action personnalisée",
@@ -81,7 +90,10 @@
     "max_below_min": "Doit être supérieur au minimum.",
     "show_handle": "Afficher le repère de la valeur",
     "show_handle_helper": "Un trait à la fin du remplissage, comme dans les curseurs de Home Assistant.",
-    "icon_off": "Icône si éteint"
+    "icon_off": "Icône si éteint",
+    "color_entity": "Couleur selon l'entité",
+    "color_entity_helper": "Facultatif. Choisissez une couleur pour chaque état de cette entité (celle de la carte pour colorer selon son état).",
+    "state_colors": "Couleurs par état"
   },
   "de": {
     "service": "Eigene Aktion",
@@ -101,7 +113,10 @@
     "max_below_min": "Muss größer als das Minimum sein.",
     "show_handle": "Wertmarkierung anzeigen",
     "show_handle_helper": "Ein Strich am Ende der Füllung, wie bei den Schiebereglern von Home Assistant.",
-    "icon_off": "Symbol, wenn aus"
+    "icon_off": "Symbol, wenn aus",
+    "color_entity": "Farbe nach Entität",
+    "color_entity_helper": "Optional. Wähle eine Farbe für jeden Status dieser Entität (die eigene Entität der Karte, um nach ihrem Status zu färben).",
+    "state_colors": "Farben nach Status"
   },
   "it": {
     "service": "Azione personalizzata",
@@ -121,7 +136,10 @@
     "max_below_min": "Deve essere maggiore del minimo.",
     "show_handle": "Mostra il segno del valore",
     "show_handle_helper": "Una lineetta alla fine del riempimento, come nei cursori di Home Assistant.",
-    "icon_off": "Icona se spento"
+    "icon_off": "Icona se spento",
+    "color_entity": "Colore in base all'entità",
+    "color_entity_helper": "Facoltativo. Scegli un colore per ogni stato di questa entità (quella della scheda per colorare in base al suo stato).",
+    "state_colors": "Colori per stato"
   },
   "pt": {
     "service": "Ação personalizada",
@@ -141,7 +159,10 @@
     "max_below_min": "Tem de ser maior do que o mínimo.",
     "show_handle": "Mostrar marca do valor",
     "show_handle_helper": "Um traço no fim do preenchimento, como nos controlos deslizantes do Home Assistant.",
-    "icon_off": "Ícone se desligado"
+    "icon_off": "Ícone se desligado",
+    "color_entity": "Cor conforme a entidade",
+    "color_entity_helper": "Opcional. Escolha uma cor para cada estado desta entidade (a do cartão para colorir pelo seu estado).",
+    "state_colors": "Cores por estado"
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -161,7 +182,10 @@
     "max_below_min": "Moet groter zijn dan het minimum.",
     "show_handle": "Waardemarkering tonen",
     "show_handle_helper": "Een streepje aan het einde van de vulling, zoals in de schuifregelaars van Home Assistant.",
-    "icon_off": "Pictogram als uit"
+    "icon_off": "Pictogram als uit",
+    "color_entity": "Kleur volgens entiteit",
+    "color_entity_helper": "Optioneel. Kies een kleur voor elke status van deze entiteit (die van de kaart om op de eigen status te kleuren).",
+    "state_colors": "Kleuren per status"
   },
   "pl": {
     "service": "Własna akcja",
@@ -181,7 +205,10 @@
     "max_below_min": "Musi być większe niż minimum.",
     "show_handle": "Pokaż znacznik wartości",
     "show_handle_helper": "Kreska na końcu wypełnienia, jak w suwakach Home Assistant.",
-    "icon_off": "Ikona, gdy wyłączone"
+    "icon_off": "Ikona, gdy wyłączone",
+    "color_entity": "Kolor według encji",
+    "color_entity_helper": "Opcjonalnie. Wybierz kolor dla każdego stanu tej encji (encja karty, by kolorować według jej stanu).",
+    "state_colors": "Kolory według stanu"
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -201,7 +228,10 @@
     "max_below_min": "Måste vara större än minimum.",
     "show_handle": "Visa värdemarkering",
     "show_handle_helper": "Ett streck i slutet av fyllningen, som i Home Assistants reglage.",
-    "icon_off": "Ikon när av"
+    "icon_off": "Ikon när av",
+    "color_entity": "Färg efter entitet",
+    "color_entity_helper": "Valfritt. Välj en färg för varje status hos entiteten (kortets egen för att färga efter dess status).",
+    "state_colors": "Färger per status"
   },
   "da": {
     "service": "Egen handling",
@@ -221,7 +251,10 @@
     "max_below_min": "Skal være større end minimum.",
     "show_handle": "Vis værdimarkering",
     "show_handle_helper": "En streg for enden af udfyldningen, som i Home Assistants skydere.",
-    "icon_off": "Ikon når slukket"
+    "icon_off": "Ikon når slukket",
+    "color_entity": "Farve efter enhed",
+    "color_entity_helper": "Valgfrit. Vælg en farve for hver tilstand af enheden (kortets egen for at farve efter dens tilstand).",
+    "state_colors": "Farver pr. tilstand"
   },
   "nb": {
     "service": "Egen handling",
@@ -241,7 +274,10 @@
     "max_below_min": "Må være større enn minimum.",
     "show_handle": "Vis verdimarkering",
     "show_handle_helper": "En strek på slutten av fyllet, som i Home Assistants glidebrytere.",
-    "icon_off": "Ikon når av"
+    "icon_off": "Ikon når av",
+    "color_entity": "Farge etter entitet",
+    "color_entity_helper": "Valgfritt. Velg en farge for hver tilstand av entiteten (kortets egen for å farge etter dens tilstand).",
+    "state_colors": "Farger per tilstand"
   },
   "fi": {
     "service": "Oma toiminto",
@@ -261,7 +297,10 @@
     "max_below_min": "On oltava suurempi kuin minimi.",
     "show_handle": "Näytä arvon merkki",
     "show_handle_helper": "Viiva täytön lopussa, kuten Home Assistantin liukusäätimissä.",
-    "icon_off": "Kuvake, kun pois päältä"
+    "icon_off": "Kuvake, kun pois päältä",
+    "color_entity": "Väri entiteetin mukaan",
+    "color_entity_helper": "Valinnainen. Valitse väri tämän entiteetin jokaiselle tilalle (kortin oma entiteetti värittää sen tilan mukaan).",
+    "state_colors": "Värit tilan mukaan"
   },
   "cs": {
     "service": "Vlastní akce",
@@ -281,7 +320,10 @@
     "max_below_min": "Musí být větší než minimum.",
     "show_handle": "Zobrazit značku hodnoty",
     "show_handle_helper": "Čárka na konci výplně, jako u posuvníků Home Assistant.",
-    "icon_off": "Ikona, když je vypnuto"
+    "icon_off": "Ikona, když je vypnuto",
+    "color_entity": "Barva podle entity",
+    "color_entity_helper": "Volitelné. Vyberte barvu pro každý stav této entity (entita karty pro barvení podle jejího stavu).",
+    "state_colors": "Barvy podle stavu"
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -301,7 +343,10 @@
     "max_below_min": "Musí byť väčšie ako minimum.",
     "show_handle": "Zobraziť značku hodnoty",
     "show_handle_helper": "Čiarka na konci výplne, ako pri posúvačoch Home Assistant.",
-    "icon_off": "Ikona, keď je vypnuté"
+    "icon_off": "Ikona, keď je vypnuté",
+    "color_entity": "Farba podľa entity",
+    "color_entity_helper": "Voliteľné. Vyberte farbu pre každý stav tejto entity (entita karty na farbenie podľa jej stavu).",
+    "state_colors": "Farby podľa stavu"
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -321,7 +366,10 @@
     "max_below_min": "Nagyobbnak kell lennie a minimumnál.",
     "show_handle": "Értékjelölő megjelenítése",
     "show_handle_helper": "Egy vonal a kitöltés végén, mint a Home Assistant csúszkáin.",
-    "icon_off": "Ikon kikapcsolt állapotban"
+    "icon_off": "Ikon kikapcsolt állapotban",
+    "color_entity": "Szín entitás szerint",
+    "color_entity_helper": "Opcionális. Válassz színt az entitás minden állapotához (a kártya saját entitása a saját állapota szerinti színezéshez).",
+    "state_colors": "Színek állapot szerint"
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -341,7 +389,10 @@
     "max_below_min": "Trebuie să fie mai mare decât minimul.",
     "show_handle": "Afișează marcajul valorii",
     "show_handle_helper": "O liniuță la capătul umplerii, ca la glisoarele Home Assistant.",
-    "icon_off": "Pictogramă când e oprit"
+    "icon_off": "Pictogramă când e oprit",
+    "color_entity": "Culoare după entitate",
+    "color_entity_helper": "Opțional. Alege o culoare pentru fiecare stare a entității (cea a cardului pentru a colora după starea ei).",
+    "state_colors": "Culori după stare"
   },
   "ru": {
     "service": "Своё действие",
@@ -361,7 +412,10 @@
     "max_below_min": "Должно быть больше минимума.",
     "show_handle": "Показывать отметку значения",
     "show_handle_helper": "Чёрточка в конце заливки, как у ползунков Home Assistant.",
-    "icon_off": "Значок, когда выключено"
+    "icon_off": "Значок, когда выключено",
+    "color_entity": "Цвет по объекту",
+    "color_entity_helper": "Необязательно. Выберите цвет для каждого состояния этого объекта (объект карточки — чтобы красить по его состоянию).",
+    "state_colors": "Цвета по состоянию"
   },
   "uk": {
     "service": "Власна дія",
@@ -381,7 +435,10 @@
     "max_below_min": "Має бути більше за мінімум.",
     "show_handle": "Показувати позначку значення",
     "show_handle_helper": "Риска в кінці заливки, як у повзунках Home Assistant.",
-    "icon_off": "Значок, коли вимкнено"
+    "icon_off": "Значок, коли вимкнено",
+    "color_entity": "Колір за об'єктом",
+    "color_entity_helper": "Необов'язково. Виберіть колір для кожного стану цього об'єкта (об'єкт картки — щоб фарбувати за його станом).",
+    "state_colors": "Кольори за станом"
   },
   "tr": {
     "service": "Özel eylem",
@@ -401,7 +458,10 @@
     "max_below_min": "Minimumdan büyük olmalıdır.",
     "show_handle": "Değer işaretini göster",
     "show_handle_helper": "Home Assistant kaydırıcılarındaki gibi dolgunun sonunda bir çizgi.",
-    "icon_off": "Kapalıyken simge"
+    "icon_off": "Kapalıyken simge",
+    "color_entity": "Varlığa göre renk",
+    "color_entity_helper": "İsteğe bağlı. Bu varlığın her durumu için bir renk seçin (kendi durumuna göre renk için kartın varlığını seçin).",
+    "state_colors": "Duruma göre renkler"
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -421,7 +481,10 @@
     "max_below_min": "Πρέπει να είναι μεγαλύτερο από το ελάχιστο.",
     "show_handle": "Εμφάνιση σήματος τιμής",
     "show_handle_helper": "Μια γραμμή στο τέλος του γεμίσματος, όπως στα ρυθμιστικά του Home Assistant.",
-    "icon_off": "Εικονίδιο όταν είναι απενεργοποιημένο"
+    "icon_off": "Εικονίδιο όταν είναι απενεργοποιημένο",
+    "color_entity": "Χρώμα κατά οντότητα",
+    "color_entity_helper": "Προαιρετικό. Επιλέξτε χρώμα για κάθε κατάσταση αυτής της οντότητας (της κάρτας, για χρώμα κατά τη δική της κατάσταση).",
+    "state_colors": "Χρώματα ανά κατάσταση"
   },
   "ja": {
     "service": "カスタムアクション",
@@ -441,7 +504,10 @@
     "max_below_min": "最小値より大きくしてください。",
     "show_handle": "値のマークを表示",
     "show_handle_helper": "Home Assistant のスライダーのように、塗りの端に線を表示します。",
-    "icon_off": "オフのときのアイコン"
+    "icon_off": "オフのときのアイコン",
+    "color_entity": "エンティティによる色",
+    "color_entity_helper": "任意。このエンティティの状態ごとに色を選びます（カード自身のエンティティを選ぶとその状態で色分けします）。",
+    "state_colors": "状態ごとの色"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -461,7 +527,10 @@
     "max_below_min": "최솟값보다 커야 합니다.",
     "show_handle": "값 표시선 보기",
     "show_handle_helper": "Home Assistant 슬라이더처럼 채우기 끝에 선을 표시합니다.",
-    "icon_off": "꺼져 있을 때 아이콘"
+    "icon_off": "꺼져 있을 때 아이콘",
+    "color_entity": "구성요소별 색상",
+    "color_entity_helper": "선택 사항. 이 구성요소의 각 상태에 색상을 선택합니다(카드 자체 구성요소를 선택하면 그 상태로 색칠).",
+    "state_colors": "상태별 색상"
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -481,7 +550,10 @@
     "max_below_min": "必须大于最小值。",
     "show_handle": "显示数值标记",
     "show_handle_helper": "在填充末端显示一条短线，与 Home Assistant 的滑块相同。",
-    "icon_off": "关闭时的图标"
+    "icon_off": "关闭时的图标",
+    "color_entity": "按实体着色",
+    "color_entity_helper": "可选。为此实体的每个状态选择颜色（选择卡片自身实体即按其状态着色）。",
+    "state_colors": "按状态的颜色"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -501,7 +573,10 @@
     "max_below_min": "必須大於最小值。",
     "show_handle": "顯示數值標記",
     "show_handle_helper": "在填充末端顯示一條短線，與 Home Assistant 的滑桿相同。",
-    "icon_off": "關閉時的圖示"
+    "icon_off": "關閉時的圖示",
+    "color_entity": "依實體著色",
+    "color_entity_helper": "選填。為此實體的每個狀態選擇顏色（選擇卡片本身的實體即依其狀態著色）。",
+    "state_colors": "依狀態的顏色"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -521,7 +596,10 @@
     "max_below_min": "Debe ser maior que o mínimo.",
     "show_handle": "Mostrar marca do valor",
     "show_handle_helper": "Unha raiña ao final do recheo, como nas barras de Home Assistant.",
-    "icon_off": "Icona se está apagado"
+    "icon_off": "Icona se está apagado",
+    "color_entity": "Cor segundo a entidade",
+    "color_entity_helper": "Opcional. Escolle unha cor para cada estado desta entidade (pon a da tarxeta para colorear polo seu estado).",
+    "state_colors": "Cores por estado"
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -541,7 +619,10 @@
     "max_below_min": "Minimoa baino handiagoa izan behar du.",
     "show_handle": "Erakutsi balioaren marka",
     "show_handle_helper": "Marra bat betegarriaren amaieran, Home Assistant-en graduatzaileetan bezala.",
-    "icon_off": "Ikonoa itzalita dagoenean"
+    "icon_off": "Ikonoa itzalita dagoenean",
+    "color_entity": "Kolorea entitatearen arabera",
+    "color_entity_helper": "Aukerakoa. Aukeratu kolore bat entitate honen egoera bakoitzerako (txartelarena bere egoeraren arabera koloreztatzeko).",
+    "state_colors": "Koloreak egoeraren arabera"
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -561,7 +642,10 @@
     "max_below_min": "Moet groter as die minimum wees.",
     "show_handle": "Wys waardemerk",
     "show_handle_helper": "'n Streep aan die einde van die vulling, soos in Home Assistant se skuifbalke.",
-    "icon_off": "Ikoon as af"
+    "icon_off": "Ikoon as af",
+    "color_entity": "Kleur volgens entiteit",
+    "color_entity_helper": "Opsioneel. Kies 'n kleur vir elke toestand van hierdie entiteit (die kaart se eie om volgens sy toestand te kleur).",
+    "state_colors": "Kleure per toestand"
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -581,7 +665,10 @@
     "max_below_min": "يجب أن يكون أكبر من الحد الأدنى.",
     "show_handle": "إظهار علامة القيمة",
     "show_handle_helper": "خط في نهاية التعبئة، كما في أشرطة التمرير في Home Assistant.",
-    "icon_off": "الأيقونة عند الإيقاف"
+    "icon_off": "الأيقونة عند الإيقاف",
+    "color_entity": "اللون حسب الكيان",
+    "color_entity_helper": "اختياري. اختر لونًا لكل حالة لهذا الكيان (كيان البطاقة نفسه للتلوين حسب حالته).",
+    "state_colors": "الألوان حسب الحالة"
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -601,7 +688,10 @@
     "max_below_min": "Трябва да е по-голямо от минимума.",
     "show_handle": "Показване на маркер на стойността",
     "show_handle_helper": "Черта в края на запълването, както при плъзгачите на Home Assistant.",
-    "icon_off": "Икона при изключено"
+    "icon_off": "Икона при изключено",
+    "color_entity": "Цвят според обекта",
+    "color_entity_helper": "По избор. Изберете цвят за всяко състояние на този обект (обекта на картата за оцветяване според неговото състояние).",
+    "state_colors": "Цветове по състояние"
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -621,7 +711,10 @@
     "max_below_min": "সর্বনিম্নের চেয়ে বড় হতে হবে।",
     "show_handle": "মানের চিহ্ন দেখান",
     "show_handle_helper": "Home Assistant-এর স্লাইডারের মতো ভরাট অংশের শেষে একটি দাগ।",
-    "icon_off": "বন্ধ থাকলে আইকন"
+    "icon_off": "বন্ধ থাকলে আইকন",
+    "color_entity": "এন্টিটি অনুযায়ী রং",
+    "color_entity_helper": "ঐচ্ছিক। এই এন্টিটির প্রতিটি অবস্থার জন্য একটি রং বাছুন (কার্ডের নিজের এন্টিটি দিলে তার অবস্থা অনুযায়ী রং)।",
+    "state_colors": "অবস্থা অনুযায়ী রং"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -641,7 +734,10 @@
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrijednosti",
     "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistantu.",
-    "icon_off": "Ikona kad je isključeno"
+    "icon_off": "Ikona kad je isključeno",
+    "color_entity": "Boja prema entitetu",
+    "color_entity_helper": "Opcionalno. Odaberite boju za svako stanje ovog entiteta (entitet kartice za bojenje prema njegovom stanju).",
+    "state_colors": "Boje prema stanju"
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -661,7 +757,10 @@
     "max_below_min": "Rhaid iddo fod yn fwy na'r lleiafswm.",
     "show_handle": "Dangos marc y gwerth",
     "show_handle_helper": "Llinell ar ddiwedd y llenwad, fel llithryddion Home Assistant.",
-    "icon_off": "Eicon pan mae i ffwrdd"
+    "icon_off": "Eicon pan mae i ffwrdd",
+    "color_entity": "Lliw yn ôl yr endid",
+    "color_entity_helper": "Dewisol. Dewiswch liw ar gyfer pob cyflwr o'r endid hwn (endid y cerdyn i liwio yn ôl ei gyflwr).",
+    "state_colors": "Lliwiau yn ôl cyflwr"
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -681,7 +780,10 @@
     "max_below_min": "Devas esti pli granda ol la minimumo.",
     "show_handle": "Montri markon de la valoro",
     "show_handle_helper": "Streketo ĉe la fino de la plenigo, kiel en la ŝoviloj de Home Assistant.",
-    "icon_off": "Piktogramo kiam malŝaltita"
+    "icon_off": "Piktogramo kiam malŝaltita",
+    "color_entity": "Koloro laŭ ento",
+    "color_entity_helper": "Nedeviga. Elektu koloron por ĉiu stato de ĉi tiu ento (la ento de la karto por kolorigi laŭ ĝia stato).",
+    "state_colors": "Koloroj laŭ stato"
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -701,7 +803,10 @@
     "max_below_min": "Peab olema suurem kui miinimum.",
     "show_handle": "Näita väärtuse märki",
     "show_handle_helper": "Joon täite lõpus, nagu Home Assistanti liugurites.",
-    "icon_off": "Ikoon, kui väljas"
+    "icon_off": "Ikoon, kui väljas",
+    "color_entity": "Värv olemi järgi",
+    "color_entity_helper": "Valikuline. Vali värv olemi igale olekule (kaardi enda olem, et värvida selle oleku järgi).",
+    "state_colors": "Värvid oleku järgi"
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -721,7 +826,10 @@
     "max_below_min": "باید بزرگ‌تر از حداقل باشد.",
     "show_handle": "نمایش نشانگر مقدار",
     "show_handle_helper": "یک خط در انتهای پرشدگی، مانند لغزنده‌های Home Assistant.",
-    "icon_off": "نماد هنگام خاموش بودن"
+    "icon_off": "نماد هنگام خاموش بودن",
+    "color_entity": "رنگ بر اساس موجودیت",
+    "color_entity_helper": "اختیاری. برای هر وضعیت این موجودیت رنگی انتخاب کنید (موجودیت خود کارت برای رنگ‌آمیزی بر اساس وضعیتش).",
+    "state_colors": "رنگ‌ها بر اساس وضعیت"
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -741,7 +849,10 @@
     "max_below_min": "Moat grutter wêze as it minimum.",
     "show_handle": "Weardemarkearring sjen litte",
     "show_handle_helper": "In streekje oan de ein fan de folling, lykas yn de skúfbalken fan Home Assistant.",
-    "icon_off": "Ikoan as út"
+    "icon_off": "Ikoan as út",
+    "color_entity": "Kleur neffens entiteit",
+    "color_entity_helper": "Opsjoneel. Kies in kleur foar elke status fan dizze entiteit (dy fan de kaart om op de eigen status te kleurjen).",
+    "state_colors": "Kleuren per status"
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -761,7 +872,10 @@
     "max_below_min": "Caithfidh sé a bheith níos mó ná an íosmhéid.",
     "show_handle": "Taispeáin marc an luacha",
     "show_handle_helper": "Líne ag deireadh an líonta, mar atá i sleamhnáin Home Assistant.",
-    "icon_off": "Deilbhín nuair atá sé múchta"
+    "icon_off": "Deilbhín nuair atá sé múchta",
+    "color_entity": "Dath de réir aonáin",
+    "color_entity_helper": "Roghnach. Roghnaigh dath do gach staid den aonán seo (aonán an chárta le dathú de réir a staide).",
+    "state_colors": "Dathanna de réir staide"
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -781,7 +895,10 @@
     "max_below_min": "Muess grösser als s Minimum sii.",
     "show_handle": "Wärtmarkierig aazeige",
     "show_handle_helper": "En Strich am Änd vo de Füllig, wie bi de Schieberegler vo Home Assistant.",
-    "icon_off": "Symbol, wänn uus"
+    "icon_off": "Symbol, wänn uus",
+    "color_entity": "Farb nach Entität",
+    "color_entity_helper": "Optional. Wähl e Farb für jede Zuestand vo dere Entität (die vo de Charte, zum nach ihrem Zuestand färbe).",
+    "state_colors": "Farbe nach Zuestand"
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -801,7 +918,10 @@
     "max_below_min": "חייב להיות גדול מהמינימום.",
     "show_handle": "הצגת סימון ערך",
     "show_handle_helper": "קו בסוף המילוי, כמו במחוונים של Home Assistant.",
-    "icon_off": "סמל כשכבוי"
+    "icon_off": "סמל כשכבוי",
+    "color_entity": "צבע לפי ישות",
+    "color_entity_helper": "אופציונלי. בחרו צבע לכל מצב של ישות זו (הישות של הכרטיס כדי לצבוע לפי המצב שלה).",
+    "state_colors": "צבעים לפי מצב"
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -821,7 +941,10 @@
     "max_below_min": "न्यूनतम से बड़ा होना चाहिए।",
     "show_handle": "मान का निशान दिखाएँ",
     "show_handle_helper": "Home Assistant के स्लाइडरों की तरह भराव के अंत में एक रेखा।",
-    "icon_off": "बंद होने पर आइकन"
+    "icon_off": "बंद होने पर आइकन",
+    "color_entity": "एंटिटी के अनुसार रंग",
+    "color_entity_helper": "वैकल्पिक। इस एंटिटी की हर स्थिति के लिए रंग चुनें (कार्ड की अपनी एंटिटी चुनें तो उसकी स्थिति से रंग)।",
+    "state_colors": "स्थिति के अनुसार रंग"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -841,7 +964,10 @@
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrijednosti",
     "show_handle_helper": "Crtica na kraju ispune, kao na klizačima Home Assistanta.",
-    "icon_off": "Ikona kad je isključeno"
+    "icon_off": "Ikona kad je isključeno",
+    "color_entity": "Boja prema entitetu",
+    "color_entity_helper": "Neobavezno. Odaberite boju za svako stanje ovog entiteta (entitet kartice za bojanje prema njegovom stanju).",
+    "state_colors": "Boje prema stanju"
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -861,7 +987,10 @@
     "max_below_min": "Պետք է մեծ լինի նվազագույնից։",
     "show_handle": "Ցույց տալ արժեքի նշիչը",
     "show_handle_helper": "Գիծ լցման վերջում, ինչպես Home Assistant-ի սահիչներում։",
-    "icon_off": "Պատկերակ, երբ անջատված է"
+    "icon_off": "Պատկերակ, երբ անջատված է",
+    "color_entity": "Գույնն ըստ օբյեկտի",
+    "color_entity_helper": "Ըստ ցանկության։ Ընտրեք գույն այս օբյեկտի յուրաքանչյուր վիճակի համար (քարտի օբյեկտը՝ իր վիճակով ներկելու համար)։",
+    "state_colors": "Գույներն ըստ վիճակի"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -881,7 +1010,10 @@
     "max_below_min": "Harus lebih besar dari minimum.",
     "show_handle": "Tampilkan tanda nilai",
     "show_handle_helper": "Garis di ujung isian, seperti penggeser Home Assistant.",
-    "icon_off": "Ikon saat mati"
+    "icon_off": "Ikon saat mati",
+    "color_entity": "Warna menurut entitas",
+    "color_entity_helper": "Opsional. Pilih warna untuk setiap status entitas ini (entitas kartu sendiri untuk mewarnai menurut statusnya).",
+    "state_colors": "Warna per status"
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -901,7 +1033,10 @@
     "max_below_min": "Verður að vera stærra en lágmarkið.",
     "show_handle": "Sýna gildismerki",
     "show_handle_helper": "Strik við enda fyllingarinnar, eins og í sleðum Home Assistant.",
-    "icon_off": "Tákn þegar slökkt"
+    "icon_off": "Tákn þegar slökkt",
+    "color_entity": "Litur eftir einingu",
+    "color_entity_helper": "Valfrjálst. Veldu lit fyrir hverja stöðu einingarinnar (einingu spjaldsins til að lita eftir stöðu hennar).",
+    "state_colors": "Litir eftir stöðu"
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -921,7 +1056,10 @@
     "max_below_min": "უნდა იყოს მინიმუმზე მეტი.",
     "show_handle": "მნიშვნელობის ნიშნის ჩვენება",
     "show_handle_helper": "ხაზი შევსების ბოლოს, როგორც Home Assistant-ის სლაიდერებში.",
-    "icon_off": "ხატულა, როცა გამორთულია"
+    "icon_off": "ხატულა, როცა გამორთულია",
+    "color_entity": "ფერი ობიექტის მიხედვით",
+    "color_entity_helper": "არასავალდებულო. აირჩიეთ ფერი ამ ობიექტის თითოეული მდგომარეობისთვის (ბარათის ობიექტი — მისი მდგომარეობით შესაღებად).",
+    "state_colors": "ფერები მდგომარეობის მიხედვით"
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -941,7 +1079,10 @@
     "max_below_min": "Muss méi grouss wéi de Minimum sinn.",
     "show_handle": "Wäertmarkéierung weisen",
     "show_handle_helper": "E Strech um Enn vun der Füllung, wéi bei de Schiebereegler vun Home Assistant.",
-    "icon_off": "Symbol, wann aus"
+    "icon_off": "Symbol, wann aus",
+    "color_entity": "Faarf no Entitéit",
+    "color_entity_helper": "Optional. Wielt eng Faarf fir all Zoustand vun dëser Entitéit (déi vun der Kaart, fir no hirem Zoustand ze fierwen).",
+    "state_colors": "Faarwen no Zoustand"
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -961,7 +1102,10 @@
     "max_below_min": "Turi būti didesnis už minimumą.",
     "show_handle": "Rodyti reikšmės žymą",
     "show_handle_helper": "Brūkšnys užpildo gale, kaip Home Assistant slankikliuose.",
-    "icon_off": "Piktograma, kai išjungta"
+    "icon_off": "Piktograma, kai išjungta",
+    "color_entity": "Spalva pagal objektą",
+    "color_entity_helper": "Neprivaloma. Pasirinkite spalvą kiekvienai šio objekto būsenai (kortelės objektą – spalvinti pagal jo būseną).",
+    "state_colors": "Spalvos pagal būseną"
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -981,7 +1125,10 @@
     "max_below_min": "Jābūt lielākam par minimumu.",
     "show_handle": "Rādīt vērtības atzīmi",
     "show_handle_helper": "Svītra aizpildījuma beigās, kā Home Assistant slīdņos.",
-    "icon_off": "Ikona, kad izslēgts"
+    "icon_off": "Ikona, kad izslēgts",
+    "color_entity": "Krāsa pēc vienības",
+    "color_entity_helper": "Pēc izvēles. Izvēlieties krāsu katram šīs vienības stāvoklim (kartītes vienību, lai krāsotu pēc tās stāvokļa).",
+    "state_colors": "Krāsas pēc stāvokļa"
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -1001,7 +1148,10 @@
     "max_below_min": "Мора да биде поголемо од минимумот.",
     "show_handle": "Прикажи ознака на вредноста",
     "show_handle_helper": "Цртичка на крајот од полнењето, како кај лизгачите на Home Assistant.",
-    "icon_off": "Икона кога е исклучено"
+    "icon_off": "Икона кога е исклучено",
+    "color_entity": "Боја според ентитетот",
+    "color_entity_helper": "Опционално. Изберете боја за секоја состојба на овој ентитет (ентитетот на картичката за боење според неговата состојба).",
+    "state_colors": "Бои според состојба"
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -1021,7 +1171,10 @@
     "max_below_min": "ഏറ്റവും കുറഞ്ഞതിനേക്കാൾ വലുതായിരിക്കണം.",
     "show_handle": "മൂല്യത്തിന്റെ അടയാളം കാണിക്കുക",
     "show_handle_helper": "Home Assistant സ്ലൈഡറുകളിലേതുപോലെ നിറത്തിന്റെ അറ്റത്ത് ഒരു വര.",
-    "icon_off": "ഓഫായിരിക്കുമ്പോഴുള്ള ഐക്കൺ"
+    "icon_off": "ഓഫായിരിക്കുമ്പോഴുള്ള ഐക്കൺ",
+    "color_entity": "എന്റിറ്റി അനുസരിച്ച് നിറം",
+    "color_entity_helper": "ഐച്ഛികം. ഈ എന്റിറ്റിയുടെ ഓരോ നിലയ്ക്കും നിറം തിരഞ്ഞെടുക്കുക (കാർഡിന്റെ സ്വന്തം എന്റിറ്റി അതിന്റെ നിലയനുസരിച്ച് നിറം നൽകാൻ).",
+    "state_colors": "നില അനുസരിച്ചുള്ള നിറങ്ങൾ"
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -1041,7 +1194,10 @@
     "max_below_min": "Mesti lebih besar daripada minimum.",
     "show_handle": "Tunjukkan tanda nilai",
     "show_handle_helper": "Garisan di hujung isian, seperti peleret Home Assistant.",
-    "icon_off": "Ikon apabila mati"
+    "icon_off": "Ikon apabila mati",
+    "color_entity": "Warna mengikut entiti",
+    "color_entity_helper": "Pilihan. Pilih warna untuk setiap keadaan entiti ini (entiti kad sendiri untuk mewarna mengikut keadaannya).",
+    "state_colors": "Warna mengikut keadaan"
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -1061,7 +1217,10 @@
     "max_below_min": "Må vere større enn minimum.",
     "show_handle": "Vis verdimarkering",
     "show_handle_helper": "Ein strek på slutten av fyllet, som i glidebrytarane til Home Assistant.",
-    "icon_off": "Ikon når av"
+    "icon_off": "Ikon når av",
+    "color_entity": "Farge etter entitet",
+    "color_entity_helper": "Valfritt. Vel ein farge for kvar tilstand av entiteten (kortet sin eigen for å farge etter tilstanden).",
+    "state_colors": "Fargar per tilstand"
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -1081,7 +1240,10 @@
     "max_below_min": "Deve ser maior que o mínimo.",
     "show_handle": "Mostrar marca do valor",
     "show_handle_helper": "Um traço no fim do preenchimento, como nos controles deslizantes do Home Assistant.",
-    "icon_off": "Ícone quando desligado"
+    "icon_off": "Ícone quando desligado",
+    "color_entity": "Cor conforme a entidade",
+    "color_entity_helper": "Opcional. Escolha uma cor para cada estado desta entidade (a do cartão para colorir pelo estado dela).",
+    "state_colors": "Cores por estado"
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -1101,7 +1263,10 @@
     "max_below_min": "Mora biti večje od minimuma.",
     "show_handle": "Prikaži oznako vrednosti",
     "show_handle_helper": "Črtica na koncu polnila, kot pri drsnikih Home Assistanta.",
-    "icon_off": "Ikona, ko je izklopljeno"
+    "icon_off": "Ikona, ko je izklopljeno",
+    "color_entity": "Barva glede na entiteto",
+    "color_entity_helper": "Izbirno. Izberite barvo za vsako stanje te entitete (entiteto kartice za barvanje po njenem stanju).",
+    "state_colors": "Barve po stanju"
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -1121,7 +1286,10 @@
     "max_below_min": "Duhet të jetë më i madh se minimumi.",
     "show_handle": "Shfaq shenjën e vlerës",
     "show_handle_helper": "Një vijë në fund të mbushjes, si te rrëshqitësit e Home Assistant.",
-    "icon_off": "Ikona kur është i fikur"
+    "icon_off": "Ikona kur është i fikur",
+    "color_entity": "Ngjyra sipas entitetit",
+    "color_entity_helper": "Opsionale. Zgjidhni një ngjyrë për çdo gjendje të këtij entiteti (atë të kartës për ngjyrosje sipas gjendjes së tij).",
+    "state_colors": "Ngjyrat sipas gjendjes"
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -1141,7 +1309,10 @@
     "max_below_min": "Мора бити веће од минимума.",
     "show_handle": "Прикажи ознаку вредности",
     "show_handle_helper": "Цртица на крају испуне, као код клизача у Home Assistant-у.",
-    "icon_off": "Икона кад је искључено"
+    "icon_off": "Икона кад је искључено",
+    "color_entity": "Боја према ентитету",
+    "color_entity_helper": "Опционо. Изаберите боју за свако стање овог ентитета (ентитет картице за бојење према његовом стању).",
+    "state_colors": "Боје према стању"
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -1161,7 +1332,10 @@
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrednosti",
     "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistant-u.",
-    "icon_off": "Ikona kad je isključeno"
+    "icon_off": "Ikona kad je isključeno",
+    "color_entity": "Boja prema entitetu",
+    "color_entity_helper": "Opciono. Izaberite boju za svako stanje ovog entiteta (entitet kartice za bojenje prema njegovom stanju).",
+    "state_colors": "Boje prema stanju"
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -1181,7 +1355,10 @@
     "max_below_min": "குறைந்தபட்சத்தை விட அதிகமாக இருக்க வேண்டும்.",
     "show_handle": "மதிப்புக் குறியைக் காட்டு",
     "show_handle_helper": "Home Assistant ஸ்லைடர்களைப் போல நிரப்பின் முடிவில் ஒரு கோடு.",
-    "icon_off": "அணைந்திருக்கும்போது ஐகான்"
+    "icon_off": "அணைந்திருக்கும்போது ஐகான்",
+    "color_entity": "உருப்படியின்படி நிறம்",
+    "color_entity_helper": "விருப்பத்தேர்வு. இந்த உருப்படியின் ஒவ்வொரு நிலைக்கும் நிறத்தைத் தேர்ந்தெடுக்கவும் (அதன் நிலைப்படி நிறம் பெற அட்டையின் சொந்த உருப்படி).",
+    "state_colors": "நிலைப்படி நிறங்கள்"
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -1201,7 +1378,10 @@
     "max_below_min": "కనిష్ఠం కంటే ఎక్కువగా ఉండాలి.",
     "show_handle": "విలువ గుర్తును చూపించు",
     "show_handle_helper": "Home Assistant స్లైడర్‌ల మాదిరిగా నింపు చివర ఒక గీత.",
-    "icon_off": "ఆఫ్‌లో ఉన్నప్పుడు ఐకాన్"
+    "icon_off": "ఆఫ్‌లో ఉన్నప్పుడు ఐకాన్",
+    "color_entity": "ఎంటిటీ ప్రకారం రంగు",
+    "color_entity_helper": "ఐచ్ఛికం. ఈ ఎంటిటీ ప్రతి స్థితికి ఒక రంగు ఎంచుకోండి (దాని స్థితి ప్రకారం రంగు కోసం కార్డ్ స్వంత ఎంటిటీ).",
+    "state_colors": "స్థితి ప్రకారం రంగులు"
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -1221,7 +1401,10 @@
     "max_below_min": "ต้องมากกว่าค่าต่ำสุด",
     "show_handle": "แสดงเครื่องหมายค่า",
     "show_handle_helper": "เส้นที่ปลายส่วนที่เติม เหมือนแถบเลื่อนของ Home Assistant",
-    "icon_off": "ไอคอนเมื่อปิด"
+    "icon_off": "ไอคอนเมื่อปิด",
+    "color_entity": "สีตามเอนทิตี",
+    "color_entity_helper": "ไม่บังคับ เลือกสีสำหรับแต่ละสถานะของเอนทิตีนี้ (เลือกเอนทิตีของการ์ดเองเพื่อให้สีตามสถานะของมัน)",
+    "state_colors": "สีตามสถานะ"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -1241,7 +1424,10 @@
     "max_below_min": "کم از کم سے زیادہ ہونا چاہیے۔",
     "show_handle": "قدر کا نشان دکھائیں",
     "show_handle_helper": "Home Assistant کے سلائیڈرز کی طرح بھراؤ کے آخر میں ایک لکیر۔",
-    "icon_off": "بند ہونے پر آئیکن"
+    "icon_off": "بند ہونے پر آئیکن",
+    "color_entity": "اینٹیٹی کے مطابق رنگ",
+    "color_entity_helper": "اختیاری۔ اس اینٹیٹی کی ہر حالت کے لیے رنگ چنیں (کارڈ کی اپنی اینٹیٹی اس کی حالت کے مطابق رنگ کے لیے)۔",
+    "state_colors": "حالت کے مطابق رنگ"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1261,6 +1447,9 @@
     "max_below_min": "Phải lớn hơn giá trị tối thiểu.",
     "show_handle": "Hiện dấu giá trị",
     "show_handle_helper": "Một vạch ở cuối phần tô, giống thanh trượt của Home Assistant.",
-    "icon_off": "Biểu tượng khi tắt"
+    "icon_off": "Biểu tượng khi tắt",
+    "color_entity": "Màu theo thực thể",
+    "color_entity_helper": "Tùy chọn. Chọn màu cho từng trạng thái của thực thể này (chọn thực thể của thẻ để tô theo trạng thái của nó).",
+    "state_colors": "Màu theo trạng thái"
   }
 }

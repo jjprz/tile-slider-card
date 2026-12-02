@@ -1,6 +1,6 @@
 import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
 import { tileBadge } from './badges';
-import { slidingColor, stateActive, tileColor } from './colors';
+import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
 import { languageOf, t } from './i18n';
@@ -102,6 +102,7 @@ export class TileSliderCard extends HTMLElement {
       !previous ||
       entity !== this._lastEntity ||
       (!!this._config?.slider?.entity && hass.states[this._config.slider.entity] !== previous?.states[this._config.slider.entity]) ||
+      (!!this._config?.color_entity && hass.states[this._config.color_entity] !== previous?.states[this._config.color_entity]) ||
       languageOf(hass) !== this._lastLanguage ||
       previous.entities !== hass.entities ||
       previous.devices !== hass.devices ||
@@ -269,7 +270,9 @@ export class TileSliderCard extends HTMLElement {
     for (const [cls, on] of Object.entries(classes)) {
       if (el.card.classList.contains(cls) !== on) el.card.classList.toggle(cls, on);
     }
-    setStyle(el.card, '--tile-color', tileColor(entity, config.color) || '');
+    // A color per state of another entity (state_colors) wins while the card's entity is on.
+    const mapped = stateActive(entity) ? stateMappedColor(entity, config, hass.states) : undefined;
+    setStyle(el.card, '--tile-color', mapped || tileColor(entity, config.color) || '');
 
     setProp(el.icon, 'interactive', iconInteractive);
     setAttr(el.icon, 'interactive', iconInteractive ? '' : null);
@@ -386,7 +389,7 @@ export class TileSliderCard extends HTMLElement {
     if (el.card.classList.contains('sliding') !== (this._drag !== undefined)) el.card.classList.toggle('sliding', this._drag !== undefined);
     // While changing (and until the device answers), the slider already has the "on" color.
     if (el.card.classList.contains('editing') !== editing) el.card.classList.toggle('editing', editing);
-    setStyle(el.card, '--tile-slider-color', editing ? slidingColor(entity, this._config?.color) || '' : '');
+    setStyle(el.card, '--tile-slider-color', editing ? stateMappedColor(entity, this._config, this._hass?.states) || slidingColor(entity, this._config?.color) || '' : '');
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
     setStyle(el.card, '--tile-slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
     setStyle(el.card, '--tile-slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));

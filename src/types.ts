@@ -65,6 +65,10 @@ export type TileSliderCardConfig = {
   /** Icon while the entity is off (closed, idle…). */
   icon_off?: string;
   color?: string;
+  /** Entity whose state picks the color from state_colors (the card's entity if not set). */
+  color_entity?: string;
+  /** Color for each state of color_entity, e.g. { heating: 'red', keeping_warm: 'cyan' }. */
+  state_colors?: Record<string, string>;
   show_entity_picture?: boolean;
   hide_state?: boolean;
   hide_state_when_off?: boolean;

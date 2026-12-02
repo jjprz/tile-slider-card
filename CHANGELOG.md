@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- New options **Color by entity** (`color_entity`) and **Colors by state** (`state_colors`): a color for each state of another entity (or of the card's own entity), e.g. a water heater red while its status sensor says heating. One color picker per state in the editor, with Home Assistant's names for the states.
+
 ## 1.8.0
 
 - **Hide state** now hides the whole state line, as in the built-in tile card (before, attributes in `state_content` were still shown). To show only attributes, choose them in `state_content` without the state. As in the tile card editor, State content is not offered while the state is hidden.

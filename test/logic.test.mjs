@@ -280,3 +280,22 @@ test('editor: hide state removes the state content, as in the built-in tile card
   const config = { type: 'x', entity: 'water_heater.termo', hide_state: true, state_content: ['current_temperature'] };
   assert.deepEqual(m.configFromEditorData(m.editorData(config, termo), termo), { type: 'x', entity: 'water_heater.termo', hide_state: true });
 });
+
+test('colors by the state of another entity', () => {
+  const termo = e('water_heater.termo', 'performance', {});
+  const states = { 'sensor.termo_estado': e('sensor.termo_estado', 'heating', { options: ['heating', 'standby'] }) };
+  const config = { color_entity: 'sensor.termo_estado', state_colors: { heating: 'red', standby: '#00ffff' } };
+  assert.equal(m.stateMappedColor(termo, config, states), 'var(--red-color)');
+  states['sensor.termo_estado'] = e('sensor.termo_estado', 'standby');
+  assert.equal(m.stateMappedColor(termo, config, states), '#00ffff');
+  states['sensor.termo_estado'] = e('sensor.termo_estado', 'reserve_only');
+  assert.equal(m.stateMappedColor(termo, config, states), undefined);
+  // Without color_entity, the card's own state picks the color.
+  assert.equal(m.stateMappedColor(e('light.a', 'on'), { state_colors: { on: 'green' } }, {}), 'var(--green-color)');
+  // Editor: one field per state, saved as state_colors.
+  const data = m.editorData({ type: 'x', entity: 'water_heater.termo', ...config }, termo);
+  assert.equal(data.state_color__heating, 'red');
+  const saved = m.configFromEditorData({ ...data, state_color__heating: 'orange', state_color__standby: '' }, termo);
+  assert.deepEqual(saved.state_colors, { heating: 'orange' });
+  assert.equal(m.configFromEditorData({ ...data, color_entity: undefined }, termo).state_colors, undefined);
+});
