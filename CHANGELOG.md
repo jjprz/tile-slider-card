@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- New option **Icon when off** (`icon_off`): another icon while the entity is off, e.g. `mdi:hvac-off` for an air conditioner.
+- Fix: the editor showed a console error when it opened (Home Assistant's form rendered before having its fields).
+
 ## 1.6.4
 
 - Smaller file (144 → 117 KB): texts in other scripts are stored as UTF-8 instead of `\u` escapes.

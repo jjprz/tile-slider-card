@@ -85,7 +85,7 @@ export function configFromEditorData(
   }
   if (config.hide_state) delete config.hide_state_when_off;
   if (!stateContentHasTimestamp(entity, config.state_content)) delete config.time_format;
-  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off'] as const) {
+  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off', 'icon_off'] as const) {
     if (!config[key]) delete config[key];
   }
   for (const key of OPTIONAL_ACTION_KEYS) {

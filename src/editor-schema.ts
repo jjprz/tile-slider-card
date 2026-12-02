@@ -89,6 +89,7 @@ export function editorSchema(
           type: 'grid',
           schema: [
             { name: 'icon', selector: { icon: {} }, context: { icon_entity: 'entity' } },
+            { name: 'icon_off', label_key: 'icon_off', selector: { icon: {} } },
             { name: 'color', selector: { ui_color: { default_color: 'state', include_state: true } } },
             { name: 'show_entity_picture', selector: { boolean: {} } },
             { name: 'hide_state', selector: { boolean: {} } },

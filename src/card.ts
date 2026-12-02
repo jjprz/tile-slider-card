@@ -280,7 +280,7 @@ export class TileSliderCard extends HTMLElement {
     if (el.stateIcon) {
       setProp(el.stateIcon, 'hass', hass);
       setProp(el.stateIcon, 'stateObj', entity);
-      setProp(el.stateIcon, 'icon', config.icon);
+      setProp(el.stateIcon, 'icon', !stateActive(entity) && config.icon_off ? config.icon_off : config.icon);
     }
     this.updateBadge(el.icon, entity);
 

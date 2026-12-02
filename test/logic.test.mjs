@@ -267,3 +267,10 @@ test('sliding an entity that is off already uses its "on" color', () => {
   assert.equal(m.slidingColor(e('light.a', 'off'), 'green'), 'var(--green-color)');
   assert.equal(m.slidingColor(e('light.a', 'on', { rgb_color: [255, 0, 0] })).startsWith('rgb('), true);
 });
+
+test('editor: icon when off is kept, and removed when empty', () => {
+  const ac = e('climate.a', 'off', { temperature: 22, min_temp: 16, max_temp: 30, supported_features: 1 });
+  const config = { type: 'x', entity: 'climate.a', icon_off: 'mdi:hvac-off' };
+  assert.deepEqual(m.configFromEditorData(m.editorData(config, ac), ac), config);
+  assert.equal(m.configFromEditorData({ ...m.editorData(config, ac), icon_off: '' }, ac).icon_off, undefined);
+});

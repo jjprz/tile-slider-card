@@ -20,7 +20,8 @@
     "value_entity_helper": "Optional. Takes the value from another entity, e.g. the power sensor of a plug. The card still shows the state of its own entity.",
     "max_below_min": "Must be greater than the minimum.",
     "show_handle": "Show value mark",
-    "show_handle_helper": "A line at the end of the fill, like Home Assistant's sliders."
+    "show_handle_helper": "A line at the end of the fill, like Home Assistant's sliders.",
+    "icon_off": "Icon when off"
   },
   "es": {
     "service": "Acción personalizada",
@@ -39,7 +40,8 @@
     "mode_hidden": "Oculto",
     "max_below_min": "Debe ser mayor que el mínimo.",
     "show_handle": "Mostrar marca del valor",
-    "show_handle_helper": "Una rayita al final del relleno, como en las barras de Home Assistant."
+    "show_handle_helper": "Una rayita al final del relleno, como en las barras de Home Assistant.",
+    "icon_off": "Icono si está apagado"
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -58,7 +60,8 @@
     "mode_hidden": "Amagat",
     "max_below_min": "Ha de ser més gran que el mínim.",
     "show_handle": "Mostra la marca del valor",
-    "show_handle_helper": "Una ratlleta al final del farcit, com a les barres de Home Assistant."
+    "show_handle_helper": "Una ratlleta al final del farcit, com a les barres de Home Assistant.",
+    "icon_off": "Icona si està apagat"
   },
   "fr": {
     "service": "Action personnalisée",
@@ -77,7 +80,8 @@
     "mode_hidden": "Masqué",
     "max_below_min": "Doit être supérieur au minimum.",
     "show_handle": "Afficher le repère de la valeur",
-    "show_handle_helper": "Un trait à la fin du remplissage, comme dans les curseurs de Home Assistant."
+    "show_handle_helper": "Un trait à la fin du remplissage, comme dans les curseurs de Home Assistant.",
+    "icon_off": "Icône si éteint"
   },
   "de": {
     "service": "Eigene Aktion",
@@ -96,7 +100,8 @@
     "mode_hidden": "Ausgeblendet",
     "max_below_min": "Muss größer als das Minimum sein.",
     "show_handle": "Wertmarkierung anzeigen",
-    "show_handle_helper": "Ein Strich am Ende der Füllung, wie bei den Schiebereglern von Home Assistant."
+    "show_handle_helper": "Ein Strich am Ende der Füllung, wie bei den Schiebereglern von Home Assistant.",
+    "icon_off": "Symbol, wenn aus"
   },
   "it": {
     "service": "Azione personalizzata",
@@ -115,7 +120,8 @@
     "mode_hidden": "Nascosto",
     "max_below_min": "Deve essere maggiore del minimo.",
     "show_handle": "Mostra il segno del valore",
-    "show_handle_helper": "Una lineetta alla fine del riempimento, come nei cursori di Home Assistant."
+    "show_handle_helper": "Una lineetta alla fine del riempimento, come nei cursori di Home Assistant.",
+    "icon_off": "Icona se spento"
   },
   "pt": {
     "service": "Ação personalizada",
@@ -134,7 +140,8 @@
     "mode_hidden": "Oculto",
     "max_below_min": "Tem de ser maior do que o mínimo.",
     "show_handle": "Mostrar marca do valor",
-    "show_handle_helper": "Um traço no fim do preenchimento, como nos controlos deslizantes do Home Assistant."
+    "show_handle_helper": "Um traço no fim do preenchimento, como nos controlos deslizantes do Home Assistant.",
+    "icon_off": "Ícone se desligado"
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -153,7 +160,8 @@
     "mode_hidden": "Verborgen",
     "max_below_min": "Moet groter zijn dan het minimum.",
     "show_handle": "Waardemarkering tonen",
-    "show_handle_helper": "Een streepje aan het einde van de vulling, zoals in de schuifregelaars van Home Assistant."
+    "show_handle_helper": "Een streepje aan het einde van de vulling, zoals in de schuifregelaars van Home Assistant.",
+    "icon_off": "Pictogram als uit"
   },
   "pl": {
     "service": "Własna akcja",
@@ -172,7 +180,8 @@
     "mode_hidden": "Ukryty",
     "max_below_min": "Musi być większe niż minimum.",
     "show_handle": "Pokaż znacznik wartości",
-    "show_handle_helper": "Kreska na końcu wypełnienia, jak w suwakach Home Assistant."
+    "show_handle_helper": "Kreska na końcu wypełnienia, jak w suwakach Home Assistant.",
+    "icon_off": "Ikona, gdy wyłączone"
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -191,7 +200,8 @@
     "mode_hidden": "Dold",
     "max_below_min": "Måste vara större än minimum.",
     "show_handle": "Visa värdemarkering",
-    "show_handle_helper": "Ett streck i slutet av fyllningen, som i Home Assistants reglage."
+    "show_handle_helper": "Ett streck i slutet av fyllningen, som i Home Assistants reglage.",
+    "icon_off": "Ikon när av"
   },
   "da": {
     "service": "Egen handling",
@@ -210,7 +220,8 @@
     "mode_hidden": "Skjult",
     "max_below_min": "Skal være større end minimum.",
     "show_handle": "Vis værdimarkering",
-    "show_handle_helper": "En streg for enden af udfyldningen, som i Home Assistants skydere."
+    "show_handle_helper": "En streg for enden af udfyldningen, som i Home Assistants skydere.",
+    "icon_off": "Ikon når slukket"
   },
   "nb": {
     "service": "Egen handling",
@@ -229,7 +240,8 @@
     "mode_hidden": "Skjult",
     "max_below_min": "Må være større enn minimum.",
     "show_handle": "Vis verdimarkering",
-    "show_handle_helper": "En strek på slutten av fyllet, som i Home Assistants glidebrytere."
+    "show_handle_helper": "En strek på slutten av fyllet, som i Home Assistants glidebrytere.",
+    "icon_off": "Ikon når av"
   },
   "fi": {
     "service": "Oma toiminto",
@@ -248,7 +260,8 @@
     "mode_hidden": "Piilotettu",
     "max_below_min": "On oltava suurempi kuin minimi.",
     "show_handle": "Näytä arvon merkki",
-    "show_handle_helper": "Viiva täytön lopussa, kuten Home Assistantin liukusäätimissä."
+    "show_handle_helper": "Viiva täytön lopussa, kuten Home Assistantin liukusäätimissä.",
+    "icon_off": "Kuvake, kun pois päältä"
   },
   "cs": {
     "service": "Vlastní akce",
@@ -267,7 +280,8 @@
     "mode_hidden": "Skrytý",
     "max_below_min": "Musí být větší než minimum.",
     "show_handle": "Zobrazit značku hodnoty",
-    "show_handle_helper": "Čárka na konci výplně, jako u posuvníků Home Assistant."
+    "show_handle_helper": "Čárka na konci výplně, jako u posuvníků Home Assistant.",
+    "icon_off": "Ikona, když je vypnuto"
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -286,7 +300,8 @@
     "mode_hidden": "Skrytý",
     "max_below_min": "Musí byť väčšie ako minimum.",
     "show_handle": "Zobraziť značku hodnoty",
-    "show_handle_helper": "Čiarka na konci výplne, ako pri posúvačoch Home Assistant."
+    "show_handle_helper": "Čiarka na konci výplne, ako pri posúvačoch Home Assistant.",
+    "icon_off": "Ikona, keď je vypnuté"
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -305,7 +320,8 @@
     "mode_hidden": "Rejtett",
     "max_below_min": "Nagyobbnak kell lennie a minimumnál.",
     "show_handle": "Értékjelölő megjelenítése",
-    "show_handle_helper": "Egy vonal a kitöltés végén, mint a Home Assistant csúszkáin."
+    "show_handle_helper": "Egy vonal a kitöltés végén, mint a Home Assistant csúszkáin.",
+    "icon_off": "Ikon kikapcsolt állapotban"
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -324,7 +340,8 @@
     "mode_hidden": "Ascuns",
     "max_below_min": "Trebuie să fie mai mare decât minimul.",
     "show_handle": "Afișează marcajul valorii",
-    "show_handle_helper": "O liniuță la capătul umplerii, ca la glisoarele Home Assistant."
+    "show_handle_helper": "O liniuță la capătul umplerii, ca la glisoarele Home Assistant.",
+    "icon_off": "Pictogramă când e oprit"
   },
   "ru": {
     "service": "Своё действие",
@@ -343,7 +360,8 @@
     "mode_hidden": "Скрыт",
     "max_below_min": "Должно быть больше минимума.",
     "show_handle": "Показывать отметку значения",
-    "show_handle_helper": "Чёрточка в конце заливки, как у ползунков Home Assistant."
+    "show_handle_helper": "Чёрточка в конце заливки, как у ползунков Home Assistant.",
+    "icon_off": "Значок, когда выключено"
   },
   "uk": {
     "service": "Власна дія",
@@ -362,7 +380,8 @@
     "mode_hidden": "Прихований",
     "max_below_min": "Має бути більше за мінімум.",
     "show_handle": "Показувати позначку значення",
-    "show_handle_helper": "Риска в кінці заливки, як у повзунках Home Assistant."
+    "show_handle_helper": "Риска в кінці заливки, як у повзунках Home Assistant.",
+    "icon_off": "Значок, коли вимкнено"
   },
   "tr": {
     "service": "Özel eylem",
@@ -381,7 +400,8 @@
     "mode_hidden": "Gizli",
     "max_below_min": "Minimumdan büyük olmalıdır.",
     "show_handle": "Değer işaretini göster",
-    "show_handle_helper": "Home Assistant kaydırıcılarındaki gibi dolgunun sonunda bir çizgi."
+    "show_handle_helper": "Home Assistant kaydırıcılarındaki gibi dolgunun sonunda bir çizgi.",
+    "icon_off": "Kapalıyken simge"
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -400,7 +420,8 @@
     "mode_hidden": "Κρυφό",
     "max_below_min": "Πρέπει να είναι μεγαλύτερο από το ελάχιστο.",
     "show_handle": "Εμφάνιση σήματος τιμής",
-    "show_handle_helper": "Μια γραμμή στο τέλος του γεμίσματος, όπως στα ρυθμιστικά του Home Assistant."
+    "show_handle_helper": "Μια γραμμή στο τέλος του γεμίσματος, όπως στα ρυθμιστικά του Home Assistant.",
+    "icon_off": "Εικονίδιο όταν είναι απενεργοποιημένο"
   },
   "ja": {
     "service": "カスタムアクション",
@@ -419,7 +440,8 @@
     "mode_hidden": "非表示",
     "max_below_min": "最小値より大きくしてください。",
     "show_handle": "値のマークを表示",
-    "show_handle_helper": "Home Assistant のスライダーのように、塗りの端に線を表示します。"
+    "show_handle_helper": "Home Assistant のスライダーのように、塗りの端に線を表示します。",
+    "icon_off": "オフのときのアイコン"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -438,7 +460,8 @@
     "mode_hidden": "숨김",
     "max_below_min": "최솟값보다 커야 합니다.",
     "show_handle": "값 표시선 보기",
-    "show_handle_helper": "Home Assistant 슬라이더처럼 채우기 끝에 선을 표시합니다."
+    "show_handle_helper": "Home Assistant 슬라이더처럼 채우기 끝에 선을 표시합니다.",
+    "icon_off": "꺼져 있을 때 아이콘"
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -457,7 +480,8 @@
     "mode_hidden": "隐藏",
     "max_below_min": "必须大于最小值。",
     "show_handle": "显示数值标记",
-    "show_handle_helper": "在填充末端显示一条短线，与 Home Assistant 的滑块相同。"
+    "show_handle_helper": "在填充末端显示一条短线，与 Home Assistant 的滑块相同。",
+    "icon_off": "关闭时的图标"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -476,7 +500,8 @@
     "mode_hidden": "隱藏",
     "max_below_min": "必須大於最小值。",
     "show_handle": "顯示數值標記",
-    "show_handle_helper": "在填充末端顯示一條短線，與 Home Assistant 的滑桿相同。"
+    "show_handle_helper": "在填充末端顯示一條短線，與 Home Assistant 的滑桿相同。",
+    "icon_off": "關閉時的圖示"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -495,7 +520,8 @@
     "mode_hidden": "Oculto",
     "max_below_min": "Debe ser maior que o mínimo.",
     "show_handle": "Mostrar marca do valor",
-    "show_handle_helper": "Unha raiña ao final do recheo, como nas barras de Home Assistant."
+    "show_handle_helper": "Unha raiña ao final do recheo, como nas barras de Home Assistant.",
+    "icon_off": "Icona se está apagado"
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -514,7 +540,8 @@
     "mode_hidden": "Ezkutatuta",
     "max_below_min": "Minimoa baino handiagoa izan behar du.",
     "show_handle": "Erakutsi balioaren marka",
-    "show_handle_helper": "Marra bat betegarriaren amaieran, Home Assistant-en graduatzaileetan bezala."
+    "show_handle_helper": "Marra bat betegarriaren amaieran, Home Assistant-en graduatzaileetan bezala.",
+    "icon_off": "Ikonoa itzalita dagoenean"
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -533,7 +560,8 @@
     "mode_hidden": "Versteek",
     "max_below_min": "Moet groter as die minimum wees.",
     "show_handle": "Wys waardemerk",
-    "show_handle_helper": "'n Streep aan die einde van die vulling, soos in Home Assistant se skuifbalke."
+    "show_handle_helper": "'n Streep aan die einde van die vulling, soos in Home Assistant se skuifbalke.",
+    "icon_off": "Ikoon as af"
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -552,7 +580,8 @@
     "mode_hidden": "مخفي",
     "max_below_min": "يجب أن يكون أكبر من الحد الأدنى.",
     "show_handle": "إظهار علامة القيمة",
-    "show_handle_helper": "خط في نهاية التعبئة، كما في أشرطة التمرير في Home Assistant."
+    "show_handle_helper": "خط في نهاية التعبئة، كما في أشرطة التمرير في Home Assistant.",
+    "icon_off": "الأيقونة عند الإيقاف"
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -571,7 +600,8 @@
     "mode_hidden": "Скрит",
     "max_below_min": "Трябва да е по-голямо от минимума.",
     "show_handle": "Показване на маркер на стойността",
-    "show_handle_helper": "Черта в края на запълването, както при плъзгачите на Home Assistant."
+    "show_handle_helper": "Черта в края на запълването, както при плъзгачите на Home Assistant.",
+    "icon_off": "Икона при изключено"
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -590,7 +620,8 @@
     "mode_hidden": "লুকানো",
     "max_below_min": "সর্বনিম্নের চেয়ে বড় হতে হবে।",
     "show_handle": "মানের চিহ্ন দেখান",
-    "show_handle_helper": "Home Assistant-এর স্লাইডারের মতো ভরাট অংশের শেষে একটি দাগ।"
+    "show_handle_helper": "Home Assistant-এর স্লাইডারের মতো ভরাট অংশের শেষে একটি দাগ।",
+    "icon_off": "বন্ধ থাকলে আইকন"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -609,7 +640,8 @@
     "mode_hidden": "Skriveno",
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrijednosti",
-    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistantu."
+    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistantu.",
+    "icon_off": "Ikona kad je isključeno"
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -628,7 +660,8 @@
     "mode_hidden": "Cudd",
     "max_below_min": "Rhaid iddo fod yn fwy na'r lleiafswm.",
     "show_handle": "Dangos marc y gwerth",
-    "show_handle_helper": "Llinell ar ddiwedd y llenwad, fel llithryddion Home Assistant."
+    "show_handle_helper": "Llinell ar ddiwedd y llenwad, fel llithryddion Home Assistant.",
+    "icon_off": "Eicon pan mae i ffwrdd"
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -647,7 +680,8 @@
     "mode_hidden": "Kaŝita",
     "max_below_min": "Devas esti pli granda ol la minimumo.",
     "show_handle": "Montri markon de la valoro",
-    "show_handle_helper": "Streketo ĉe la fino de la plenigo, kiel en la ŝoviloj de Home Assistant."
+    "show_handle_helper": "Streketo ĉe la fino de la plenigo, kiel en la ŝoviloj de Home Assistant.",
+    "icon_off": "Piktogramo kiam malŝaltita"
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -666,7 +700,8 @@
     "mode_hidden": "Peidetud",
     "max_below_min": "Peab olema suurem kui miinimum.",
     "show_handle": "Näita väärtuse märki",
-    "show_handle_helper": "Joon täite lõpus, nagu Home Assistanti liugurites."
+    "show_handle_helper": "Joon täite lõpus, nagu Home Assistanti liugurites.",
+    "icon_off": "Ikoon, kui väljas"
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -685,7 +720,8 @@
     "mode_hidden": "پنهان",
     "max_below_min": "باید بزرگ‌تر از حداقل باشد.",
     "show_handle": "نمایش نشانگر مقدار",
-    "show_handle_helper": "یک خط در انتهای پرشدگی، مانند لغزنده‌های Home Assistant."
+    "show_handle_helper": "یک خط در انتهای پرشدگی، مانند لغزنده‌های Home Assistant.",
+    "icon_off": "نماد هنگام خاموش بودن"
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -704,7 +740,8 @@
     "mode_hidden": "Ferburgen",
     "max_below_min": "Moat grutter wêze as it minimum.",
     "show_handle": "Weardemarkearring sjen litte",
-    "show_handle_helper": "In streekje oan de ein fan de folling, lykas yn de skúfbalken fan Home Assistant."
+    "show_handle_helper": "In streekje oan de ein fan de folling, lykas yn de skúfbalken fan Home Assistant.",
+    "icon_off": "Ikoan as út"
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -723,7 +760,8 @@
     "mode_hidden": "Folaithe",
     "max_below_min": "Caithfidh sé a bheith níos mó ná an íosmhéid.",
     "show_handle": "Taispeáin marc an luacha",
-    "show_handle_helper": "Líne ag deireadh an líonta, mar atá i sleamhnáin Home Assistant."
+    "show_handle_helper": "Líne ag deireadh an líonta, mar atá i sleamhnáin Home Assistant.",
+    "icon_off": "Deilbhín nuair atá sé múchta"
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -742,7 +780,8 @@
     "mode_hidden": "Uusbländet",
     "max_below_min": "Muess grösser als s Minimum sii.",
     "show_handle": "Wärtmarkierig aazeige",
-    "show_handle_helper": "En Strich am Änd vo de Füllig, wie bi de Schieberegler vo Home Assistant."
+    "show_handle_helper": "En Strich am Änd vo de Füllig, wie bi de Schieberegler vo Home Assistant.",
+    "icon_off": "Symbol, wänn uus"
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -761,7 +800,8 @@
     "mode_hidden": "מוסתר",
     "max_below_min": "חייב להיות גדול מהמינימום.",
     "show_handle": "הצגת סימון ערך",
-    "show_handle_helper": "קו בסוף המילוי, כמו במחוונים של Home Assistant."
+    "show_handle_helper": "קו בסוף המילוי, כמו במחוונים של Home Assistant.",
+    "icon_off": "סמל כשכבוי"
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -780,7 +820,8 @@
     "mode_hidden": "छिपा हुआ",
     "max_below_min": "न्यूनतम से बड़ा होना चाहिए।",
     "show_handle": "मान का निशान दिखाएँ",
-    "show_handle_helper": "Home Assistant के स्लाइडरों की तरह भराव के अंत में एक रेखा।"
+    "show_handle_helper": "Home Assistant के स्लाइडरों की तरह भराव के अंत में एक रेखा।",
+    "icon_off": "बंद होने पर आइकन"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -799,7 +840,8 @@
     "mode_hidden": "Skriveno",
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrijednosti",
-    "show_handle_helper": "Crtica na kraju ispune, kao na klizačima Home Assistanta."
+    "show_handle_helper": "Crtica na kraju ispune, kao na klizačima Home Assistanta.",
+    "icon_off": "Ikona kad je isključeno"
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -818,7 +860,8 @@
     "mode_hidden": "Թաքնված",
     "max_below_min": "Պետք է մեծ լինի նվազագույնից։",
     "show_handle": "Ցույց տալ արժեքի նշիչը",
-    "show_handle_helper": "Գիծ լցման վերջում, ինչպես Home Assistant-ի սահիչներում։"
+    "show_handle_helper": "Գիծ լցման վերջում, ինչպես Home Assistant-ի սահիչներում։",
+    "icon_off": "Պատկերակ, երբ անջատված է"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -837,7 +880,8 @@
     "mode_hidden": "Tersembunyi",
     "max_below_min": "Harus lebih besar dari minimum.",
     "show_handle": "Tampilkan tanda nilai",
-    "show_handle_helper": "Garis di ujung isian, seperti penggeser Home Assistant."
+    "show_handle_helper": "Garis di ujung isian, seperti penggeser Home Assistant.",
+    "icon_off": "Ikon saat mati"
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -856,7 +900,8 @@
     "mode_hidden": "Falið",
     "max_below_min": "Verður að vera stærra en lágmarkið.",
     "show_handle": "Sýna gildismerki",
-    "show_handle_helper": "Strik við enda fyllingarinnar, eins og í sleðum Home Assistant."
+    "show_handle_helper": "Strik við enda fyllingarinnar, eins og í sleðum Home Assistant.",
+    "icon_off": "Tákn þegar slökkt"
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -875,7 +920,8 @@
     "mode_hidden": "დამალული",
     "max_below_min": "უნდა იყოს მინიმუმზე მეტი.",
     "show_handle": "მნიშვნელობის ნიშნის ჩვენება",
-    "show_handle_helper": "ხაზი შევსების ბოლოს, როგორც Home Assistant-ის სლაიდერებში."
+    "show_handle_helper": "ხაზი შევსების ბოლოს, როგორც Home Assistant-ის სლაიდერებში.",
+    "icon_off": "ხატულა, როცა გამორთულია"
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -894,7 +940,8 @@
     "mode_hidden": "Verstoppt",
     "max_below_min": "Muss méi grouss wéi de Minimum sinn.",
     "show_handle": "Wäertmarkéierung weisen",
-    "show_handle_helper": "E Strech um Enn vun der Füllung, wéi bei de Schiebereegler vun Home Assistant."
+    "show_handle_helper": "E Strech um Enn vun der Füllung, wéi bei de Schiebereegler vun Home Assistant.",
+    "icon_off": "Symbol, wann aus"
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -913,7 +960,8 @@
     "mode_hidden": "Paslėpta",
     "max_below_min": "Turi būti didesnis už minimumą.",
     "show_handle": "Rodyti reikšmės žymą",
-    "show_handle_helper": "Brūkšnys užpildo gale, kaip Home Assistant slankikliuose."
+    "show_handle_helper": "Brūkšnys užpildo gale, kaip Home Assistant slankikliuose.",
+    "icon_off": "Piktograma, kai išjungta"
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -932,7 +980,8 @@
     "mode_hidden": "Paslēpts",
     "max_below_min": "Jābūt lielākam par minimumu.",
     "show_handle": "Rādīt vērtības atzīmi",
-    "show_handle_helper": "Svītra aizpildījuma beigās, kā Home Assistant slīdņos."
+    "show_handle_helper": "Svītra aizpildījuma beigās, kā Home Assistant slīdņos.",
+    "icon_off": "Ikona, kad izslēgts"
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -951,7 +1000,8 @@
     "mode_hidden": "Скриено",
     "max_below_min": "Мора да биде поголемо од минимумот.",
     "show_handle": "Прикажи ознака на вредноста",
-    "show_handle_helper": "Цртичка на крајот од полнењето, како кај лизгачите на Home Assistant."
+    "show_handle_helper": "Цртичка на крајот од полнењето, како кај лизгачите на Home Assistant.",
+    "icon_off": "Икона кога е исклучено"
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -970,7 +1020,8 @@
     "mode_hidden": "മറച്ചത്",
     "max_below_min": "ഏറ്റവും കുറഞ്ഞതിനേക്കാൾ വലുതായിരിക്കണം.",
     "show_handle": "മൂല്യത്തിന്റെ അടയാളം കാണിക്കുക",
-    "show_handle_helper": "Home Assistant സ്ലൈഡറുകളിലേതുപോലെ നിറത്തിന്റെ അറ്റത്ത് ഒരു വര."
+    "show_handle_helper": "Home Assistant സ്ലൈഡറുകളിലേതുപോലെ നിറത്തിന്റെ അറ്റത്ത് ഒരു വര.",
+    "icon_off": "ഓഫായിരിക്കുമ്പോഴുള്ള ഐക്കൺ"
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -989,7 +1040,8 @@
     "mode_hidden": "Tersembunyi",
     "max_below_min": "Mesti lebih besar daripada minimum.",
     "show_handle": "Tunjukkan tanda nilai",
-    "show_handle_helper": "Garisan di hujung isian, seperti peleret Home Assistant."
+    "show_handle_helper": "Garisan di hujung isian, seperti peleret Home Assistant.",
+    "icon_off": "Ikon apabila mati"
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -1008,7 +1060,8 @@
     "mode_hidden": "Skjult",
     "max_below_min": "Må vere større enn minimum.",
     "show_handle": "Vis verdimarkering",
-    "show_handle_helper": "Ein strek på slutten av fyllet, som i glidebrytarane til Home Assistant."
+    "show_handle_helper": "Ein strek på slutten av fyllet, som i glidebrytarane til Home Assistant.",
+    "icon_off": "Ikon når av"
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -1027,7 +1080,8 @@
     "mode_hidden": "Oculto",
     "max_below_min": "Deve ser maior que o mínimo.",
     "show_handle": "Mostrar marca do valor",
-    "show_handle_helper": "Um traço no fim do preenchimento, como nos controles deslizantes do Home Assistant."
+    "show_handle_helper": "Um traço no fim do preenchimento, como nos controles deslizantes do Home Assistant.",
+    "icon_off": "Ícone quando desligado"
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -1046,7 +1100,8 @@
     "mode_hidden": "Skrito",
     "max_below_min": "Mora biti večje od minimuma.",
     "show_handle": "Prikaži oznako vrednosti",
-    "show_handle_helper": "Črtica na koncu polnila, kot pri drsnikih Home Assistanta."
+    "show_handle_helper": "Črtica na koncu polnila, kot pri drsnikih Home Assistanta.",
+    "icon_off": "Ikona, ko je izklopljeno"
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -1065,7 +1120,8 @@
     "mode_hidden": "I fshehur",
     "max_below_min": "Duhet të jetë më i madh se minimumi.",
     "show_handle": "Shfaq shenjën e vlerës",
-    "show_handle_helper": "Një vijë në fund të mbushjes, si te rrëshqitësit e Home Assistant."
+    "show_handle_helper": "Një vijë në fund të mbushjes, si te rrëshqitësit e Home Assistant.",
+    "icon_off": "Ikona kur është i fikur"
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -1084,7 +1140,8 @@
     "mode_hidden": "Сакривено",
     "max_below_min": "Мора бити веће од минимума.",
     "show_handle": "Прикажи ознаку вредности",
-    "show_handle_helper": "Цртица на крају испуне, као код клизача у Home Assistant-у."
+    "show_handle_helper": "Цртица на крају испуне, као код клизача у Home Assistant-у.",
+    "icon_off": "Икона кад је искључено"
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -1103,7 +1160,8 @@
     "mode_hidden": "Sakriveno",
     "max_below_min": "Mora biti veće od minimuma.",
     "show_handle": "Prikaži oznaku vrednosti",
-    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistant-u."
+    "show_handle_helper": "Crtica na kraju ispune, kao kod klizača u Home Assistant-u.",
+    "icon_off": "Ikona kad je isključeno"
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -1122,7 +1180,8 @@
     "mode_hidden": "மறைக்கப்பட்டது",
     "max_below_min": "குறைந்தபட்சத்தை விட அதிகமாக இருக்க வேண்டும்.",
     "show_handle": "மதிப்புக் குறியைக் காட்டு",
-    "show_handle_helper": "Home Assistant ஸ்லைடர்களைப் போல நிரப்பின் முடிவில் ஒரு கோடு."
+    "show_handle_helper": "Home Assistant ஸ்லைடர்களைப் போல நிரப்பின் முடிவில் ஒரு கோடு.",
+    "icon_off": "அணைந்திருக்கும்போது ஐகான்"
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -1141,7 +1200,8 @@
     "mode_hidden": "దాచబడింది",
     "max_below_min": "కనిష్ఠం కంటే ఎక్కువగా ఉండాలి.",
     "show_handle": "విలువ గుర్తును చూపించు",
-    "show_handle_helper": "Home Assistant స్లైడర్‌ల మాదిరిగా నింపు చివర ఒక గీత."
+    "show_handle_helper": "Home Assistant స్లైడర్‌ల మాదిరిగా నింపు చివర ఒక గీత.",
+    "icon_off": "ఆఫ్‌లో ఉన్నప్పుడు ఐకాన్"
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -1160,7 +1220,8 @@
     "mode_hidden": "ซ่อน",
     "max_below_min": "ต้องมากกว่าค่าต่ำสุด",
     "show_handle": "แสดงเครื่องหมายค่า",
-    "show_handle_helper": "เส้นที่ปลายส่วนที่เติม เหมือนแถบเลื่อนของ Home Assistant"
+    "show_handle_helper": "เส้นที่ปลายส่วนที่เติม เหมือนแถบเลื่อนของ Home Assistant",
+    "icon_off": "ไอคอนเมื่อปิด"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -1179,7 +1240,8 @@
     "mode_hidden": "پوشیدہ",
     "max_below_min": "کم از کم سے زیادہ ہونا چاہیے۔",
     "show_handle": "قدر کا نشان دکھائیں",
-    "show_handle_helper": "Home Assistant کے سلائیڈرز کی طرح بھراؤ کے آخر میں ایک لکیر۔"
+    "show_handle_helper": "Home Assistant کے سلائیڈرز کی طرح بھراؤ کے آخر میں ایک لکیر۔",
+    "icon_off": "بند ہونے پر آئیکن"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1198,6 +1260,7 @@
     "mode_hidden": "Ẩn",
     "max_below_min": "Phải lớn hơn giá trị tối thiểu.",
     "show_handle": "Hiện dấu giá trị",
-    "show_handle_helper": "Một vạch ở cuối phần tô, giống thanh trượt của Home Assistant."
+    "show_handle_helper": "Một vạch ở cuối phần tô, giống thanh trượt của Home Assistant.",
+    "icon_off": "Biểu tượng khi tắt"
   }
 }

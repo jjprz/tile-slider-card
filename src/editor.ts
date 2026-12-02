@@ -28,6 +28,8 @@ export class TileSliderCardEditor extends HTMLElement {
     if (!this._config || !this._hass) return;
     if (!this._form) {
       this._form = document.createElement('ha-form');
+      // ha-form fails if it renders before it has a schema.
+      this._form.schema = [];
       this._form.computeLabel = (schema: any) => this.computeLabel(schema);
       this._form.computeHelper = (schema: any) => this.computeHelper(schema);
       this._form.addEventListener('value-changed', (ev: CustomEvent) => this.valueChanged(ev));
@@ -81,6 +83,7 @@ export class TileSliderCardEditor extends HTMLElement {
       <div class="content"><hui-card-features-editor></hui-card-features-editor><ha-form class="features-form"></ha-form></div>
     `;
     (panel.querySelector('ha-svg-icon') as any).path = ICON_FEATURES;
+    (panel.querySelector('ha-form.features-form') as any).schema = [];
     const editor = panel.querySelector('hui-card-features-editor') as HTMLElement;
     editor.addEventListener('features-changed', (ev: Event) => {
       ev.stopPropagation();

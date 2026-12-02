@@ -62,6 +62,8 @@ export type TileSliderCardConfig = {
   entity?: string;
   name?: EntityNameConfig;
   icon?: string;
+  /** Icon while the entity is off (closed, idle…). */
+  icon_off?: string;
   color?: string;
   show_entity_picture?: boolean;
   hide_state?: boolean;
