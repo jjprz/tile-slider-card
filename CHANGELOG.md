@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- "Hide state when off" next to "Hide state" in the editor (it disappears when the state is always hidden).
+
 ## 1.5.1
 
 - Minimum, maximum and step back on one row.

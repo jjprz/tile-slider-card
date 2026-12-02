@@ -92,6 +92,8 @@ export function editorSchema(
             { name: 'color', selector: { ui_color: { default_color: 'state', include_state: true } } },
             { name: 'show_entity_picture', selector: { boolean: {} } },
             { name: 'hide_state', selector: { boolean: {} } },
+            // Next to "Hide state"; it has no use when the state is always hidden.
+            ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
           ],
         },
         {
@@ -100,13 +102,6 @@ export function editorSchema(
           context: { filter_entity: 'entity' },
         },
         ...(showTimeFormat ? [{ name: 'time_format', selector: { ui_time_format: {} } }] : []),
-        {
-          name: '',
-          type: 'grid',
-          schema: [
-            ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
-          ],
-        },
         {
           name: 'content_layout',
           required: true,
