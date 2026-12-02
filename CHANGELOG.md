@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Features position, as in the built-in tile card: **Inline** puts the first feature on the right of the row (the slider keeps the rest) and the others below in two columns. Same sizes as the built-in tile card; not available with the vertical layout.
+
 ## 1.4.2
 
 - The Value list no longer offers attributes that are not values (supported features, limits and steps of other values).

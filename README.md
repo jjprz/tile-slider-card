@@ -91,7 +91,7 @@ Options that don't apply are hidden, and the YAML is kept as clean as the Tile c
 
 ## Options
 
-All the options of the [Tile card](https://www.home-assistant.io/dashboards/tile/) are supported: `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `features` (always below the card, as the slider takes the inline place), `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` and `icon_double_tap_action`.
+All the options of the [Tile card](https://www.home-assistant.io/dashboards/tile/) are supported: `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `features` and `features_position` (`inline` puts the first feature on the right of the row, the slider keeps the rest), `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` and `icon_double_tap_action`.
 
 Extra options:
 
@@ -144,6 +144,16 @@ type: custom:tile-slider-card
 entity: sensor.washing_machine_power
 slider:
   max: 3000
+```
+
+Blind that slides to a position, with open/stop/close buttons on the same row:
+
+```yaml
+type: custom:tile-slider-card
+entity: cover.living_room_blind
+features:
+  - type: cover-open-close
+features_position: inline
 ```
 
 Plug that shows its power while on (and "Off" with a grey icon while off):

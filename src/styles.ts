@@ -28,12 +28,44 @@ export const STYLES = `
     flex: 1;
     min-height: calc(var(--row-height, 56px) - 2 * var(--ha-card-border-width, 1px));
   }
-  hui-card-features {
+  hui-card-features.below {
     --feature-color: var(--tile-color);
     padding: 0 var(--ha-space-3, 12px) var(--ha-space-3, 12px) var(--ha-space-3, 12px);
     box-sizing: border-box;
     margin: 0 calc(-1 * var(--ha-card-border-width, 1px)) calc(-1 * var(--ha-card-border-width, 1px));
     width: auto;
+  }
+  /* Inline feature: on the right of the row, half of the width, as in the built-in tile card */
+  ha-card.has-inline-feature .main {
+    display: flex;
+    align-items: center;
+  }
+  ha-card.has-inline-feature .container {
+    flex: 1;
+    min-width: 0;
+    margin-inline-end: 0;
+  }
+  /* The row above features below is 1px shorter than the built-in one: centre the inline feature the same way */
+  ha-card.has-features hui-card-features.inline {
+    margin-top: calc(-2 * var(--ha-card-border-width, 1px));
+  }
+  hui-card-features.inline {
+    --feature-color: var(--tile-color);
+    --feature-columns: 2;
+    --feature-height: var(--ha-space-9, 36px);
+    position: relative;
+    flex: none;
+    /* 50% of the row including the card border, like the built-in tile card's container */
+    width: calc(50% + var(--ha-card-border-width, 1px) - var(--column-gap, 0px) / 2 - var(--ha-space-3, 12px));
+    padding: 0 var(--ha-space-3, 12px);
+    padding-inline-start: 0;
+    margin-inline-end: calc(-1 * var(--ha-card-border-width, 1px));
+    box-sizing: border-box;
+    pointer-events: auto;
+  }
+  /* With more features below in a fixed-height grid cell, the inline one keeps its normal height (built-in tile) */
+  ha-card.has-features.fixed-info-height hui-card-features.inline {
+    --feature-height: 42px;
   }
   .fill {
     position: absolute;

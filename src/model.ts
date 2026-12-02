@@ -299,3 +299,21 @@ export function formatSliderValue(
   if (percent !== undefined) return `${Math.round(percent)}${blankBeforePercent(languageOf(hass))}%`;
   return new Intl.NumberFormat(languageOf(hass), { maximumFractionDigits: stepPrecision(readSliderInfo(config, entity)?.step ?? 1) }).format(rounded);
 }
+
+/** Where the features go, with the same rules as the built-in tile card (feature-layout.ts). */
+export function featureLayout(config: TileSliderCardConfig | undefined): {
+  inline: Record<string, any>[];
+  below: Record<string, any>[];
+  columns: number;
+} {
+  const features = config?.features || [];
+  const inline = !config?.vertical && config?.features_position === 'inline';
+  if (!inline) return { inline: [], below: features, columns: 1 };
+  const below = features.slice(1);
+  return { inline: features.slice(0, 1), below, columns: Math.min(below.length, 2) };
+}
+
+export function featureRows(config: TileSliderCardConfig | undefined): number {
+  const { below, columns } = featureLayout(config);
+  return Math.ceil(below.length / Math.max(columns, 1));
+}

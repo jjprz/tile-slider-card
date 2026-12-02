@@ -71,13 +71,14 @@ export class TileSliderCardEditor extends HTMLElement {
       ha-form { display: block; margin-bottom: 24px; }
       ha-expansion-panel h3 { margin: 0; font-size: inherit; font-weight: inherit; }
       ha-expansion-panel .content { padding: 12px 0; }
+      ha-form.features-form { margin-top: 24px; margin-bottom: 0; }
     `;
     const panel = document.createElement('ha-expansion-panel') as any;
     panel.outlined = true;
     panel.innerHTML = `
       <ha-svg-icon slot="leading-icon"></ha-svg-icon>
       <h3 slot="header"></h3>
-      <div class="content"><hui-card-features-editor></hui-card-features-editor></div>
+      <div class="content"><hui-card-features-editor></hui-card-features-editor><ha-form class="features-form"></ha-form></div>
     `;
     (panel.querySelector('ha-svg-icon') as any).path = ICON_FEATURES;
     const editor = panel.querySelector('hui-card-features-editor') as HTMLElement;
@@ -117,6 +118,52 @@ export class TileSliderCardEditor extends HTMLElement {
     editor.hass = this._hass;
     editor.context = { entity_id: this._config.entity };
     editor.features = this._config.features || [];
+
+    // Features position, as in the built-in tile card editor: only with features; inline is not possible vertically.
+    const form = panel.querySelector('ha-form.features-form') as any;
+    const hasFeatures = !!this._config.features?.length;
+    form.hidden = !hasFeatures;
+    if (!hasFeatures) return;
+    const vertical = this._config.vertical === true;
+    const localize = (key: string) => this._hass?.localize?.(`${EDITOR}.tile.${key}`) || '';
+    if (!form._wired) {
+      form._wired = true;
+      form.addEventListener('value-changed', (ev: CustomEvent) => {
+        ev.stopPropagation();
+        const config: TileSliderCardConfig = { ...this._config! };
+        if (ev.detail.value.features_position === 'inline') config.features_position = 'inline';
+        else delete config.features_position;
+        this._config = config;
+        this.update();
+        this.dispatchEvent(new CustomEvent('config-changed', { bubbles: true, composed: true, detail: { config } }));
+      });
+      form.computeLabel = () => localize('features_position');
+      form.computeHelper = () => (this._config?.vertical ? localize('features_position_helper_vertical') : undefined);
+    }
+    form.hass = this._hass;
+    form.schema = [
+      {
+        name: 'features_position',
+        required: true,
+        selector: {
+          select: {
+            mode: 'box',
+            options: ['bottom', 'inline'].map((value) => ({
+              label: localize(`features_position_options.${value}`),
+              description: localize(`features_position_options.${value}_description`),
+              value,
+              image: {
+                src: `/static/images/form/tile_features_position_${value}.svg`,
+                src_dark: `/static/images/form/tile_features_position_${value}_dark.svg`,
+                flip_rtl: true,
+              },
+              disabled: vertical && value === 'inline',
+            })),
+          },
+        },
+      },
+    ];
+    form.data = { features_position: !vertical && this._config.features_position === 'inline' ? 'inline' : 'bottom' };
   }
 
   private saveFeatures(features: Record<string, any>[]) {

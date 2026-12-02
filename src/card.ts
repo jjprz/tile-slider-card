@@ -5,6 +5,8 @@ import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './do
 import { languageOf, t } from './i18n';
 import {
   entityPictureUrl,
+  featureLayout,
+  featureRows,
   formatSliderValue,
   moveThumb,
   readSliderInfo,
@@ -124,14 +126,16 @@ export class TileSliderCard extends HTMLElement {
   }
 
   getCardSize() {
-    return (this._config?.vertical ? 2 : 1) + (this._config?.features?.length || 0);
+    return (this._config?.vertical ? 2 : 1) + featureRows(this._config);
   }
 
   getGridOptions() {
     const vertical = this._config?.vertical === true;
     // Same as the built-in tile card.
-    const rows = (vertical ? 2 : 1) + (this._config?.features?.length || 0);
-    return { columns: 6, rows, min_columns: vertical ? 3 : 6, min_rows: rows };
+    const rows = (vertical ? 2 : 1) + featureRows(this._config);
+    // Same as the built-in tile card: an inline feature needs the full width.
+    const minColumns = vertical ? 3 : featureLayout(this._config).inline.length ? 12 : 6;
+    return { columns: 6, rows, min_columns: minColumns, min_rows: rows };
   }
 
   private requestRender() {
@@ -169,9 +173,9 @@ export class TileSliderCard extends HTMLElement {
     const valueEntity = this.valueEntity;
     const slider = valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     const picture = this._config.show_entity_picture ? entityPictureUrl(this._hass, entity) : undefined;
-    const hasFeatures = !!this._config.features?.length;
-    const structure = JSON.stringify([entity.entity_id, !!picture, hasFeatures]);
-    if (structure !== this._structure) this.build(structure, !!picture, hasFeatures);
+    const layout = featureLayout(this._config);
+    const structure = JSON.stringify([entity.entity_id, !!picture, layout.inline.length, layout.below.length]);
+    if (structure !== this._structure) this.build(structure, !!picture, layout.inline.length > 0, layout.below.length > 0);
     this.update(entity, slider, picture);
   }
 
@@ -187,7 +191,7 @@ export class TileSliderCard extends HTMLElement {
     this._root.querySelector('hui-warning')!.textContent = text;
   }
 
-  private build(structure: string, hasPicture: boolean, hasFeatures: boolean) {
+  private build(structure: string, hasPicture: boolean, hasInline: boolean, hasBelow: boolean) {
     this._structure = structure;
     this._root.innerHTML = `
       ${sharedStyles(this._root)}
@@ -202,8 +206,9 @@ export class TileSliderCard extends HTMLElement {
               <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
             </ha-tile-info>
           </div>
+          ${hasInline ? '<hui-card-features class="inline"></hui-card-features>' : ''}
         </div>
-        ${hasFeatures ? '<hui-card-features></hui-card-features>' : ''}
+        ${hasBelow ? '<hui-card-features class="below"></hui-card-features>' : ''}
       </ha-card>
     `;
     const q = (sel: string) => this._root.querySelector(sel) as any;
@@ -217,7 +222,8 @@ export class TileSliderCard extends HTMLElement {
       secondary: q('.secondary'),
       stateDisplay: q('state-display'),
       label: q('.slider-value'),
-      features: q('hui-card-features'),
+      inlineFeatures: q('hui-card-features.inline'),
+      features: q('hui-card-features.below'),
     };
     this._textKey = undefined;
     const background = this._els.background as HTMLElement;
@@ -252,7 +258,8 @@ export class TileSliderCard extends HTMLElement {
       controllable,
       'no-slider-color': config.hide_slider_when_off === true && entity.state === 'off',
       'vertical-slider': vertical,
-      'has-features': !!config.features?.length,
+      'has-features': !!featureLayout(config).below.length,
+      'has-inline-feature': !!featureLayout(config).inline.length,
     };
     for (const [cls, on] of Object.entries(classes)) {
       if (el.card.classList.contains(cls) !== on) el.card.classList.toggle(cls, on);
@@ -281,12 +288,18 @@ export class TileSliderCard extends HTMLElement {
     setProp(el.stateDisplay, 'timeFormat', config.time_format);
     setProp(el.stateDisplay, 'name', name);
 
-    if (el.features) {
-      setProp(el.features, 'hass', hass);
-      if (el.features.context?.entity_id !== entity.entity_id) el.features.context = { entity_id: entity.entity_id };
-      setProp(el.features, 'features', config.features);
-      setProp(el.features, 'color', config.color);
-      setProp(el.features, 'position', 'bottom');
+    const layout = featureLayout(config);
+    for (const [element, list, position, columns] of [
+      [el.inlineFeatures, layout.inline, 'inline', 1],
+      [el.features, layout.below, 'bottom', layout.columns],
+    ] as const) {
+      if (!element) continue;
+      setProp(element, 'hass', hass);
+      if (element.context?.entity_id !== entity.entity_id) element.context = { entity_id: entity.entity_id };
+      if (JSON.stringify(element.features) !== JSON.stringify(list)) element.features = list;
+      setProp(element, 'color', config.color);
+      setProp(element, 'position', position);
+      setProp(element, 'columns', columns);
     }
 
     setAttr(el.background, 'role', controllable ? 'slider' : 'button');

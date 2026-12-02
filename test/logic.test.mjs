@@ -218,3 +218,17 @@ test('editor: unit, defaults and device limits for min, max and step', () => {
   const n = e('number.n', '3', { min: 1, max: 9, step: 2, unit_of_measurement: 'h' });
   assert.deepEqual(m.editorRange(n, 'state'), { min: 1, max: 9, step: 2, unit: 'h', lower: 1, upper: 9 });
 });
+
+test('features: inline position like the built-in tile card', () => {
+  const f = [{ type: 'a' }, { type: 'b' }, { type: 'c' }];
+  assert.deepEqual(m.featureLayout({ features: f }), { inline: [], below: f, columns: 1 });
+  assert.deepEqual(m.featureLayout({ features: f, features_position: 'inline' }), { inline: [f[0]], below: [f[1], f[2]], columns: 2 });
+  assert.deepEqual(m.featureLayout({ features: f, features_position: 'inline', vertical: true }).inline, []);
+  assert.equal(m.featureRows({ features: [f[0]], features_position: 'inline' }), 0);
+  assert.equal(m.featureRows({ features: f }), 3);
+  // The editor keeps it only with features and when inline.
+  const light = e('light.a', 'on', { brightness: 3, supported_color_modes: ['brightness'] });
+  const keep = { type: 'x', entity: 'light.a', features: [f[0]], features_position: 'inline' };
+  assert.deepEqual(m.configFromEditorData(m.editorData(keep, light), light), keep);
+  assert.equal(m.configFromEditorData(m.editorData({ type: 'x', entity: 'light.a', features_position: 'inline' }, light), light).features_position, undefined);
+});

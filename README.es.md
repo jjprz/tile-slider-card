@@ -91,7 +91,7 @@ Lo que no aplica no se muestra, y el YAML queda tan limpio como el de la tarjeta
 
 ## Opciones
 
-Admite todas las opciones de la [tarjeta Tile](https://www.home-assistant.io/dashboards/tile/): `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `features` (siempre debajo de la tarjeta, porque el deslizador ocupa el sitio de la fila), `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` e `icon_double_tap_action`.
+Admite todas las opciones de la [tarjeta Tile](https://www.home-assistant.io/dashboards/tile/): `name`, `icon`, `color`, `show_entity_picture`, `hide_state`, `state_content`, `time_format`, `vertical`, `features` y `features_position` (`inline` pone la primera funcionalidad a la derecha de la fila y el deslizador ocupa el resto), `tap_action`, `hold_action`, `double_tap_action`, `icon_tap_action`, `icon_hold_action` e `icon_double_tap_action`.
 
 Opciones propias:
 
@@ -144,6 +144,16 @@ type: custom:tile-slider-card
 entity: sensor.potencia_lavadora
 slider:
   max: 3000
+```
+
+Persiana que se desliza para fijar la posición, con los botones abrir/parar/cerrar en la misma fila:
+
+```yaml
+type: custom:tile-slider-card
+entity: cover.persiana_salon
+features:
+  - type: cover-open-close
+features_position: inline
 ```
 
 Enchufe que muestra su potencia encendido (y «Apagado» con el icono gris apagado):
