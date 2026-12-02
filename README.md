@@ -11,13 +11,14 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
 
 ## Features
 
-- **Built-in look.** It uses Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`), so icons, colors, badges, fonts and spacing match the Tile card and follow your theme.
+- **Built-in look.** It uses Home Assistant's own tile parts (`ha-tile-icon`, `ha-tile-info`, `state-display`, `ha-ripple`), so icons, colors, fonts, spacing and animations match the Tile card and follow your theme. It also shows the same badges on the icon: what a climate or humidifier is doing, the zone of a person, or an unavailable entity.
 - **Your language.** Every label that exists in Home Assistant is taken from Home Assistant itself, so the editor is translated into all its languages. The few texts that are specific to this card are translated into every language Home Assistant offers (65). Values are formatted in your language and units.
-- **Same editor as the Tile card**, including **features** (buttons, mode selectors… under the card): name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
+- **Same editor as the Tile card**, including **features** (buttons, mode selectors…) below the card or inline next to the name: name (with the entity name picker), icon, color, entity picture, state content, time format, vertical layout, and all six tap, hold and double-tap actions for the card and the icon. The default icon action is the same as the Tile card's (toggle for lights, fans, switches…, nothing for the rest).
 - **A better slider:**
   - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.
   - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
-  - While you drag, the state line shows the new value.
+  - While you drag, the state line shows the new value. An optional mark shows where the fill ends (`slider.show_handle`).
+  - Sliding something that is off (a light off, a closed blind) already shows its "on" color, instead of grey until the device answers.
   - After you let go, the bar and the text keep the new value until the device confirms it, so they don't jump back to the old one for a few seconds.
   - Tap, hold and double tap still work on the whole card. A drag that starts on the icon also moves the slider.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
@@ -27,8 +28,9 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
 - **Only what the device accepts.** Like Home Assistant, the card reads the entity's supported features: a light that only turns on and off, a fan without speed or a cover without set position get no slider (or a read-only one).
 - Lights and fans that are off can be turned on by sliding.
 - **Value from another entity**, for example a plug card that shows the power of its sensor while on.
+- **Icon when off** and **hide state when off**, so one card can replace a pair of cards for "off" and "on".
 - Numeric sensors are shown as read-only bars.
-- **Light on resources:** it only writes what changed, all cards share one stylesheet and the file is minified (about 20 KB compressed).
+- **Light on resources:** it only writes what changed and all cards share one stylesheet. The file is about 115 KB (38 KB compressed), half of it the translations.
 
 ## Installation
 
@@ -75,7 +77,7 @@ You can also pick another numeric attribute, for example `current_tilt_position`
 
 ## Editor
 
-The editor is the Tile card's one, with the same **Content**, **Interactions** and **Features** groups, plus a **Slider** group:
+The editor is the Tile card's one, with the same **Content**, **Interactions** and **Features** groups (including the features position), plus two options in **Content**, **Icon when off** and **Hide state when off**, and a **Slider** group:
 
 | Field | What it does |
 | --- | --- |

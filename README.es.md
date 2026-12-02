@@ -11,13 +11,14 @@ Una tarjeta para Home Assistant que se ve y funciona como la tarjeta **Tile** de
 
 ## Qué ofrece
 
-- **Aspecto de serie.** Usa las piezas de la tarjeta Tile de Home Assistant (`ha-tile-icon`, `ha-tile-info`, `state-display`), así que iconos, colores, avisos, letras y márgenes son los mismos y siguen tu tema.
+- **Aspecto de serie.** Usa las piezas de la tarjeta Tile de Home Assistant (`ha-tile-icon`, `ha-tile-info`, `state-display`, `ha-ripple`), así que iconos, colores, letras, márgenes y animaciones son los mismos y siguen tu tema. También muestra las mismas insignias sobre el icono: qué hace un climatizador o humidificador, la zona de una persona o una entidad no disponible.
 - **Tu idioma.** Los textos que ya existen en Home Assistant se toman de Home Assistant, así que el editor sale en todos sus idiomas. Los pocos textos propios de la tarjeta están traducidos a todos los idiomas de Home Assistant (65). Los valores se escriben con el formato y las unidades de tu idioma.
-- **El mismo editor que la tarjeta Tile**, incluidas las **funciones** (botones, selectores de modo… debajo de la tarjeta): nombre, icono, color, imagen, contenido del estado, formato de hora, diseño vertical y las seis acciones de tocar, mantener y doble toque de la tarjeta y del icono. La acción por defecto del icono es la de la tarjeta Tile (encender y apagar luces, ventiladores, interruptores…; nada en el resto).
+- **El mismo editor que la tarjeta Tile**, incluidas las **funciones** (botones, selectores de modo…) debajo de la tarjeta o en línea junto al nombre: nombre, icono, color, imagen, contenido del estado, formato de hora, diseño vertical y las seis acciones de tocar, mantener y doble toque de la tarjeta y del icono. La acción por defecto del icono es la de la tarjeta Tile (encender y apagar luces, ventiladores, interruptores…; nada en el resto).
 - **Un deslizador mejor:**
   - Sigue al dedo: el valor se mueve desde donde estaba, nunca salta al punto que tocaste.
   - Deslizar en vertical desplaza la página como siempre; solo el arrastre horizontal mueve el deslizador.
-  - Mientras arrastras, la línea de estado muestra el valor nuevo.
+  - Mientras arrastras, la línea de estado muestra el valor nuevo. Una marca opcional señala dónde acaba el relleno (`slider.show_handle`).
+  - Al deslizar algo apagado (una luz apagada, una persiana cerrada) ya se ve su color de encendido, en vez de gris hasta que responde el aparato.
   - Al soltar, la barra y el texto mantienen el valor nuevo hasta que el aparato lo confirma, para que no vuelvan unos segundos al anterior.
   - Tocar, mantener y doble toque siguen funcionando en toda la tarjeta. Arrastrar empezando en el icono también mueve el deslizador.
   - Se puede usar con el teclado (flechas, Re Pág/Av Pág, Inicio/Fin) y con lectores de pantalla (`role="slider"`).
@@ -27,8 +28,9 @@ Una tarjeta para Home Assistant que se ve y funciona como la tarjeta **Tile** de
 - **Solo lo que el aparato acepta.** Como Home Assistant, la tarjeta mira las funciones que declara cada entidad: una luz que solo enciende y apaga, un ventilador sin velocidad o una persiana sin posición no tienen deslizador (o lo tienen de solo lectura).
 - Las luces y ventiladores apagados se encienden deslizando.
 - **Valor de otra entidad**, por ejemplo una tarjeta de enchufe que muestra la potencia de su sensor mientras está encendido.
+- **Icono si está apagado** y **ocultar estado si está apagado**, para que una sola tarjeta sustituya a una pareja de tarjetas «apagado» y «encendido».
 - Los sensores numéricos se muestran como barras de solo lectura.
-- **Ligera:** solo escribe lo que cambia, todas las tarjetas comparten una hoja de estilos y el archivo va minificado (unos 20 KB comprimido).
+- **Ligera:** solo escribe lo que cambia y todas las tarjetas comparten una hoja de estilos. El archivo ocupa unos 115 KB (38 KB comprimido), la mitad por las traducciones.
 
 ## Instalación
 
@@ -75,7 +77,7 @@ También puedes elegir otro atributo numérico, por ejemplo `current_tilt_positi
 
 ## Editor
 
-Es el editor de la tarjeta Tile, con los mismos grupos **Contenido**, **Interacciones** y **Funcionalidades**, y además un grupo **Deslizador**:
+Es el editor de la tarjeta Tile, con los mismos grupos **Contenido**, **Interacciones** y **Funcionalidades** (incluida la posición de las funcionalidades), dos opciones más en **Contenido**, **Icono si está apagado** y **Ocultar estado si está apagado**, y un grupo **Control deslizante**:
 
 | Campo | Qué hace |
 | --- | --- |
