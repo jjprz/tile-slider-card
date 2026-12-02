@@ -199,7 +199,6 @@ export const STYLES = `
     right: 3px;
     inset-inline-end: 3px;
     inset-inline-start: initial;
-    --tile-badge-background-color: var(--orange-color);
   }
   ha-tile-info {
     flex: 1;

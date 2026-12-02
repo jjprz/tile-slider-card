@@ -34,6 +34,7 @@ MEASURE = r"""(cards) => { const deep = (n) => !n ? '' : n.nodeType === 3 ? n.te
     interactive: icon && icon.hasAttribute('interactive'),
     icon: pos(icon), info: pos(info),
     secondary: deep(r.querySelector('state-display')).replace(/\s+/g, ' ').trim(),
+    badge: (() => { const b = r.querySelector('ha-tile-badge'); if (!b) return null; const bb = b.getBoundingClientRect(); return [getComputedStyle(b).getPropertyValue('--tile-badge-background-color').trim(), Math.round(bb.x - cb.x), Math.round(bb.y - cb.y)]; })(),
   };
 }); }"""
 

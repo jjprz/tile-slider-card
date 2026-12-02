@@ -16,8 +16,7 @@ const STATE_COLORED_DOMAIN = new Set([
 
 const cssVariable = (props: string[]) => props.reduceRight((acc: string | undefined, v) => (acc ? `var(${v}, ${acc})` : `var(${v})`), undefined);
 
-export function stateColorCss(entity: HassEntity, active: boolean): string | undefined {
-  const state = entity.state;
+export function stateColorCss(entity: HassEntity, active: boolean, state: string = entity.state): string | undefined {
   if (state === 'unavailable') return 'var(--state-unavailable-color)';
   let domain = domainOf(entity.entity_id);
   const deviceClass = entity.attributes?.device_class;
@@ -63,9 +62,8 @@ function hsv2rgb([h, s, v]: [number, number, number]): [number, number, number] 
 
 
 /** Same rules as Home Assistant's stateActive(). */
-export function stateActive(entity: HassEntity): boolean {
+export function stateActive(entity: HassEntity, state: string = entity.state): boolean {
   const domain = domainOf(entity.entity_id);
-  const state = entity.state;
   if (TIMESTAMP_STATE_DOMAINS.has(domain)) return state !== 'unavailable';
   if (UNAVAILABLE_STATES.includes(state)) return false;
   if (state === 'off' && domain !== 'alert') return false;

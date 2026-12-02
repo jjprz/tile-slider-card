@@ -232,3 +232,21 @@ test('features: inline position like the built-in tile card', () => {
   assert.deepEqual(m.configFromEditorData(m.editorData(keep, light), light), keep);
   assert.equal(m.configFromEditorData(m.editorData({ type: 'x', entity: 'light.a', features_position: 'inline' }, light), light).features_position, undefined);
 });
+
+test('badges like the built-in tile card', () => {
+  assert.equal(m.tileBadge(e('climate.a', 'heat', { hvac_action: 'heating' })).attribute, 'hvac_action');
+  assert.equal(
+    m.tileBadge(e('climate.a', 'heat', { hvac_action: 'cooling' })).color,
+    'var(--state-climate-cool-color, var(--state-climate-active-color, var(--state-active-color)))'
+  );
+  assert.equal(m.tileBadge(e('climate.a', 'off', { hvac_action: 'off' })), undefined);
+  assert.equal(m.tileBadge(e('climate.a', 'heat', {})), undefined);
+  assert.equal(m.tileBadge(e('humidifier.a', 'on', { action: 'humidifying' })).attribute, 'action');
+  assert.deepEqual(m.tileBadge(e('light.a', 'unavailable')), { color: 'var(--orange-color)', icon: 'mdi:exclamation-thick' });
+  assert.equal(m.tileBadge(e('light.a', 'unknown')), undefined);
+  assert.equal(m.tileBadge(e('light.a', 'on')), undefined);
+  const hass = { states: { 'zone.work': e('zone.work', '1', { friendly_name: 'Trabajo', icon: 'mdi:briefcase' }) } };
+  assert.equal(m.tileBadge(e('person.a', 'home'), hass).icon, 'mdi:home');
+  assert.equal(m.tileBadge(e('person.a', 'not_home'), hass).icon, 'mdi:home-export-outline');
+  assert.equal(m.tileBadge(e('person.a', 'Trabajo'), hass).icon, 'mdi:briefcase');
+});

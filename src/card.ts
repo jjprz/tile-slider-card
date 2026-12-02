@@ -1,4 +1,5 @@
 import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
+import { tileBadge } from './badges';
 import { stateActive, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
@@ -325,14 +326,35 @@ export class TileSliderCard extends HTMLElement {
   }
 
   private updateBadge(icon: HTMLElement, entity: HassEntity) {
-    let badge = icon.querySelector('ha-tile-badge');
-    const unavailable = entity.state === 'unavailable';
-    if (unavailable && !badge) {
+    const spec = tileBadge(entity, this._hass);
+    let badge = icon.querySelector('ha-tile-badge') as HTMLElement | null;
+    if (!spec) {
+      badge?.remove();
+      return;
+    }
+    const kind = spec.attribute ? `attr:${spec.attribute}` : `icon:${spec.icon}`;
+    if (!badge || badge.dataset.kind !== kind) {
+      badge?.remove();
       badge = document.createElement('ha-tile-badge');
-      badge.innerHTML = '<ha-icon icon="mdi:exclamation-thick"></ha-icon>';
+      badge.dataset.kind = kind;
+      badge.innerHTML = spec.attribute ? '<ha-attribute-icon></ha-attribute-icon>' : '<ha-icon></ha-icon>';
       icon.appendChild(badge);
-    } else if (!unavailable && badge) {
-      badge.remove();
+    }
+    setStyle(badge, '--tile-badge-background-color', spec.color);
+    if (spec.label) {
+      setAttr(badge, 'role', 'img');
+      setAttr(badge, 'aria-label', spec.label);
+    } else {
+      setAttr(badge, 'role', null);
+      setAttr(badge, 'aria-label', null);
+    }
+    const inner = badge.firstElementChild as any;
+    if (spec.attribute) {
+      setProp(inner, 'hass', this._hass);
+      setProp(inner, 'stateObj', entity);
+      setProp(inner, 'attribute', spec.attribute);
+    } else {
+      setProp(inner, 'icon', spec.icon);
     }
   }
 

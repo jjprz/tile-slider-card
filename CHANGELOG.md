@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.4
+
+- Same badges on the icon as the built-in tile card: what a climate or humidifier is doing (heating, cooling, idle…) in the color of that mode, and the zone of a person or device tracker (home, away or the zone's icon).
+
 ## 1.5.3
 
 - Same animations as the built-in tile card: Home Assistant's ripple when hovering and pressing (it grows from where you touch, with the same touch delay), the same focus ring on the card border, and the same 180 ms border and shadow transitions.
