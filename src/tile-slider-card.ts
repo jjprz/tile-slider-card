@@ -8,7 +8,7 @@
 import { TileSliderCard } from './card';
 import { TileSliderCardEditor } from './editor';
 
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 console.info(
   `%c TILE-SLIDER-CARD %c ${VERSION} `,
   'color: pink; background: purple; font-weight: 700;',

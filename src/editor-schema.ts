@@ -130,6 +130,14 @@ export function editorSchema(
         // Color by the state of another entity: one color for each of its states.
         { name: 'color_entity', label_key: 'color_entity', selector: { entity: {} } },
         ...stateColorFields(hass, data),
+        {
+          name: '',
+          type: 'grid',
+          schema: [
+            ...(data.hide_badge ? [] : [{ name: 'badge_entity', label_key: 'badge_entity', selector: { entity: {} } }]),
+            { name: 'hide_badge', label_key: 'hide_badge', selector: { boolean: {} } },
+          ],
+        },
         // As in the built-in tile card editor: no state content when the state is hidden.
         ...(data.hide_state
           ? []

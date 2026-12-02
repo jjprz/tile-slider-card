@@ -1,5 +1,5 @@
 import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
-import { tileBadge } from './badges';
+import { TileBadge, tileBadge } from './badges';
 import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
@@ -103,6 +103,7 @@ export class TileSliderCard extends HTMLElement {
       entity !== this._lastEntity ||
       (!!this._config?.slider?.entity && hass.states[this._config.slider.entity] !== previous?.states[this._config.slider.entity]) ||
       (!!this._config?.color_entity && hass.states[this._config.color_entity] !== previous?.states[this._config.color_entity]) ||
+      (!!this._config?.badge_entity && hass.states[this._config.badge_entity] !== previous?.states[this._config.badge_entity]) ||
       languageOf(hass) !== this._lastLanguage ||
       previous.entities !== hass.entities ||
       previous.devices !== hass.devices ||
@@ -332,18 +333,27 @@ export class TileSliderCard extends HTMLElement {
   }
 
   private updateBadge(icon: HTMLElement, entity: HassEntity) {
-    const spec = tileBadge(entity, this._hass);
+    const config = this._config!;
+    let spec: TileBadge | undefined;
+    let stateEntity: HassEntity | undefined;
+    if (config.hide_badge) spec = undefined;
+    else if (config.badge_entity) {
+      // Like the climate badge: only while the card's entity is on, and only with a known state.
+      stateEntity = this._hass?.states?.[config.badge_entity];
+      const known = stateEntity && !['unknown', 'unavailable'].includes(stateEntity.state);
+      spec = known && stateActive(entity) ? { color: 'var(--tile-color)', label: this._hass?.formatEntityState?.(stateEntity!) } : undefined;
+    } else spec = tileBadge(entity, this._hass);
     let badge = icon.querySelector('ha-tile-badge') as HTMLElement | null;
     if (!spec) {
       badge?.remove();
       return;
     }
-    const kind = spec.attribute ? `attr:${spec.attribute}` : `icon:${spec.icon}`;
+    const kind = stateEntity ? 'state' : spec.attribute ? `attr:${spec.attribute}` : `icon:${spec.icon}`;
     if (!badge || badge.dataset.kind !== kind) {
       badge?.remove();
       badge = document.createElement('ha-tile-badge');
       badge.dataset.kind = kind;
-      badge.innerHTML = spec.attribute ? '<ha-attribute-icon></ha-attribute-icon>' : '<ha-icon></ha-icon>';
+      badge.innerHTML = stateEntity ? '<ha-state-icon></ha-state-icon>' : spec.attribute ? '<ha-attribute-icon></ha-attribute-icon>' : '<ha-icon></ha-icon>';
       icon.appendChild(badge);
     }
     setStyle(badge, '--tile-badge-background-color', spec.color);
@@ -355,7 +365,10 @@ export class TileSliderCard extends HTMLElement {
       setAttr(badge, 'aria-label', null);
     }
     const inner = badge.firstElementChild as any;
-    if (spec.attribute) {
+    if (stateEntity) {
+      setProp(inner, 'hass', this._hass);
+      setProp(inner, 'stateObj', stateEntity);
+    } else if (spec.attribute) {
       setProp(inner, 'hass', this._hass);
       setProp(inner, 'stateObj', entity);
       setProp(inner, 'attribute', spec.attribute);

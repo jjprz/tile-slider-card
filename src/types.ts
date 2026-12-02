@@ -67,6 +67,10 @@ export type TileSliderCardConfig = {
   color?: string;
   /** Entity whose state picks the color from state_colors (the card's entity if not set). */
   color_entity?: string;
+  /** Badge on the icon with the state icon of another entity (e.g. what a water heater is doing). */
+  badge_entity?: string;
+  /** No badge at all, not even the automatic one of climate, humidifier or person. */
+  hide_badge?: boolean;
   /** Color for each state of color_entity, e.g. { heating: 'red', keeping_warm: 'cyan' }. */
   state_colors?: Record<string, string>;
   show_entity_picture?: boolean;

@@ -100,6 +100,8 @@ Opciones propias:
 | --- | --- | --- |
 | `color_entity` | – | Entidad cuyo estado elige el color de `state_colors` (la de la tarjeta si no se pone). |
 | `state_colors` | – | Un color para cada estado, por ejemplo `heating: red`. El editor muestra un selector por estado cuando la entidad tiene una lista de estados conocida. Los estados sin color mantienen el normal, y la tarjeta sigue gris mientras su entidad está apagada. |
+| `badge_entity` | – | Insignia pequeña sobre el icono con el icono del estado de esta entidad, por ejemplo qué está haciendo un termo. Solo se ve si la entidad de la tarjeta está encendida, con el color de la tarjeta. Sustituye a la insignia automática. |
+| `hide_badge` | `false` | Sin insignia, ni siquiera la automática (acción del clima, del humidificador o zona de la persona). |
 | `icon_off` | – | Icono mientras la entidad está apagada (cerrada, en reposo…), por ejemplo `mdi:hvac-off`. |
 | `hide_state_when_off` | `false` | Oculta toda la línea del estado (estado y atributos) mientras la entidad está apagada. |
 | `hide_slider_when_off` | `false` | Oculta la barra mientras la entidad está apagada. |
@@ -161,12 +163,13 @@ features:
 features_position: inline
 ```
 
-Termo coloreado según el estado de otro sensor (rojo calentando, cian en el resto):
+Termo coloreado según el estado de otro sensor (rojo calentando, cian en el resto), con ese estado como insignia en el icono:
 
 ```yaml
 type: custom:tile-slider-card
 entity: water_heater.termo
 color_entity: sensor.termo_estado
+badge_entity: sensor.termo_estado
 state_colors:
   heating: red
   keeping_warm: cyan

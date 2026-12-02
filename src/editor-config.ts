@@ -91,6 +91,7 @@ export function configFromEditorData(
   if (config.color_entity && Object.keys(stateColors).length) config.state_colors = stateColors;
   else delete config.state_colors;
   if (!config.color_entity) delete config.color_entity;
+  if (!config.badge_entity || config.hide_badge) delete config.badge_entity;
 
   // Same clean YAML as the built-in tile card: no legacy keys and no empty or default values.
   delete config.state;
@@ -102,7 +103,7 @@ export function configFromEditorData(
   }
   if (config.hide_state) delete config.hide_state_when_off;
   if (!stateContentHasTimestamp(entity, config.state_content)) delete config.time_format;
-  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off', 'icon_off'] as const) {
+  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off', 'icon_off', 'hide_badge'] as const) {
     if (!config[key]) delete config[key];
   }
   for (const key of OPTIONAL_ACTION_KEYS) {

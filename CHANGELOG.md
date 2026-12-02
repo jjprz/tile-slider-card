@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0
+
+- New option **Badge by entity** (`badge_entity`): the small badge on the icon shows the state icon of another entity, e.g. what a water heater is doing according to its status sensor. Shown only while the card's entity is on, in the card's color.
+- New option **Hide badge** (`hide_badge`): no badge at all, not even the automatic one of climate, humidifier or person.
+
 ## 1.9.0
 
 - New options **Color by entity** (`color_entity`) and **Colors by state** (`state_colors`): a color for each state of another entity (or of the card's own entity), e.g. a water heater red while its status sensor says heating. One color picker per state in the editor, with Home Assistant's names for the states.

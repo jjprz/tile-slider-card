@@ -299,3 +299,14 @@ test('colors by the state of another entity', () => {
   assert.deepEqual(saved.state_colors, { heating: 'orange' });
   assert.equal(m.configFromEditorData({ ...data, color_entity: undefined }, termo).state_colors, undefined);
 });
+
+test('badge by another entity, or no badge', () => {
+  const termo = e('water_heater.termo', 'performance', {});
+  const base = { type: 'x', entity: 'water_heater.termo' };
+  const keep = m.configFromEditorData(m.editorData({ ...base, badge_entity: 'sensor.termo_estado' }, termo), termo);
+  assert.equal(keep.badge_entity, 'sensor.termo_estado');
+  // Hiding the badge drops the entity; an empty entity is not saved.
+  const hidden = m.configFromEditorData(m.editorData({ ...base, badge_entity: 'sensor.termo_estado', hide_badge: true }, termo), termo);
+  assert.deepEqual(hidden, { ...base, hide_badge: true });
+  assert.deepEqual(m.configFromEditorData(m.editorData({ ...base, badge_entity: '', hide_badge: false }, termo), termo), base);
+});

@@ -100,6 +100,8 @@ Extra options:
 | --- | --- | --- |
 | `color_entity` | – | Entity whose state picks the color from `state_colors` (the card's own entity if not set). |
 | `state_colors` | – | A color for each state, e.g. `heating: red`. The editor shows one color picker per state when the entity has a known list of states. States without a color keep the normal one, and the card is still grey while its entity is off. |
+| `badge_entity` | – | Small badge on the icon with the state icon of this entity, e.g. what a water heater is doing. Shown only while the card's entity is on, in the card's color. Replaces the automatic badge. |
+| `hide_badge` | `false` | No badge at all, not even the automatic one (climate action, humidifier action, person zone). |
 | `icon_off` | – | Icon while the entity is off (closed, idle…), e.g. `mdi:hvac-off`. |
 | `hide_state_when_off` | `false` | Hides the whole state line (state and attributes) while the entity is off. |
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
@@ -161,12 +163,13 @@ features:
 features_position: inline
 ```
 
-Water heater colored by the state of another sensor (red while heating, cyan otherwise):
+Water heater colored by the state of another sensor (red while heating, cyan otherwise), with that state as a badge on the icon:
 
 ```yaml
 type: custom:tile-slider-card
 entity: water_heater.boiler
 color_entity: sensor.boiler_status
+badge_entity: sensor.boiler_status
 state_colors:
   heating: red
   keeping_warm: cyan
