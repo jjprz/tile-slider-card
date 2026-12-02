@@ -25,8 +25,8 @@ export function canWrite(entity: HassEntity | undefined, attribute: string | und
 export type SliderEditorData = {
   mode?: 'slide' | 'show' | 'hidden';
   value?: string;
-  min?: number;
-  max?: number;
+  min?: number | string;
+  max?: number | string;
   step?: number;
   hide_when_off?: boolean;
   show_handle?: boolean;
@@ -37,6 +37,9 @@ export type SliderEditorData = {
 };
 
 /** Form data shown by the editor for a card configuration. */
+/** A limit given as an attribute name (YAML), e.g. max: temperature. */
+export const isAttributeLimit = (limit: unknown): limit is string => typeof limit === 'string' && limit !== '' && isNaN(Number(limit));
+
 export function editorData(
   config: TileSliderCardConfig,
   entity: HassEntity | undefined,
@@ -47,8 +50,8 @@ export function editorData(
   const slider: SliderEditorData = {
     mode: cfg.enabled === false ? 'hidden' : cfg.controllable === false || !canWrite(valueEntity, value, cfg.service) ? 'show' : 'slide',
     value,
-    min: toDisplay(value, num(cfg.min)),
-    max: toDisplay(value, num(cfg.max)),
+    min: isAttributeLimit(cfg.min) ? cfg.min : toDisplay(value, num(cfg.min)),
+    max: isAttributeLimit(cfg.max) ? cfg.max : toDisplay(value, num(cfg.max)),
     step: toDisplay(value, num(cfg.step)),
     hide_when_off: config.hide_slider_when_off === true,
     show_handle: cfg.show_handle === true,
@@ -124,7 +127,12 @@ export function configFromEditorData(
     else slider.attribute = value;
   }
   for (const key of ['min', 'max', 'step'] as const) {
-    const n = fromDisplay(value, num(ui[key]));
+    const limit = ui[key];
+    if (key !== 'step' && isAttributeLimit(limit)) {
+      slider[key] = limit;
+      continue;
+    }
+    const n = fromDisplay(value, num(limit));
     if (n !== undefined) slider[key] = n;
   }
   if (ui.vertical && config.vertical && ui.mode === 'slide') slider.vertical = true;

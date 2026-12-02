@@ -1,5 +1,5 @@
 import { OPTIONAL_ACTION_KEYS, STATE_COLOR_PREFIX, defaultIconAction, domainOf } from './const';
-import { EditorRange, SliderEditorData, editorRange } from './editor-config';
+import { EditorRange, SliderEditorData, editorRange, isAttributeLimit } from './editor-config';
 import { t } from './i18n';
 import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardEditorData } from './types';
@@ -227,16 +227,12 @@ export function editorSchema(
                 column_min_width: '100px',
                 schema: [
                   // Empty fields show the entity's own value in grey; the device's limits apply.
-                  {
-                    name: 'min',
-                    default: range.min,
-                    selector: { number: numberField(range, range.lower, range.upper) },
-                  },
-                  {
-                    name: 'max',
-                    default: range.max,
-                    selector: { number: numberField(range, range.lower, range.upper) },
-                  },
+                  // A limit set to an attribute in YAML keeps an attribute picker.
+                  ...(['min', 'max'] as const).map((name) =>
+                    isAttributeLimit(ui[name]) && valueEntity
+                      ? { name, selector: { attribute: { entity_id: valueEntity.entity_id } } }
+                      : { name, default: range[name], selector: { number: numberField(range, range.lower, range.upper) } }
+                  ),
                   ...(ui.mode === 'slide'
                     ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
                     : []),

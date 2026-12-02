@@ -327,3 +327,14 @@ test('countdown from when the entity turned on', () => {
   assert.equal(m.formatCountdown(245), '4:05');
   assert.equal(m.formatCountdown(3845), '1:04:05');
 });
+
+test('slider limit from an attribute', () => {
+  const termo = e('water_heater.termo', 'performance', { current_temperature: 30, temperature: 60, min_temp: 40, max_temp: 80 });
+  const config = { type: 'x', entity: 'water_heater.termo', slider: { attribute: 'current_temperature', min: 25, max: 'temperature', controllable: false } };
+  const info = m.readSliderInfo(config, termo);
+  assert.equal(info.min, 25);
+  assert.equal(info.max, 60);
+  // The editor keeps the attribute name.
+  assert.equal(m.configFromEditorData(m.editorData(config, termo), termo).slider.max, 'temperature');
+});
+

@@ -113,7 +113,7 @@ Opciones propias:
 | `slider.value_source` | automático | `state` o `attribute`. |
 | `slider.attribute` | automático | Atributo numérico que se muestra y cambia. |
 | `slider.entity` | la entidad de la tarjeta | Toma el valor de otra entidad, por ejemplo el sensor de potencia de un enchufe. La tarjeta mantiene el estado, el icono y las acciones de su entidad, y muestra el valor mientras está encendida. |
-| `slider.min` / `slider.max` / `slider.step` | de la entidad | Rango del deslizador, en la unidad de la entidad (brillo 0–255, volumen 0–1). El editor muestra brillo y volumen en %. |
+| `slider.min` / `slider.max` / `slider.step` | de la entidad | Rango del deslizador, en la unidad de la entidad (brillo 0–255, volumen 0–1). El editor muestra brillo y volumen en %. `min` y `max` también pueden ser un atributo de la entidad (YAML), por ejemplo `max: temperature` para que la temperatura actual de un termo se llene hasta la objetivo. |
 | `slider.service` | – | Acción que se llama en lugar de la predeterminada, como `dominio.acción`. |
 | `slider.service_data` | – | Datos de esa acción. Se sustituyen `{{ value }}` y `{{ entity_id }}`. Sin destino, se usa la entidad de la tarjeta. |
 

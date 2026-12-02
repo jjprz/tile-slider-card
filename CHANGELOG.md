@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0
+
+- `slider.min` and `slider.max` can be the name of an attribute of the entity, e.g. `max: temperature`: a water heater's current temperature fills the card up to its target temperature. The editor keeps the attribute and shows an attribute picker for it.
+
 ## 1.11.0
 
 - New option **Countdown** (`countdown_duration`): while the entity is on, the state line shows the time left (`Open · 3:42`), counted from when it turned on. Cards without a slider of their own also show it as a read-only bar that shrinks to the start. The length comes from an entity (e.g. an `input_number` in minutes, or seconds/hours by its unit) or a number of minutes in YAML.

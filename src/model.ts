@@ -159,8 +159,11 @@ export function readSliderInfo(config: TileSliderCardConfig | undefined, entity:
 
   const range = defaultRange(entity, attribute, num(attribute === 'state' ? entity.state : entity.attributes?.[attribute]));
   const cfg = config?.slider || {};
-  const min = num(cfg.min, range.min)!;
-  const max = num(cfg.max, range.max)!;
+  // A limit can be an attribute of the entity, e.g. a water heater up to its target temperature.
+  const bound = (limit: number | string | undefined, fallback: number) =>
+    num(typeof limit === 'string' && isNaN(Number(limit)) ? entity.attributes?.[limit] : limit, fallback)!;
+  const min = bound(cfg.min, range.min);
+  const max = bound(cfg.max, range.max);
   const step = num(cfg.step, 0)! > 0 ? num(cfg.step)! : range.step > 0 ? range.step : 1;
   if (!(max > min)) return null;
 

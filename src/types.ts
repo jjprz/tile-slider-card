@@ -37,8 +37,9 @@ export type SliderConfig = {
   controllable?: boolean;
   value_source?: SliderValueSource;
   attribute?: string;
-  min?: number;
-  max?: number;
+  /** A number, or the name of an attribute of the value entity (e.g. max: temperature). */
+  min?: number | string;
+  max?: number | string;
   step?: number;
   service?: string;
   service_data?: Record<string, any>;
