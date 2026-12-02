@@ -99,7 +99,7 @@ Opciones propias:
 | Opción | Por defecto | Qué hace |
 | --- | --- | --- |
 | `icon_off` | – | Icono mientras la entidad está apagada (cerrada, en reposo…), por ejemplo `mdi:hvac-off`. |
-| `hide_state_when_off` | `false` | Oculta el estado mientras la entidad está apagada. |
+| `hide_state_when_off` | `false` | Oculta toda la línea del estado (estado y atributos) mientras la entidad está apagada. |
 | `hide_slider_when_off` | `false` | Oculta la barra mientras la entidad está apagada. |
 | `slider.enabled` | `true` | `false` quita el deslizador (editor: Modo → Oculto). |
 | `slider.controllable` | `true` | `false` muestra el valor sin dejar cambiarlo (editor: Modo → Solo mostrar). |

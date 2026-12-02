@@ -99,7 +99,7 @@ Extra options:
 | Option | Default | Description |
 | --- | --- | --- |
 | `icon_off` | – | Icon while the entity is off (closed, idle…), e.g. `mdi:hvac-off`. |
-| `hide_state_when_off` | `false` | Hides the state while the entity is off. |
+| `hide_state_when_off` | `false` | Hides the whole state line (state and attributes) while the entity is off. |
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- **Hide state when off** now hides the whole state line while off (state and attributes, e.g. the target temperature), so a single card looks like an "off" card with no state.
+
 ## 1.7.0
 
 - New option **Icon when off** (`icon_off`): another icon while the entity is off, e.g. `mdi:hvac-off` for an air conditioner.

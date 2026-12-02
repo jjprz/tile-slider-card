@@ -423,7 +423,10 @@ export class TileSliderCard extends HTMLElement {
   private visibleContent(entity: HassEntity): string[] {
     const content = stateContent(this._config!);
     const items = content === undefined ? ['state'] : Array.isArray(content) ? content : [content];
-    const result = showState(this._config!, entity) ? items : items.filter((item) => item !== 'state');
+    // "Hide state when off" hides the whole line while off (like a separate card for "off" with no state);
+    // "Hide state" only removes the state itself and keeps the attributes chosen.
+    const offHidden = this._config!.hide_state_when_off === true && entity.state === 'off';
+    const result = offHidden ? [] : showState(this._config!, entity) ? items : items.filter((item) => item !== 'state');
     // Same array when nothing changed, so state-display does not render again.
     const key = result.join('\u0000');
     if (key !== this._contentKey) {
