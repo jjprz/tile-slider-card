@@ -244,6 +244,8 @@ Code in `src/`:
 | `model.ts` | Slider values, ranges and the actions that change them (no DOM). |
 | `actions.ts` | Tap, hold and double tap actions (no DOM). |
 | `colors.ts` | Active state and colors, as in Home Assistant's frontend. |
+| `badges.ts` | Badge on the icon, with the same rules as the built-in tile card. |
+| `countdown.ts` | Countdown: length, time left and the bar (no DOM). |
 | `editor.ts`, `editor-schema.ts`, `editor-config.ts` | Visual editor, its form and the conversion between the form and the YAML. |
 | `i18n.ts`, `strings.json` | Translations: Home Assistant's own texts first, then this card's. |
 | `dom.ts`, `styles.ts`, `const.ts`, `types.ts` | Helpers, styles, constants and types. |

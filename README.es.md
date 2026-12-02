@@ -244,6 +244,8 @@ Código en `src/`:
 | `model.ts` | Valores, rangos y acciones que los cambian (sin DOM). |
 | `actions.ts` | Acciones de tocar, mantener y doble toque (sin DOM). |
 | `colors.ts` | Estado activo y colores, como en el frontend de Home Assistant. |
+| `badges.ts` | Insignia del icono, con las mismas reglas que la tarjeta Tile de serie. |
+| `countdown.ts` | Cuenta atrás: duración, tiempo restante y barra (sin DOM). |
 | `editor.ts`, `editor-schema.ts`, `editor-config.ts` | Editor visual, su formulario y la conversión entre el formulario y el YAML. |
 | `i18n.ts`, `strings.json` | Traducciones: primero los textos de Home Assistant, después los de la tarjeta. |
 | `dom.ts`, `styles.ts`, `const.ts`, `types.ts` | Utilidades, estilos, constantes y tipos. |
