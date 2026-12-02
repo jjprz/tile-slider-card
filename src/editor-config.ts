@@ -80,7 +80,7 @@ export function configFromEditorData(
   delete config.icon_action;
   // Kept only with features and when inline (bottom is the default, as in the built-in tile card).
   if (!config.features?.length || config.features_position !== 'inline' || config.vertical) delete config.features_position;
-  if (!config.state_content || (Array.isArray(config.state_content) && !config.state_content.length)) {
+  if (config.hide_state || !config.state_content || (Array.isArray(config.state_content) && !config.state_content.length)) {
     delete config.state_content;
   }
   if (config.hide_state) delete config.hide_state_when_off;

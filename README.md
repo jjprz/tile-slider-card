@@ -112,7 +112,7 @@ Extra options:
 | `slider.service` | – | Action called instead of the default one, as `domain.action`. |
 | `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
 
-`hide_state` hides the state itself, but any attribute chosen in `state_content` is still shown.
+`hide_state` hides the whole state line, as in the Tile card. "When off" options apply to any inactive state (off, closed, idle…), the same rule Home Assistant uses for the grey color.
 
 ## Examples
 
@@ -192,6 +192,7 @@ Existing cards keep working. Options of older versions (`state.show`, `display_a
 
 Two changes to be aware of:
 
+- `hide_state` hides the whole state line, as in the Tile card (before, attributes in `state_content` were still shown). To show only attributes, leave `hide_state` off and choose them in `state_content`.
 - Like the Tile card, the icon only toggles entities that can be toggled. For covers, climate and similar entities the icon does nothing unless you set `icon_tap_action`.
 - `climate` and `water_heater` now use `max_temp` as the top of the slider.
 - Lights that only turn on and off, fans without speed and media players that are off no longer show a slider that did nothing.

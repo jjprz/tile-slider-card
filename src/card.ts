@@ -259,7 +259,8 @@ export class TileSliderCard extends HTMLElement {
       'fixed-info-height': this._layout === 'grid' && (config as any).grid_options?.rows !== 'auto',
       'has-slider': !!slider,
       controllable,
-      'no-slider-color': config.hide_slider_when_off === true && entity.state === 'off',
+      // "When off" means any inactive state (off, closed, idle…), the same rule as the grey color.
+      'no-slider-color': config.hide_slider_when_off === true && !stateActive(entity),
       'vertical-slider': vertical,
       'show-handle': config.slider?.show_handle === true && !!slider,
       'has-features': !!featureLayout(config).below.length,
@@ -423,10 +424,10 @@ export class TileSliderCard extends HTMLElement {
   private visibleContent(entity: HassEntity): string[] {
     const content = stateContent(this._config!);
     const items = content === undefined ? ['state'] : Array.isArray(content) ? content : [content];
-    // "Hide state when off" hides the whole line while off (like a separate card for "off" with no state);
-    // "Hide state" only removes the state itself and keeps the attributes chosen.
-    const offHidden = this._config!.hide_state_when_off === true && entity.state === 'off';
-    const result = offHidden ? [] : showState(this._config!, entity) ? items : items.filter((item) => item !== 'state');
+    const config = this._config!;
+    // Same as the built-in tile card: "Hide state" hides the whole line; "Hide state when off" does it while inactive.
+    const hidden = config.hide_state || config.state?.show === false || (config.hide_state_when_off === true && !stateActive(entity));
+    const result = hidden ? [] : items;
     // Same array when nothing changed, so state-display does not render again.
     const key = result.join('\u0000');
     if (key !== this._contentKey) {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0
+
+- **Hide state** now hides the whole state line, as in the built-in tile card (before, attributes in `state_content` were still shown). To show only attributes, choose them in `state_content` without the state. As in the tile card editor, State content is not offered while the state is hidden.
+- **Hide state when off** and **No slider color when off** apply to any inactive state (off, closed, idle, standby…), the same rule as the grey color.
+
 ## 1.7.1
 
 - **Hide state when off** now hides the whole state line while off (state and attributes, e.g. the target temperature), so a single card looks like an "off" card with no state.

@@ -112,7 +112,7 @@ Opciones propias:
 | `slider.service` | – | Acción que se llama en lugar de la predeterminada, como `dominio.acción`. |
 | `slider.service_data` | – | Datos de esa acción. Se sustituyen `{{ value }}` y `{{ entity_id }}`. Sin destino, se usa la entidad de la tarjeta. |
 
-`hide_state` oculta el estado, pero los atributos elegidos en `state_content` se siguen mostrando.
+`hide_state` oculta toda la línea del estado, como en la tarjeta Tile. Las opciones «si está apagado» valen para cualquier estado inactivo (apagado, cerrado, en reposo…), la misma regla que usa Home Assistant para el color gris.
 
 ## Ejemplos
 
@@ -192,6 +192,7 @@ Las tarjetas que ya tienes siguen funcionando. Las opciones antiguas (`state.sho
 
 Cambios a tener en cuenta:
 
+- `hide_state` oculta toda la línea del estado, como en la tarjeta Tile (antes se seguían viendo los atributos de `state_content`). Para mostrar solo atributos, deja `hide_state` desactivado y elígelos en `state_content`.
 - Como en la tarjeta Tile, el icono solo enciende y apaga lo que se puede encender y apagar. En persianas, climatizadores y similares el icono no hace nada si no pones `icon_tap_action`.
 - `climate` y `water_heater` usan ahora `max_temp` como tope del deslizador.
 - Las luces que solo encienden y apagan, los ventiladores sin velocidad y los reproductores apagados ya no muestran un deslizador que no hacía nada.

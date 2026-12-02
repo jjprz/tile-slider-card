@@ -97,11 +97,16 @@ export function editorSchema(
             ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
           ],
         },
-        {
-          name: 'state_content',
-          selector: { ui_state_content: { allow_context: true } },
-          context: { filter_entity: 'entity' },
-        },
+        // As in the built-in tile card editor: no state content when the state is hidden.
+        ...(data.hide_state
+          ? []
+          : [
+              {
+                name: 'state_content',
+                selector: { ui_state_content: { allow_context: true } },
+                context: { filter_entity: 'entity' },
+              },
+            ]),
         ...(showTimeFormat ? [{ name: 'time_format', selector: { ui_time_format: {} } }] : []),
         {
           name: 'content_layout',

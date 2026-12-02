@@ -147,7 +147,7 @@ test('editor: opening and saving keeps the configuration', () => {
   const configs = [
     [{ type: 'custom:tile-slider-card', entity: 'light.a' }, e('light.a', 'on', { brightness: 3 })],
     [{ type: 'custom:tile-slider-card', entity: 'sensor.p', slider: { min: 0, max: 80 } }, e('sensor.p', '12', { unit_of_measurement: 'W' })],
-    [{ type: 'custom:tile-slider-card', entity: 'water_heater.termo', hide_state: true, state_content: ['current_temperature'], slider: { attribute: 'current_temperature', min: 25 } }, termo],
+    [{ type: 'custom:tile-slider-card', entity: 'water_heater.termo', state_content: ['current_temperature'], slider: { attribute: 'current_temperature', min: 25 } }, termo],
     [{ type: 'custom:tile-slider-card', entity: 'light.a', vertical: true, slider: { enabled: false } }, e('light.a', 'off')],
     [{ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { controllable: false, attribute: 'current_tilt_position' } }, e('cover.a', 'open', { current_position: 3, current_tilt_position: 9, supported_features: 255 })],
   ];
@@ -273,4 +273,10 @@ test('editor: icon when off is kept, and removed when empty', () => {
   const config = { type: 'x', entity: 'climate.a', icon_off: 'mdi:hvac-off' };
   assert.deepEqual(m.configFromEditorData(m.editorData(config, ac), ac), config);
   assert.equal(m.configFromEditorData({ ...m.editorData(config, ac), icon_off: '' }, ac).icon_off, undefined);
+});
+
+test('editor: hide state removes the state content, as in the built-in tile card', () => {
+  const termo = e('water_heater.termo', 'off', { current_temperature: 48, min_temp: 30, max_temp: 75 });
+  const config = { type: 'x', entity: 'water_heater.termo', hide_state: true, state_content: ['current_temperature'] };
+  assert.deepEqual(m.configFromEditorData(m.editorData(config, termo), termo), { type: 'x', entity: 'water_heater.termo', hide_state: true });
 });

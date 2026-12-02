@@ -1,3 +1,4 @@
+import { stateActive } from './colors';
 import { TIMESTAMP_CONTENTS, TIMESTAMP_STATE_DOMAINS, UNAVAILABLE_STATES, domainOf } from './const';
 import { blankBeforePercent, languageOf } from './i18n';
 import { HassEntity, HomeAssistant, SliderInfo, TileSliderCardConfig } from './types';
@@ -269,7 +270,7 @@ export function stateContent(config: TileSliderCardConfig): string | string[] | 
 
 export function showState(config: TileSliderCardConfig, entity: HassEntity): boolean {
   if (config.hide_state || config.state?.show === false) return false;
-  return !(config.hide_state_when_off && entity.state === 'off');
+  return !(config.hide_state_when_off && !stateActive(entity));
 }
 
 export function entityPictureUrl(hass: HomeAssistant | undefined, entity: HassEntity): string | undefined {
