@@ -88,7 +88,12 @@ export const STYLES = `
     bottom: calc(var(--tile-slider-start, 0) * 100%);
     transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
   }
-  ha-card:not(.has-slider) .fill,
+  /* Countdown bar: one step per second, at an even pace. */
+  ha-card.countdown-bar .fill {
+    display: block;
+    transition: inset-inline-end 1s linear, background-color 180ms ease-in-out;
+  }
+  ha-card:not(.has-slider):not(.countdown-bar) .fill,
   ha-card.no-slider-color:not(.editing) .fill {
     display: none;
   }
@@ -289,6 +294,7 @@ export const STYLES = `
   }
   @media (prefers-reduced-motion: reduce) {
     .fill,
+    ha-card.countdown-bar .fill,
     .handle {
       transition: none;
     }

@@ -310,3 +310,20 @@ test('badge by another entity, or no badge', () => {
   assert.deepEqual(hidden, { ...base, hide_badge: true });
   assert.deepEqual(m.configFromEditorData(m.editorData({ ...base, badge_entity: '', hide_badge: false }, termo), termo), base);
 });
+
+test('countdown from when the entity turned on', () => {
+  const states = { 'input_number.d': e('input_number.d', '5', { unit_of_measurement: 'min' }), 'number.s': e('number.s', '90', { unit_of_measurement: 's' }) };
+  assert.equal(m.countdownSeconds('input_number.d', states), 300);
+  assert.equal(m.countdownSeconds('number.s', states), 90);
+  assert.equal(m.countdownSeconds(2, states), 120);
+  assert.equal(m.countdownSeconds('input_number.missing', states), undefined);
+  const start = Date.parse('2026-12-02T10:00:00Z');
+  const open = { ...e('valve.patio', 'open'), last_changed: '2026-12-02T10:00:00Z' };
+  assert.equal(m.countdownLeft(open, 300, start + 1000), 299);
+  assert.equal(m.countdownLeft(open, 300, start + 301000), undefined);
+  assert.equal(m.countdownLeft({ ...open, state: 'closed' }, 300, start), undefined);
+  assert.equal(m.countdownRatio(open, 300, start + 75000), 0.75);
+  assert.equal(m.countdownRatio(open, 300, start + 400000), 0);
+  assert.equal(m.formatCountdown(245), '4:05');
+  assert.equal(m.formatCountdown(3845), '1:04:05');
+});

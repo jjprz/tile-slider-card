@@ -27,7 +27,9 @@
     "state_colors": "Colors by state",
     "badge_entity": "Badge by entity",
     "badge_entity_helper": "Optional. A small icon on the card's icon with the state of this entity (e.g. what a water heater is doing). Shown only while the card's entity is on.",
-    "hide_badge": "Hide badge"
+    "hide_badge": "Hide badge",
+    "countdown_duration": "Countdown",
+    "countdown_duration_helper": "Optional. Entity with the length (e.g. an input_number in minutes). While on, the state line shows the time left, counted from when it turned on."
   },
   "es": {
     "service": "Acción personalizada",
@@ -53,7 +55,9 @@
     "state_colors": "Colores por estado",
     "badge_entity": "Insignia según la entidad",
     "badge_entity_helper": "Opcional. Un icono pequeño sobre el de la tarjeta con el estado de esta entidad (por ejemplo, qué está haciendo un termo). Solo se ve si la entidad de la tarjeta está encendida.",
-    "hide_badge": "Ocultar insignia"
+    "hide_badge": "Ocultar insignia",
+    "countdown_duration": "Cuenta atrás",
+    "countdown_duration_helper": "Opcional. Entidad con la duración (por ejemplo, un input_number en minutos). Encendida, la línea de estado muestra el tiempo que queda, contado desde que se encendió."
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -79,7 +83,9 @@
     "state_colors": "Colors per estat",
     "badge_entity": "Insígnia segons l'entitat",
     "badge_entity_helper": "Opcional. Una icona petita sobre la de la targeta amb l'estat d'aquesta entitat (per exemple, què fa un termo). Només es veu si l'entitat de la targeta està encesa.",
-    "hide_badge": "Amaga la insígnia"
+    "hide_badge": "Amaga la insígnia",
+    "countdown_duration": "Compte enrere",
+    "countdown_duration_helper": "Opcional. Entitat amb la durada (per exemple, un input_number en minuts). Quan està encesa, la línia d'estat mostra el temps que queda, comptat des que es va encendre."
   },
   "fr": {
     "service": "Action personnalisée",
@@ -105,7 +111,9 @@
     "state_colors": "Couleurs par état",
     "badge_entity": "Badge selon l'entité",
     "badge_entity_helper": "Facultatif. Une petite icône sur celle de la carte avec l'état de cette entité (par exemple, ce que fait un chauffe-eau). Visible uniquement si l'entité de la carte est allumée.",
-    "hide_badge": "Masquer le badge"
+    "hide_badge": "Masquer le badge",
+    "countdown_duration": "Compte à rebours",
+    "countdown_duration_helper": "Facultatif. Entité avec la durée (par exemple, un input_number en minutes). Allumée, la ligne d'état affiche le temps restant, compté depuis l'allumage."
   },
   "de": {
     "service": "Eigene Aktion",
@@ -131,7 +139,9 @@
     "state_colors": "Farben nach Status",
     "badge_entity": "Badge nach Entität",
     "badge_entity_helper": "Optional. Ein kleines Symbol auf dem Kartensymbol mit dem Zustand dieser Entität (z. B. was ein Warmwasserbereiter gerade macht). Nur sichtbar, wenn die Entität der Karte eingeschaltet ist.",
-    "hide_badge": "Badge ausblenden"
+    "hide_badge": "Badge ausblenden",
+    "countdown_duration": "Countdown",
+    "countdown_duration_helper": "Optional. Entität mit der Dauer (z. B. ein input_number in Minuten). Eingeschaltet zeigt die Statuszeile die verbleibende Zeit, gezählt ab dem Einschalten."
   },
   "it": {
     "service": "Azione personalizzata",
@@ -157,7 +167,9 @@
     "state_colors": "Colori per stato",
     "badge_entity": "Badge in base all'entità",
     "badge_entity_helper": "Facoltativo. Una piccola icona su quella della scheda con lo stato di questa entità (ad esempio, cosa sta facendo uno scaldabagno). Visibile solo se l'entità della scheda è accesa.",
-    "hide_badge": "Nascondi badge"
+    "hide_badge": "Nascondi badge",
+    "countdown_duration": "Conto alla rovescia",
+    "countdown_duration_helper": "Facoltativo. Entità con la durata (ad esempio un input_number in minuti). Da accesa, la riga di stato mostra il tempo rimanente, contato dall'accensione."
   },
   "pt": {
     "service": "Ação personalizada",
@@ -183,7 +195,9 @@
     "state_colors": "Cores por estado",
     "badge_entity": "Emblema conforme a entidade",
     "badge_entity_helper": "Opcional. Um pequeno ícone sobre o do cartão com o estado desta entidade (por exemplo, o que um termoacumulador está a fazer). Só aparece se a entidade do cartão estiver ligada.",
-    "hide_badge": "Ocultar emblema"
+    "hide_badge": "Ocultar emblema",
+    "countdown_duration": "Contagem decrescente",
+    "countdown_duration_helper": "Opcional. Entidade com a duração (por exemplo, um input_number em minutos). Ligada, a linha de estado mostra o tempo restante, contado desde que foi ligada."
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -209,7 +223,9 @@
     "state_colors": "Kleuren per status",
     "badge_entity": "Badge op basis van entiteit",
     "badge_entity_helper": "Optioneel. Een klein pictogram op dat van de kaart met de status van deze entiteit (bijvoorbeeld wat een boiler doet). Alleen zichtbaar als de entiteit van de kaart aan staat.",
-    "hide_badge": "Badge verbergen"
+    "hide_badge": "Badge verbergen",
+    "countdown_duration": "Aftellen",
+    "countdown_duration_helper": "Optioneel. Entiteit met de duur (bijvoorbeeld een input_number in minuten). Als die aan is, toont de statusregel de resterende tijd, geteld vanaf het inschakelen."
   },
   "pl": {
     "service": "Własna akcja",
@@ -235,7 +251,9 @@
     "state_colors": "Kolory według stanu",
     "badge_entity": "Plakietka według encji",
     "badge_entity_helper": "Opcjonalnie. Mała ikona na ikonie karty ze stanem tej encji (np. co robi podgrzewacz wody). Widoczna tylko, gdy encja karty jest włączona.",
-    "hide_badge": "Ukryj plakietkę"
+    "hide_badge": "Ukryj plakietkę",
+    "countdown_duration": "Odliczanie",
+    "countdown_duration_helper": "Opcjonalnie. Encja z czasem trwania (np. input_number w minutach). Po włączeniu wiersz stanu pokazuje pozostały czas, liczony od włączenia."
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -261,7 +279,9 @@
     "state_colors": "Färger per status",
     "badge_entity": "Bricka efter entitet",
     "badge_entity_helper": "Valfritt. En liten ikon på kortets ikon med tillståndet för denna entitet (t.ex. vad en varmvattenberedare gör). Visas bara när kortets entitet är på.",
-    "hide_badge": "Dölj bricka"
+    "hide_badge": "Dölj bricka",
+    "countdown_duration": "Nedräkning",
+    "countdown_duration_helper": "Valfritt. Entitet med längden (t.ex. ett input_number i minuter). När den är på visar statusraden återstående tid, räknat från när den slogs på."
   },
   "da": {
     "service": "Egen handling",
@@ -287,7 +307,9 @@
     "state_colors": "Farver pr. tilstand",
     "badge_entity": "Badge efter entitet",
     "badge_entity_helper": "Valgfrit. Et lille ikon på kortets ikon med denne entitets tilstand (f.eks. hvad en vandvarmer laver). Vises kun, når kortets entitet er tændt.",
-    "hide_badge": "Skjul badge"
+    "hide_badge": "Skjul badge",
+    "countdown_duration": "Nedtælling",
+    "countdown_duration_helper": "Valgfrit. Entitet med varigheden (f.eks. et input_number i minutter). Når den er tændt, viser statuslinjen den resterende tid, talt fra den blev tændt."
   },
   "nb": {
     "service": "Egen handling",
@@ -313,7 +335,9 @@
     "state_colors": "Farger per tilstand",
     "badge_entity": "Merke etter entitet",
     "badge_entity_helper": "Valgfritt. Et lite ikon på kortets ikon med tilstanden til denne entiteten (f.eks. hva en varmtvannsbereder gjør). Vises bare når kortets entitet er på.",
-    "hide_badge": "Skjul merke"
+    "hide_badge": "Skjul merke",
+    "countdown_duration": "Nedtelling",
+    "countdown_duration_helper": "Valgfritt. Entitet med varigheten (f.eks. et input_number i minutter). Når den er på, viser statuslinjen gjenstående tid, regnet fra den ble slått på."
   },
   "fi": {
     "service": "Oma toiminto",
@@ -339,7 +363,9 @@
     "state_colors": "Värit tilan mukaan",
     "badge_entity": "Merkki entiteetin mukaan",
     "badge_entity_helper": "Valinnainen. Pieni kuvake kortin kuvakkeen päällä, joka näyttää tämän entiteetin tilan (esim. mitä lämminvesivaraaja tekee). Näkyy vain, kun kortin entiteetti on päällä.",
-    "hide_badge": "Piilota merkki"
+    "hide_badge": "Piilota merkki",
+    "countdown_duration": "Lähtölaskenta",
+    "countdown_duration_helper": "Valinnainen. Entiteetti, jossa on kesto (esim. input_number minuutteina). Päällä ollessa tilarivi näyttää jäljellä olevan ajan päällekytkennästä laskien."
   },
   "cs": {
     "service": "Vlastní akce",
@@ -365,7 +391,9 @@
     "state_colors": "Barvy podle stavu",
     "badge_entity": "Odznak podle entity",
     "badge_entity_helper": "Volitelné. Malá ikona na ikoně karty se stavem této entity (např. co dělá ohřívač vody). Zobrazí se jen, když je entita karty zapnutá.",
-    "hide_badge": "Skrýt odznak"
+    "hide_badge": "Skrýt odznak",
+    "countdown_duration": "Odpočet",
+    "countdown_duration_helper": "Volitelné. Entita s délkou trvání (např. input_number v minutách). Když je zapnutá, řádek stavu ukazuje zbývající čas počítaný od zapnutí."
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -391,7 +419,9 @@
     "state_colors": "Farby podľa stavu",
     "badge_entity": "Odznak podľa entity",
     "badge_entity_helper": "Voliteľné. Malá ikona na ikone karty so stavom tejto entity (napr. čo robí ohrievač vody). Zobrazí sa len, keď je entita karty zapnutá.",
-    "hide_badge": "Skryť odznak"
+    "hide_badge": "Skryť odznak",
+    "countdown_duration": "Odpočítavanie",
+    "countdown_duration_helper": "Voliteľné. Entita s dĺžkou trvania (napr. input_number v minútach). Keď je zapnutá, riadok stavu ukazuje zostávajúci čas počítaný od zapnutia."
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -417,7 +447,9 @@
     "state_colors": "Színek állapot szerint",
     "badge_entity": "Jelvény entitás szerint",
     "badge_entity_helper": "Opcionális. Kis ikon a kártya ikonján ennek az entitásnak az állapotával (pl. mit csinál egy vízmelegítő). Csak akkor látszik, ha a kártya entitása be van kapcsolva.",
-    "hide_badge": "Jelvény elrejtése"
+    "hide_badge": "Jelvény elrejtése",
+    "countdown_duration": "Visszaszámlálás",
+    "countdown_duration_helper": "Opcionális. Az időtartamot tartalmazó entitás (pl. input_number percben). Bekapcsolva az állapotsor a hátralévő időt mutatja, a bekapcsolástól számítva."
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -443,7 +475,9 @@
     "state_colors": "Culori după stare",
     "badge_entity": "Insignă după entitate",
     "badge_entity_helper": "Opțional. O pictogramă mică peste cea a cardului cu starea acestei entități (de ex. ce face un boiler). Apare doar când entitatea cardului este pornită.",
-    "hide_badge": "Ascunde insigna"
+    "hide_badge": "Ascunde insigna",
+    "countdown_duration": "Numărătoare inversă",
+    "countdown_duration_helper": "Opțional. Entitate cu durata (de ex. un input_number în minute). Când este pornită, linia de stare arată timpul rămas, numărat de la pornire."
   },
   "ru": {
     "service": "Своё действие",
@@ -469,7 +503,9 @@
     "state_colors": "Цвета по состоянию",
     "badge_entity": "Значок по объекту",
     "badge_entity_helper": "Необязательно. Маленький значок на иконке карточки с состоянием этого объекта (например, что делает водонагреватель). Показывается, только когда объект карточки включён.",
-    "hide_badge": "Скрыть значок"
+    "hide_badge": "Скрыть значок",
+    "countdown_duration": "Обратный отсчёт",
+    "countdown_duration_helper": "Необязательно. Объект с длительностью (например, input_number в минутах). Во включённом состоянии строка статуса показывает оставшееся время с момента включения."
   },
   "uk": {
     "service": "Власна дія",
@@ -495,7 +531,9 @@
     "state_colors": "Кольори за станом",
     "badge_entity": "Значок за обʼєктом",
     "badge_entity_helper": "Необовʼязково. Маленький значок на іконці картки зі станом цього обʼєкта (наприклад, що робить водонагрівач). Показується, лише коли обʼєкт картки увімкнено.",
-    "hide_badge": "Сховати значок"
+    "hide_badge": "Сховати значок",
+    "countdown_duration": "Зворотний відлік",
+    "countdown_duration_helper": "Необовʼязково. Обʼєкт із тривалістю (наприклад, input_number у хвилинах). Коли увімкнено, рядок стану показує час, що залишився, від моменту увімкнення."
   },
   "tr": {
     "service": "Özel eylem",
@@ -521,7 +559,9 @@
     "state_colors": "Duruma göre renkler",
     "badge_entity": "Varlığa göre rozet",
     "badge_entity_helper": "İsteğe bağlı. Kart simgesinin üzerinde bu varlığın durumunu gösteren küçük bir simge (örn. bir su ısıtıcısının ne yaptığı). Yalnızca kartın varlığı açıkken görünür.",
-    "hide_badge": "Rozeti gizle"
+    "hide_badge": "Rozeti gizle",
+    "countdown_duration": "Geri sayım",
+    "countdown_duration_helper": "İsteğe bağlı. Süreyi içeren varlık (örn. dakika cinsinden bir input_number). Açıkken durum satırı, açıldığı andan itibaren kalan süreyi gösterir."
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -547,7 +587,9 @@
     "state_colors": "Χρώματα ανά κατάσταση",
     "badge_entity": "Σήμα βάσει οντότητας",
     "badge_entity_helper": "Προαιρετικό. Ένα μικρό εικονίδιο πάνω σε αυτό της κάρτας με την κατάσταση αυτής της οντότητας (π.χ. τι κάνει ένας θερμοσίφωνας). Εμφανίζεται μόνο όταν η οντότητα της κάρτας είναι ενεργή.",
-    "hide_badge": "Απόκρυψη σήματος"
+    "hide_badge": "Απόκρυψη σήματος",
+    "countdown_duration": "Αντίστροφη μέτρηση",
+    "countdown_duration_helper": "Προαιρετικό. Οντότητα με τη διάρκεια (π.χ. ένα input_number σε λεπτά). Όταν είναι ενεργή, η γραμμή κατάστασης δείχνει τον χρόνο που απομένει από την ενεργοποίηση."
   },
   "ja": {
     "service": "カスタムアクション",
@@ -573,7 +615,9 @@
     "state_colors": "状態ごとの色",
     "badge_entity": "エンティティによるバッジ",
     "badge_entity_helper": "任意。このエンティティの状態を示す小さなアイコンをカードのアイコンに表示します（例: 給湯器の動作）。カードのエンティティがオンのときだけ表示されます。",
-    "hide_badge": "バッジを非表示"
+    "hide_badge": "バッジを非表示",
+    "countdown_duration": "カウントダウン",
+    "countdown_duration_helper": "任意。長さを持つエンティティ（例: 分単位の input_number）。オンの間、状態行にオンになってからの残り時間を表示します。"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -599,7 +643,9 @@
     "state_colors": "상태별 색상",
     "badge_entity": "엔터티별 배지",
     "badge_entity_helper": "선택 사항. 카드 아이콘 위에 이 엔터티의 상태를 작은 아이콘으로 표시합니다(예: 온수기의 동작). 카드의 엔터티가 켜져 있을 때만 표시됩니다.",
-    "hide_badge": "배지 숨기기"
+    "hide_badge": "배지 숨기기",
+    "countdown_duration": "카운트다운",
+    "countdown_duration_helper": "선택 사항. 지속 시간이 담긴 엔터티(예: 분 단위 input_number). 켜져 있는 동안 상태 줄에 켜진 시점부터의 남은 시간을 표시합니다."
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -625,7 +671,9 @@
     "state_colors": "按状态的颜色",
     "badge_entity": "按实体显示徽章",
     "badge_entity_helper": "可选。在卡片图标上用小图标显示此实体的状态（例如热水器正在做什么）。仅在卡片实体开启时显示。",
-    "hide_badge": "隐藏徽章"
+    "hide_badge": "隐藏徽章",
+    "countdown_duration": "倒计时",
+    "countdown_duration_helper": "可选。包含时长的实体（例如以分钟为单位的 input_number）。开启时，状态行显示自开启起的剩余时间。"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -651,7 +699,9 @@
     "state_colors": "依狀態的顏色",
     "badge_entity": "依實體顯示徽章",
     "badge_entity_helper": "選用。在卡片圖示上以小圖示顯示此實體的狀態（例如熱水器正在做什麼）。僅在卡片實體開啟時顯示。",
-    "hide_badge": "隱藏徽章"
+    "hide_badge": "隱藏徽章",
+    "countdown_duration": "倒數計時",
+    "countdown_duration_helper": "選用。包含時長的實體（例如以分鐘為單位的 input_number）。開啟時，狀態列顯示自開啟起的剩餘時間。"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -677,7 +727,9 @@
     "state_colors": "Cores por estado",
     "badge_entity": "Insignia segundo a entidade",
     "badge_entity_helper": "Opcional. Unha icona pequena sobre a da tarxeta co estado desta entidade (por exemplo, que fai un termo). Só se ve se a entidade da tarxeta está acendida.",
-    "hide_badge": "Ocultar insignia"
+    "hide_badge": "Ocultar insignia",
+    "countdown_duration": "Conta atrás",
+    "countdown_duration_helper": "Opcional. Entidade coa duración (por exemplo, un input_number en minutos). Acendida, a liña de estado mostra o tempo que queda, contado desde que se acendeu."
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -703,7 +755,9 @@
     "state_colors": "Koloreak egoeraren arabera",
     "badge_entity": "Txapa entitatearen arabera",
     "badge_entity_helper": "Aukerakoa. Ikono txiki bat txartelaren ikonoaren gainean, entitate honen egoerarekin (adibidez, ur-berogailu batek zer egiten duen). Txartelaren entitatea piztuta dagoenean bakarrik ikusten da.",
-    "hide_badge": "Ezkutatu txapa"
+    "hide_badge": "Ezkutatu txapa",
+    "countdown_duration": "Atzera kontaketa",
+    "countdown_duration_helper": "Aukerakoa. Iraupena duen entitatea (adibidez, minututan input_number bat). Piztuta dagoenean, egoera-lerroak geratzen den denbora erakusten du, piztu zenetik zenbatuta."
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -729,7 +783,9 @@
     "state_colors": "Kleure per toestand",
     "badge_entity": "Kenteken volgens entiteit",
     "badge_entity_helper": "Opsioneel. 'n Klein ikoon op die kaart se ikoon met die toestand van hierdie entiteit (bv. wat 'n warmwatertoestel doen). Slegs sigbaar as die kaart se entiteit aan is.",
-    "hide_badge": "Versteek kenteken"
+    "hide_badge": "Versteek kenteken",
+    "countdown_duration": "Aftelling",
+    "countdown_duration_helper": "Opsioneel. Entiteit met die tydsduur (bv. 'n input_number in minute). Terwyl dit aan is, wys die statusreël die oorblywende tyd vandat dit aangeskakel is."
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -755,7 +811,9 @@
     "state_colors": "الألوان حسب الحالة",
     "badge_entity": "شارة حسب الكيان",
     "badge_entity_helper": "اختياري. أيقونة صغيرة على أيقونة البطاقة تعرض حالة هذا الكيان (مثل ما يفعله سخان الماء). تظهر فقط عندما يكون كيان البطاقة قيد التشغيل.",
-    "hide_badge": "إخفاء الشارة"
+    "hide_badge": "إخفاء الشارة",
+    "countdown_duration": "عد تنازلي",
+    "countdown_duration_helper": "اختياري. كيان يحمل المدة (مثل input_number بالدقائق). أثناء التشغيل يعرض سطر الحالة الوقت المتبقي محسوبًا من لحظة التشغيل."
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -781,7 +839,9 @@
     "state_colors": "Цветове по състояние",
     "badge_entity": "Значка според обекта",
     "badge_entity_helper": "По избор. Малка икона върху тази на картата със състоянието на този обект (напр. какво прави бойлерът). Показва се само когато обектът на картата е включен.",
-    "hide_badge": "Скриване на значката"
+    "hide_badge": "Скриване на значката",
+    "countdown_duration": "Обратно броене",
+    "countdown_duration_helper": "По избор. Обект с продължителността (напр. input_number в минути). Докато е включен, редът на състоянието показва оставащото време от включването."
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -807,7 +867,9 @@
     "state_colors": "অবস্থা অনুযায়ী রং",
     "badge_entity": "সত্তা অনুযায়ী ব্যাজ",
     "badge_entity_helper": "ঐচ্ছিক। কার্ডের আইকনের উপর এই সত্তার অবস্থা দেখানো একটি ছোট আইকন (যেমন ওয়াটার হিটার কী করছে)। কার্ডের সত্তা চালু থাকলেই কেবল দেখা যায়।",
-    "hide_badge": "ব্যাজ লুকান"
+    "hide_badge": "ব্যাজ লুকান",
+    "countdown_duration": "কাউন্টডাউন",
+    "countdown_duration_helper": "ঐচ্ছিক। সময়কাল সহ সত্তা (যেমন মিনিটে একটি input_number)। চালু থাকাকালীন অবস্থার লাইনে চালু হওয়ার পর থেকে বাকি সময় দেখায়।"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -833,7 +895,9 @@
     "state_colors": "Boje prema stanju",
     "badge_entity": "Značka prema entitetu",
     "badge_entity_helper": "Opcionalno. Mala ikona na ikoni kartice sa stanjem ovog entiteta (npr. šta radi bojler). Vidljiva samo kada je entitet kartice uključen.",
-    "hide_badge": "Sakrij značku"
+    "hide_badge": "Sakrij značku",
+    "countdown_duration": "Odbrojavanje",
+    "countdown_duration_helper": "Opcionalno. Entitet s trajanjem (npr. input_number u minutama). Dok je uključen, red stanja prikazuje preostalo vrijeme od uključivanja."
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -859,7 +923,9 @@
     "state_colors": "Lliwiau yn ôl cyflwr",
     "badge_entity": "Bathodyn yn ôl endid",
     "badge_entity_helper": "Dewisol. Eicon bach ar eicon y cerdyn gyda chyflwr yr endid hwn (e.e. beth mae gwresogydd dŵr yn ei wneud). Dim ond yn ymddangos pan fydd endid y cerdyn ymlaen.",
-    "hide_badge": "Cuddio bathodyn"
+    "hide_badge": "Cuddio bathodyn",
+    "countdown_duration": "Cyfrif i lawr",
+    "countdown_duration_helper": "Dewisol. Endid gyda'r hyd (e.e. input_number mewn munudau). Tra mae ymlaen, mae'r llinell gyflwr yn dangos yr amser sy'n weddill ers ei droi ymlaen."
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -885,7 +951,9 @@
     "state_colors": "Koloroj laŭ stato",
     "badge_entity": "Insigno laŭ ento",
     "badge_entity_helper": "Nedeviga. Malgranda piktogramo sur tiu de la karto kun la stato de ĉi tiu ento (ekz. kion faras akvovarmigilo). Videbla nur kiam la ento de la karto estas ŝaltita.",
-    "hide_badge": "Kaŝi insignon"
+    "hide_badge": "Kaŝi insignon",
+    "countdown_duration": "Retronombrado",
+    "countdown_duration_helper": "Nedeviga. Ento kun la daŭro (ekz. input_number en minutoj). Dum ŝaltita, la stata linio montras la restantan tempon ekde la ŝalto."
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -911,7 +979,9 @@
     "state_colors": "Värvid oleku järgi",
     "badge_entity": "Märk olemi järgi",
     "badge_entity_helper": "Valikuline. Väike ikoon kaardi ikoonil selle olemi olekuga (nt mida boiler teeb). Kuvatakse ainult siis, kui kaardi olem on sees.",
-    "hide_badge": "Peida märk"
+    "hide_badge": "Peida märk",
+    "countdown_duration": "Pöördloendus",
+    "countdown_duration_helper": "Valikuline. Kestusega olem (nt input_number minutites). Sisselülitatuna näitab olekurida sisselülitamisest järelejäänud aega."
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -937,7 +1007,9 @@
     "state_colors": "رنگ‌ها بر اساس وضعیت",
     "badge_entity": "نشان بر اساس موجودیت",
     "badge_entity_helper": "اختیاری. یک نماد کوچک روی نماد کارت با وضعیت این موجودیت (مثلاً کاری که آبگرمکن انجام می‌دهد). فقط وقتی موجودیت کارت روشن است نمایش داده می‌شود.",
-    "hide_badge": "پنهان کردن نشان"
+    "hide_badge": "پنهان کردن نشان",
+    "countdown_duration": "شمارش معکوس",
+    "countdown_duration_helper": "اختیاری. موجودیتی با مدت زمان (مثلاً input_number به دقیقه). هنگام روشن بودن، خط وضعیت زمان باقی‌مانده از لحظهٔ روشن شدن را نشان می‌دهد."
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -963,7 +1035,9 @@
     "state_colors": "Kleuren per status",
     "badge_entity": "Badge neffens entiteit",
     "badge_entity_helper": "Opsjoneel. In lyts ikoan op dat fan de kaart mei de steat fan dizze entiteit (bygelyks wat in boiler docht). Allinnich sichtber as de entiteit fan de kaart oan stiet.",
-    "hide_badge": "Badge ferbergje"
+    "hide_badge": "Badge ferbergje",
+    "countdown_duration": "Ôftelle",
+    "countdown_duration_helper": "Opsjoneel. Entiteit mei de doer (bygelyks in input_number yn minuten). As dy oan is, toant de statusrigel de oerbleaune tiid, teld fanôf it ynskeakeljen."
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -989,7 +1063,9 @@
     "state_colors": "Dathanna de réir staide",
     "badge_entity": "Suaitheantas de réir aonáin",
     "badge_entity_helper": "Roghnach. Deilbhín beag ar dheilbhín an chárta le staid an aonáin seo (m.sh. cad atá téitheoir uisce a dhéanamh). Ní thaispeántar ach nuair atá aonán an chárta ar siúl.",
-    "hide_badge": "Folaigh an suaitheantas"
+    "hide_badge": "Folaigh an suaitheantas",
+    "countdown_duration": "Comhaireamh síos",
+    "countdown_duration_helper": "Roghnach. Aonán leis an bhfad (m.sh. input_number i nóiméid). Fad atá sé ar siúl, taispeánann líne na staide an t-am atá fágtha ó cuireadh ar siúl é."
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -1015,7 +1091,9 @@
     "state_colors": "Farbe nach Zuestand",
     "badge_entity": "Badge nach Entität",
     "badge_entity_helper": "Optional. Es chliis Symbol uf em Chartesymbol mit em Zuestand vo dere Entität (z. B. was en Boiler grad macht). Nume sichtbar, wenn d Entität vo de Charte iigschaltet isch.",
-    "hide_badge": "Badge uusblände"
+    "hide_badge": "Badge uusblände",
+    "countdown_duration": "Countdown",
+    "countdown_duration_helper": "Optional. Entität mit de Duur (z. B. es input_number i Minute). Iigschaltet zeigt d Statuszile d Restziit, zellt ab em Iischalte."
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -1041,7 +1119,9 @@
     "state_colors": "צבעים לפי מצב",
     "badge_entity": "תג לפי ישות",
     "badge_entity_helper": "אופציונלי. סמל קטן על סמל הכרטיס עם מצב הישות הזו (למשל מה דוד המים עושה). מוצג רק כשהישות של הכרטיס פועלת.",
-    "hide_badge": "הסתר תג"
+    "hide_badge": "הסתר תג",
+    "countdown_duration": "ספירה לאחור",
+    "countdown_duration_helper": "אופציונלי. ישות עם משך הזמן (למשל input_number בדקות). כשהיא פועלת, שורת המצב מציגה את הזמן שנותר מרגע ההפעלה."
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -1067,7 +1147,9 @@
     "state_colors": "स्थिति के अनुसार रंग",
     "badge_entity": "इकाई के अनुसार बैज",
     "badge_entity_helper": "वैकल्पिक। कार्ड के आइकन पर इस इकाई की स्थिति दिखाने वाला छोटा आइकन (जैसे वॉटर हीटर क्या कर रहा है)। केवल तब दिखता है जब कार्ड की इकाई चालू हो।",
-    "hide_badge": "बैज छिपाएँ"
+    "hide_badge": "बैज छिपाएँ",
+    "countdown_duration": "उलटी गिनती",
+    "countdown_duration_helper": "वैकल्पिक। अवधि वाली इकाई (जैसे मिनटों में input_number)। चालू रहने पर स्थिति पंक्ति चालू होने के समय से बचा समय दिखाती है।"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -1093,7 +1175,9 @@
     "state_colors": "Boje prema stanju",
     "badge_entity": "Značka prema entitetu",
     "badge_entity_helper": "Neobavezno. Mala ikona na ikoni kartice sa stanjem ovog entiteta (npr. što radi bojler). Vidljiva samo kada je entitet kartice uključen.",
-    "hide_badge": "Sakrij značku"
+    "hide_badge": "Sakrij značku",
+    "countdown_duration": "Odbrojavanje",
+    "countdown_duration_helper": "Neobavezno. Entitet s trajanjem (npr. input_number u minutama). Dok je uključen, redak stanja prikazuje preostalo vrijeme od uključivanja."
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -1119,7 +1203,9 @@
     "state_colors": "Գույներն ըստ վիճակի",
     "badge_entity": "Կրծքանշան ըստ օբյեկտի",
     "badge_entity_helper": "Ըստ ցանկության։ Փոքր պատկերակ քարտի պատկերակի վրա՝ այս օբյեկտի վիճակով (օր.՝ ինչ է անում ջրատաքացուցիչը)։ Ցուցադրվում է միայն երբ քարտի օբյեկտը միացված է։",
-    "hide_badge": "Թաքցնել կրծքանշանը"
+    "hide_badge": "Թաքցնել կրծքանշանը",
+    "countdown_duration": "Հետհաշվարկ",
+    "countdown_duration_helper": "Ըստ ցանկության։ Տևողությամբ օբյեկտ (օր.՝ input_number րոպեներով)։ Միացված ժամանակ վիճակի տողը ցույց է տալիս մնացած ժամանակը՝ միացման պահից։"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -1145,7 +1231,9 @@
     "state_colors": "Warna per status",
     "badge_entity": "Lencana menurut entitas",
     "badge_entity_helper": "Opsional. Ikon kecil di atas ikon kartu dengan status entitas ini (mis. apa yang sedang dilakukan pemanas air). Hanya tampil saat entitas kartu menyala.",
-    "hide_badge": "Sembunyikan lencana"
+    "hide_badge": "Sembunyikan lencana",
+    "countdown_duration": "Hitung mundur",
+    "countdown_duration_helper": "Opsional. Entitas dengan durasi (mis. input_number dalam menit). Saat menyala, baris status menampilkan sisa waktu sejak dinyalakan."
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -1171,7 +1259,9 @@
     "state_colors": "Litir eftir stöðu",
     "badge_entity": "Merki eftir einingu",
     "badge_entity_helper": "Valfrjálst. Lítið tákn á tákni spjaldsins með stöðu þessarar einingar (t.d. hvað vatnshitari er að gera). Sést aðeins þegar eining spjaldsins er á.",
-    "hide_badge": "Fela merki"
+    "hide_badge": "Fela merki",
+    "countdown_duration": "Niðurtalning",
+    "countdown_duration_helper": "Valfrjálst. Eining með tímalengdinni (t.d. input_number í mínútum). Meðan kveikt er sýnir stöðulínan tímann sem eftir er frá því kveikt var."
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -1197,7 +1287,9 @@
     "state_colors": "ფერები მდგომარეობის მიხედვით",
     "badge_entity": "ნიშანი ობიექტის მიხედვით",
     "badge_entity_helper": "არასავალდებულო. პატარა ხატულა ბარათის ხატულაზე ამ ობიექტის მდგომარეობით (მაგ. რას აკეთებს წყლის გამაცხელებელი). ჩანს მხოლოდ მაშინ, როცა ბარათის ობიექტი ჩართულია.",
-    "hide_badge": "ნიშნის დამალვა"
+    "hide_badge": "ნიშნის დამალვა",
+    "countdown_duration": "უკუთვლა",
+    "countdown_duration_helper": "არასავალდებულო. ობიექტი ხანგრძლივობით (მაგ. input_number წუთებში). ჩართულისას მდგომარეობის ხაზი აჩვენებს ჩართვიდან დარჩენილ დროს."
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -1223,7 +1315,9 @@
     "state_colors": "Faarwen no Zoustand",
     "badge_entity": "Badge no Entitéit",
     "badge_entity_helper": "Optional. E klengt Symbol um Symbol vun der Kaart mam Zoustand vun dëser Entitéit (z. B. wat e Boiler mécht). Nëmme siichtbar, wann d'Entitéit vun der Kaart un ass.",
-    "hide_badge": "Badge verstoppen"
+    "hide_badge": "Badge verstoppen",
+    "countdown_duration": "Countdown",
+    "countdown_duration_helper": "Optional. Entitéit mat der Dauer (z. B. en input_number a Minutten). Wann se un ass, weist d'Statuslinn déi verbleiwend Zäit zënter dem Uschalten un."
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -1249,7 +1343,9 @@
     "state_colors": "Spalvos pagal būseną",
     "badge_entity": "Ženklelis pagal objektą",
     "badge_entity_helper": "Neprivaloma. Maža piktograma ant kortelės piktogramos su šio objekto būsena (pvz., ką daro vandens šildytuvas). Rodoma tik kai kortelės objektas įjungtas.",
-    "hide_badge": "Slėpti ženklelį"
+    "hide_badge": "Slėpti ženklelį",
+    "countdown_duration": "Atgalinis skaičiavimas",
+    "countdown_duration_helper": "Neprivaloma. Objektas su trukme (pvz., input_number minutėmis). Kai įjungta, būsenos eilutė rodo likusį laiką nuo įjungimo."
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -1275,7 +1371,9 @@
     "state_colors": "Krāsas pēc stāvokļa",
     "badge_entity": "Žetons pēc entītijas",
     "badge_entity_helper": "Neobligāti. Neliela ikona uz kartītes ikonas ar šīs entītijas stāvokli (piem., ko dara ūdens sildītājs). Redzama tikai tad, ja kartītes entītija ir ieslēgta.",
-    "hide_badge": "Paslēpt žetonu"
+    "hide_badge": "Paslēpt žetonu",
+    "countdown_duration": "Atpakaļskaitīšana",
+    "countdown_duration_helper": "Neobligāti. Entītija ar ilgumu (piem., input_number minūtēs). Kad ieslēgta, stāvokļa rindā redzams atlikušais laiks kopš ieslēgšanas."
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -1301,7 +1399,9 @@
     "state_colors": "Бои според состојба",
     "badge_entity": "Значка според ентитетот",
     "badge_entity_helper": "Изборно. Мала икона врз онаа на картичката со состојбата на овој ентитет (на пр. што прави бојлерот). Се прикажува само кога ентитетот на картичката е вклучен.",
-    "hide_badge": "Скриј значка"
+    "hide_badge": "Скриј значка",
+    "countdown_duration": "Одбројување",
+    "countdown_duration_helper": "Изборно. Ентитет со траењето (на пр. input_number во минути). Додека е вклучен, редот на состојба го прикажува преостанатото време од вклучувањето."
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -1327,7 +1427,9 @@
     "state_colors": "നില അനുസരിച്ചുള്ള നിറങ്ങൾ",
     "badge_entity": "എന്റിറ്റി അനുസരിച്ച് ബാഡ്ജ്",
     "badge_entity_helper": "ഓപ്ഷണൽ. കാർഡിന്റെ ഐക്കണിൽ ഈ എന്റിറ്റിയുടെ നില കാണിക്കുന്ന ചെറിയ ഐക്കൺ (ഉദാ. വാട്ടർ ഹീറ്റർ എന്ത് ചെയ്യുന്നു). കാർഡിന്റെ എന്റിറ്റി ഓണായിരിക്കുമ്പോൾ മാത്രം കാണിക്കും.",
-    "hide_badge": "ബാഡ്ജ് മറയ്ക്കുക"
+    "hide_badge": "ബാഡ്ജ് മറയ്ക്കുക",
+    "countdown_duration": "കൗണ്ട്ഡൗൺ",
+    "countdown_duration_helper": "ഓപ്ഷണൽ. ദൈർഘ്യമുള്ള എന്റിറ്റി (ഉദാ. മിനിറ്റിലുള്ള input_number). ഓണായിരിക്കുമ്പോൾ, ഓണായതുമുതൽ ബാക്കിയുള്ള സമയം നിലയുടെ വരിയിൽ കാണിക്കും."
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -1353,7 +1455,9 @@
     "state_colors": "Warna mengikut keadaan",
     "badge_entity": "Lencana mengikut entiti",
     "badge_entity_helper": "Pilihan. Ikon kecil pada ikon kad dengan keadaan entiti ini (cth. apa yang dilakukan pemanas air). Hanya dipaparkan apabila entiti kad dihidupkan.",
-    "hide_badge": "Sembunyikan lencana"
+    "hide_badge": "Sembunyikan lencana",
+    "countdown_duration": "Kira detik",
+    "countdown_duration_helper": "Pilihan. Entiti dengan tempoh (cth. input_number dalam minit). Semasa hidup, baris keadaan menunjukkan baki masa sejak dihidupkan."
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -1379,7 +1483,9 @@
     "state_colors": "Fargar per tilstand",
     "badge_entity": "Merke etter entitet",
     "badge_entity_helper": "Valfritt. Eit lite ikon på ikonet til kortet med tilstanden til denne entiteten (t.d. kva ein varmtvassberar gjer). Visast berre når entiteten til kortet er på.",
-    "hide_badge": "Gøym merke"
+    "hide_badge": "Gøym merke",
+    "countdown_duration": "Nedteljing",
+    "countdown_duration_helper": "Valfritt. Entitet med varigheita (t.d. eit input_number i minutt). Når ho er på, viser statuslinja attverande tid, rekna frå ho vart slått på."
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -1405,7 +1511,9 @@
     "state_colors": "Cores por estado",
     "badge_entity": "Emblema conforme a entidade",
     "badge_entity_helper": "Opcional. Um pequeno ícone sobre o do cartão com o estado desta entidade (por exemplo, o que um aquecedor de água está fazendo). Só aparece se a entidade do cartão estiver ligada.",
-    "hide_badge": "Ocultar emblema"
+    "hide_badge": "Ocultar emblema",
+    "countdown_duration": "Contagem regressiva",
+    "countdown_duration_helper": "Opcional. Entidade com a duração (por exemplo, um input_number em minutos). Ligada, a linha de estado mostra o tempo restante, contado desde que foi ligada."
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -1431,7 +1539,9 @@
     "state_colors": "Barve po stanju",
     "badge_entity": "Značka glede na entiteto",
     "badge_entity_helper": "Izbirno. Majhna ikona na ikoni kartice s stanjem te entitete (npr. kaj počne grelnik vode). Prikaže se le, ko je entiteta kartice vklopljena.",
-    "hide_badge": "Skrij značko"
+    "hide_badge": "Skrij značko",
+    "countdown_duration": "Odštevanje",
+    "countdown_duration_helper": "Izbirno. Entiteta s trajanjem (npr. input_number v minutah). Ko je vklopljena, vrstica stanja prikaže preostali čas od vklopa."
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -1457,7 +1567,9 @@
     "state_colors": "Ngjyrat sipas gjendjes",
     "badge_entity": "Distinktiv sipas entitetit",
     "badge_entity_helper": "Opsionale. Një ikonë e vogël mbi atë të kartës me gjendjen e këtij entiteti (p.sh. çfarë po bën bojleri). Shfaqet vetëm kur entiteti i kartës është i ndezur.",
-    "hide_badge": "Fshih distinktivin"
+    "hide_badge": "Fshih distinktivin",
+    "countdown_duration": "Numërim mbrapsht",
+    "countdown_duration_helper": "Opsionale. Entitet me kohëzgjatjen (p.sh. një input_number në minuta). Kur është i ndezur, rreshti i gjendjes tregon kohën e mbetur që nga ndezja."
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -1483,7 +1595,9 @@
     "state_colors": "Боје према стању",
     "badge_entity": "Значка према ентитету",
     "badge_entity_helper": "Опционо. Мала икона на икони картице са стањем овог ентитета (нпр. шта ради бојлер). Видљива само када је ентитет картице укључен.",
-    "hide_badge": "Сакриј значку"
+    "hide_badge": "Сакриј значку",
+    "countdown_duration": "Одбројавање",
+    "countdown_duration_helper": "Опционо. Ентитет са трајањем (нпр. input_number у минутима). Док је укључен, ред стања приказује преостало време од укључивања."
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -1509,7 +1623,9 @@
     "state_colors": "Boje prema stanju",
     "badge_entity": "Značka prema entitetu",
     "badge_entity_helper": "Opciono. Mala ikona na ikoni kartice sa stanjem ovog entiteta (npr. šta radi bojler). Vidljiva samo kada je entitet kartice uključen.",
-    "hide_badge": "Sakrij značku"
+    "hide_badge": "Sakrij značku",
+    "countdown_duration": "Odbrojavanje",
+    "countdown_duration_helper": "Opciono. Entitet sa trajanjem (npr. input_number u minutima). Dok je uključen, red stanja prikazuje preostalo vreme od uključivanja."
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -1535,7 +1651,9 @@
     "state_colors": "நிலைப்படி நிறங்கள்",
     "badge_entity": "உருப்படி வாரியான பேட்ஜ்",
     "badge_entity_helper": "விருப்பத்தேர்வு. கார்டின் ஐகானின் மேல் இந்த உருப்படியின் நிலையைக் காட்டும் சிறிய ஐகான் (எ.கா. நீர் சூடாக்கி என்ன செய்கிறது). கார்டின் உருப்படி இயக்கத்தில் இருக்கும்போது மட்டும் தெரியும்.",
-    "hide_badge": "பேட்ஜை மறை"
+    "hide_badge": "பேட்ஜை மறை",
+    "countdown_duration": "கவுண்ட்டவுன்",
+    "countdown_duration_helper": "விருப்பத்தேர்வு. கால அளவு கொண்ட உருப்படி (எ.கா. நிமிடங்களில் input_number). இயக்கத்தில் இருக்கும்போது, இயக்கப்பட்டதிலிருந்து மீதமுள்ள நேரத்தை நிலை வரி காட்டும்."
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -1561,7 +1679,9 @@
     "state_colors": "స్థితి ప్రకారం రంగులు",
     "badge_entity": "ఎంటిటీ ప్రకారం బ్యాడ్జ్",
     "badge_entity_helper": "ఐచ్ఛికం. కార్డ్ ఐకాన్‌పై ఈ ఎంటిటీ స్థితిని చూపే చిన్న ఐకాన్ (ఉదా. వాటర్ హీటర్ ఏమి చేస్తోంది). కార్డ్ ఎంటిటీ ఆన్‌లో ఉన్నప్పుడే కనిపిస్తుంది.",
-    "hide_badge": "బ్యాడ్జ్ దాచు"
+    "hide_badge": "బ్యాడ్జ్ దాచు",
+    "countdown_duration": "కౌంట్‌డౌన్",
+    "countdown_duration_helper": "ఐచ్ఛికం. వ్యవధి ఉన్న ఎంటిటీ (ఉదా. నిమిషాల్లో input_number). ఆన్‌లో ఉన్నప్పుడు, ఆన్ అయినప్పటి నుండి మిగిలిన సమయాన్ని స్థితి వరుస చూపుతుంది."
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -1587,7 +1707,9 @@
     "state_colors": "สีตามสถานะ",
     "badge_entity": "ป้ายตามเอนทิตี",
     "badge_entity_helper": "ไม่บังคับ ไอคอนเล็กบนไอคอนของการ์ดที่แสดงสถานะของเอนทิตีนี้ (เช่น เครื่องทำน้ำอุ่นกำลังทำอะไร) แสดงเฉพาะเมื่อเอนทิตีของการ์ดเปิดอยู่",
-    "hide_badge": "ซ่อนป้าย"
+    "hide_badge": "ซ่อนป้าย",
+    "countdown_duration": "นับถอยหลัง",
+    "countdown_duration_helper": "ไม่บังคับ เอนทิตีที่มีระยะเวลา (เช่น input_number หน่วยนาที) ขณะเปิด บรรทัดสถานะจะแสดงเวลาที่เหลือนับจากตอนเปิด"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -1613,7 +1735,9 @@
     "state_colors": "حالت کے مطابق رنگ",
     "badge_entity": "ہستی کے مطابق بیج",
     "badge_entity_helper": "اختیاری۔ کارڈ کے آئیکن پر اس ہستی کی حالت دکھانے والا چھوٹا آئیکن (مثلاً واٹر ہیٹر کیا کر رہا ہے)۔ صرف اس وقت دکھائی دیتا ہے جب کارڈ کی ہستی آن ہو۔",
-    "hide_badge": "بیج چھپائیں"
+    "hide_badge": "بیج چھپائیں",
+    "countdown_duration": "الٹی گنتی",
+    "countdown_duration_helper": "اختیاری۔ دورانیے والی ہستی (مثلاً منٹوں میں input_number)۔ آن ہونے پر حالت کی سطر آن ہونے کے وقت سے باقی وقت دکھاتی ہے۔"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1639,6 +1763,8 @@
     "state_colors": "Màu theo trạng thái",
     "badge_entity": "Huy hiệu theo thực thể",
     "badge_entity_helper": "Tùy chọn. Biểu tượng nhỏ trên biểu tượng của thẻ với trạng thái của thực thể này (vd. máy nước nóng đang làm gì). Chỉ hiện khi thực thể của thẻ đang bật.",
-    "hide_badge": "Ẩn huy hiệu"
+    "hide_badge": "Ẩn huy hiệu",
+    "countdown_duration": "Đếm ngược",
+    "countdown_duration_helper": "Tùy chọn. Thực thể chứa thời lượng (vd. input_number tính bằng phút). Khi bật, dòng trạng thái hiển thị thời gian còn lại tính từ lúc bật."
   }
 }

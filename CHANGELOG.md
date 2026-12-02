@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- New option **Countdown** (`countdown_duration`): while the entity is on, the state line shows the time left (`Open · 3:42`), counted from when it turned on. Cards without a slider of their own also show it as a read-only bar that shrinks to the start. The length comes from an entity (e.g. an `input_number` in minutes, or seconds/hours by its unit) or a number of minutes in YAML.
+
 ## 1.10.0
 
 - New option **Badge by entity** (`badge_entity`): the small badge on the icon shows the state icon of another entity, e.g. what a water heater is doing according to its status sensor. Shown only while the card's entity is on, in the card's color.

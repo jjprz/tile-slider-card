@@ -148,6 +148,10 @@ export function editorSchema(
                 context: { filter_entity: 'entity' },
               },
             ]),
+        // Minutes typed in YAML keep a number field; otherwise an entity with the length (e.g. an input_number).
+        typeof data.countdown_duration === 'number'
+          ? { name: 'countdown_duration', label_key: 'countdown_duration', selector: { number: { min: 0, mode: 'box', unit_of_measurement: 'min' } } }
+          : { name: 'countdown_duration', label_key: 'countdown_duration', selector: { entity: { domain: ['input_number', 'number', 'sensor'] } } },
         ...(showTimeFormat ? [{ name: 'time_format', selector: { ui_time_format: {} } }] : []),
         {
           name: 'content_layout',

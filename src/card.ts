@@ -1,5 +1,6 @@
 import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './actions';
 import { TileBadge, tileBadge } from './badges';
+import { countdownLeft, countdownRatio, countdownSeconds, formatCountdown } from './countdown';
 import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
 import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
@@ -50,6 +51,7 @@ export class TileSliderCard extends HTMLElement {
   private _pending?: { values: number[]; until: number };
   private _pendingTimer?: number;
   private _tapTimer?: number;
+  private _countdownTimer?: number;
   private _tapSurface?: ActionSurface;
   private _keyTimer?: number;
 
@@ -103,6 +105,7 @@ export class TileSliderCard extends HTMLElement {
       entity !== this._lastEntity ||
       (!!this._config?.slider?.entity && hass.states[this._config.slider.entity] !== previous?.states[this._config.slider.entity]) ||
       (!!this._config?.color_entity && hass.states[this._config.color_entity] !== previous?.states[this._config.color_entity]) ||
+      (typeof this._config?.countdown_duration === 'string' && hass.states[this._config.countdown_duration] !== previous?.states[this._config.countdown_duration]) ||
       (!!this._config?.badge_entity && hass.states[this._config.badge_entity] !== previous?.states[this._config.badge_entity]) ||
       languageOf(hass) !== this._lastLanguage ||
       previous.entities !== hass.entities ||
@@ -126,6 +129,8 @@ export class TileSliderCard extends HTMLElement {
     window.clearTimeout(this._tapTimer);
     window.clearTimeout(this._keyTimer);
     window.clearTimeout(this._pendingTimer);
+    window.clearInterval(this._countdownTimer);
+    this._countdownTimer = undefined;
   }
 
   getCardSize() {
@@ -207,7 +212,7 @@ export class TileSliderCard extends HTMLElement {
             <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
             <ha-tile-info>
               <span slot="primary" class="primary" id="name"></span>
-              <span slot="secondary" class="secondary"><state-display></state-display><span class="slider-value" hidden></span></span>
+              <span slot="secondary" class="secondary"><state-display></state-display><span class="countdown" hidden></span><span class="slider-value" hidden></span></span>
             </ha-tile-info>
           </div>
           ${hasInline ? '<hui-card-features class="inline"></hui-card-features>' : ''}
@@ -226,6 +231,7 @@ export class TileSliderCard extends HTMLElement {
       secondary: q('.secondary'),
       stateDisplay: q('state-display'),
       label: q('.slider-value'),
+      countdown: q('.countdown'),
       ripple: q('ha-ripple'),
       inlineFeatures: q('hui-card-features.inline'),
       features: q('hui-card-features.below'),
@@ -424,7 +430,36 @@ export class TileSliderCard extends HTMLElement {
     if (el.label.textContent !== label) el.label.textContent = label;
     setProp(el.label, 'hidden', !showLabel);
     setProp(el.stateDisplay, 'hidden', showLabel);
-    setProp(el.secondary, 'hidden', !showLabel && this.visibleContent(entity).length === 0);
+    const countdown = showLabel ? '' : this.countdownText(entity);
+    const content = this.visibleContent(entity).length > 0;
+    const countdownText = countdown && content ? ` · ${countdown}` : countdown;
+    if (el.countdown.textContent !== countdownText) el.countdown.textContent = countdownText;
+    setProp(el.countdown, 'hidden', !countdown);
+    setProp(el.secondary, 'hidden', !showLabel && !content && !countdown);
+    // Without a slider of its own, the fill shows the time left and shrinks to the start (read only).
+    const bar = !slider && !!countdown;
+    if (el.card.classList.contains('countdown-bar') !== bar) el.card.classList.toggle('countdown-bar', bar);
+    if (bar) {
+      const seconds = countdownSeconds(this._config?.countdown_duration, this._hass?.states)!;
+      setStyle(el.card, '--tile-slider-start', '0');
+      setStyle(el.card, '--tile-slider-end', String(countdownRatio(entity, seconds)));
+    }
+  }
+
+  /** Time left of countdown_duration, and a timer to refresh it every second while it runs. */
+  private countdownText(entity: HassEntity): string {
+    const left = countdownLeft(entity, countdownSeconds(this._config?.countdown_duration, this._hass?.states));
+    if (left === undefined) {
+      if (this._countdownTimer !== undefined) {
+        window.clearInterval(this._countdownTimer);
+        this._countdownTimer = undefined;
+      }
+      return '';
+    }
+    if (this._countdownTimer === undefined && this.isConnected) {
+      this._countdownTimer = window.setInterval(() => this.requestRender(), 1000);
+    }
+    return formatCountdown(left);
   }
 
   /* ----------------------------- helpers ----------------------------- */

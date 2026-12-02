@@ -2,6 +2,7 @@ export type HassEntity = {
   entity_id: string;
   state: string;
   attributes: Record<string, any>;
+  last_changed?: string;
 };
 
 export type EntityNameItem =
@@ -71,6 +72,8 @@ export type TileSliderCardConfig = {
   badge_entity?: string;
   /** No badge at all, not even the automatic one of climate, humidifier or person. */
   hide_badge?: boolean;
+  /** Countdown while on: minutes, or an entity with the length (e.g. an input_number), counted from when it turned on. */
+  countdown_duration?: number | string;
   /** Color for each state of color_entity, e.g. { heating: 'red', keeping_warm: 'cyan' }. */
   state_colors?: Record<string, string>;
   show_entity_picture?: boolean;

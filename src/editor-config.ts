@@ -92,6 +92,7 @@ export function configFromEditorData(
   else delete config.state_colors;
   if (!config.color_entity) delete config.color_entity;
   if (!config.badge_entity || config.hide_badge) delete config.badge_entity;
+  if (!config.countdown_duration) delete config.countdown_duration;
 
   // Same clean YAML as the built-in tile card: no legacy keys and no empty or default values.
   delete config.state;
