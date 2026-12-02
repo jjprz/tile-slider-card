@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1
+
+- The value mark is in the card's color and only shows while sliding.
+- A drag that starts on the icon now moves the slider; a tap on the icon still runs its action.
+
 ## 1.6.0
 
 - New option **Show value mark** (`slider.show_handle`): a white mark at the end of the fill, like Home Assistant's sliders, below the texts. Off by default.

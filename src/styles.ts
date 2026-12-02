@@ -95,8 +95,8 @@ export const STYLES = `
   ha-card.dragging .fill {
     transition: none;
   }
-  /* Optional mark at the end of the fill, as in Home Assistant's sliders (ha-control-slider):
-     white, 4px wide, half the height. Below the texts so it never hides them. */
+  /* Optional mark at the end of the fill, like Home Assistant's sliders (4px wide, half the height),
+     in the card's color, only while sliding. Below the texts so it never hides them. */
   .handle {
     display: none;
     position: absolute;
@@ -104,12 +104,12 @@ export const STYLES = `
     height: 50%;
     width: 4px;
     border-radius: 4px;
-    background-color: white;
+    background-color: var(--tile-color);
     inset-inline-start: calc(var(--slider-end, 0) * 100% - 10px);
     transition: inset-inline-start 300ms ease-in-out;
     pointer-events: none;
   }
-  ha-card.show-handle .handle {
+  ha-card.show-handle.sliding .handle {
     display: block;
   }
   ha-card.vertical-slider .handle {
@@ -194,6 +194,17 @@ export const STYLES = `
   ha-tile-icon[interactive] {
     pointer-events: auto;
     touch-action: manipulation;
+  }
+  /* While sliding from the icon, it doesn't stay pressed (bigger) */
+  ha-card.dragging ha-tile-icon {
+    transform: none;
+  }
+  /* Horizontal drags that start on the icon move the slider */
+  ha-card.controllable ha-tile-icon[interactive] {
+    touch-action: pan-y;
+  }
+  ha-card.controllable.vertical-slider ha-tile-icon[interactive] {
+    touch-action: pan-x;
   }
   ha-tile-icon.image {
     --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius));

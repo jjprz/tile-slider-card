@@ -19,7 +19,7 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
   - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
   - While you drag, the state line shows the new value.
   - After you let go, the bar and the text keep the new value until the device confirms it, so they don't jump back to the old one for a few seconds.
-  - Tap, hold and double tap still work on the whole card.
+  - Tap, hold and double tap still work on the whole card. A drag that starts on the icon also moves the slider.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
   - Right-to-left languages are supported.
   - With the vertical layout, it can slide up and down (`slider.vertical`).
@@ -102,7 +102,7 @@ Extra options:
 | `hide_slider_when_off` | `false` | Hides the slider color while the entity is off. |
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
-| `slider.show_handle` | `false` | A white mark at the end of the fill, like Home Assistant's sliders. It goes below the texts, so they stay readable. |
+| `slider.show_handle` | `false` | While sliding, a mark at the end of the fill in the card's color, like Home Assistant's sliders. |
 | `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |

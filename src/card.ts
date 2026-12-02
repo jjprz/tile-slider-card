@@ -381,6 +381,8 @@ export class TileSliderCard extends HTMLElement {
     // While sliding, and after letting go until Home Assistant confirms the new value,
     // the state line shows that value: otherwise it would show the old one for a few seconds.
     const editing = this._drag !== undefined || (this._pending !== undefined && values === this._pending.values);
+    // The value mark only shows while the value is being changed (pointer or keyboard).
+    if (el.card.classList.contains('sliding') !== (this._drag !== undefined)) el.card.classList.toggle('sliding', this._drag !== undefined);
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
     setStyle(el.card, '--slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
     setStyle(el.card, '--slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
@@ -461,7 +463,8 @@ export class TileSliderCard extends HTMLElement {
     const entity = this.entity;
     const valueEntity = this.valueEntity;
     const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
-    const canSlide = surface === 'tile' && !!valueEntity && sliderControllable(this._config, valueEntity, slider);
+    // A drag that starts on the icon also moves the slider; a tap there still runs the icon action.
+    const canSlide = !!valueEntity && sliderControllable(this._config, valueEntity, slider);
     const vertical = this.verticalSlider();
     const rect = (this._root.querySelector('.main') as HTMLElement | null)?.getBoundingClientRect() || this.getBoundingClientRect();
     const startValues = canSlide ? this.displayValues(slider) : undefined;
@@ -561,7 +564,7 @@ export class TileSliderCard extends HTMLElement {
     if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
     this._gesture = undefined;
     this._drag = undefined;
-    this._root.querySelector('ha-card')?.classList.remove('dragging');
+    this._root.querySelector('ha-card')?.classList.remove('dragging', 'sliding');
   }
 
   private handleTap(surface: ActionSurface) {

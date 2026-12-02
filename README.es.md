@@ -19,7 +19,7 @@ Una tarjeta para Home Assistant que se ve y funciona como la tarjeta **Tile** de
   - Deslizar en vertical desplaza la página como siempre; solo el arrastre horizontal mueve el deslizador.
   - Mientras arrastras, la línea de estado muestra el valor nuevo.
   - Al soltar, la barra y el texto mantienen el valor nuevo hasta que el aparato lo confirma, para que no vuelvan unos segundos al anterior.
-  - Tocar, mantener y doble toque siguen funcionando en toda la tarjeta.
+  - Tocar, mantener y doble toque siguen funcionando en toda la tarjeta. Arrastrar empezando en el icono también mueve el deslizador.
   - Se puede usar con el teclado (flechas, Re Pág/Av Pág, Inicio/Fin) y con lectores de pantalla (`role="slider"`).
   - Funciona con idiomas de derecha a izquierda.
   - Con el diseño vertical puede deslizarse de arriba abajo (`slider.vertical`).
@@ -102,7 +102,7 @@ Opciones propias:
 | `hide_slider_when_off` | `false` | Oculta la barra mientras la entidad está apagada. |
 | `slider.enabled` | `true` | `false` quita el deslizador (editor: Modo → Oculto). |
 | `slider.controllable` | `true` | `false` muestra el valor sin dejar cambiarlo (editor: Modo → Solo mostrar). |
-| `slider.show_handle` | `false` | Una rayita blanca al final del relleno, como en las barras de Home Assistant. Va por debajo del texto, así que se sigue leyendo. |
+| `slider.show_handle` | `false` | Mientras deslizas, una rayita al final del relleno con el color de la tarjeta, como en las barras de Home Assistant. |
 | `slider.vertical` | `false` | Con `vertical: true`, desliza de arriba abajo. Arrastrar sobre la tarjeta deja de desplazar la página en horizontal. |
 | `slider.value_source` | automático | `state` o `attribute`. |
 | `slider.attribute` | automático | Atributo numérico que se muestra y cambia. |
