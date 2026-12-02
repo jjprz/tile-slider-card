@@ -178,6 +178,7 @@ export function editorSchema(
               {
                 name: '',
                 type: 'grid',
+                column_min_width: '100px',
                 schema: [
                   // Empty fields show the entity's own value in grey; the device's limits apply.
                   {
@@ -190,12 +191,11 @@ export function editorSchema(
                     default: range.max,
                     selector: { number: numberField(range, range.lower, range.upper) },
                   },
+                  ...(ui.mode === 'slide'
+                    ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
+                    : []),
                 ],
               },
-              // On its own row: three narrow fields leave no room between the label and the unit.
-              ...(ui.mode === 'slide'
-                ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
-                : []),
               ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
                 ? []
                 : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),
