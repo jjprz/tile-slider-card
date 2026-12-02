@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.3
+
+- Same animations as the built-in tile card: Home Assistant's ripple when hovering and pressing (it grows from where you touch, with the same touch delay), the same focus ring on the card border, and the same 180 ms border and shadow transitions.
+- No ripple while sliding, and none when tapping the card does nothing and it can't slide.
+
 ## 1.5.2
 
 - "Hide state when off" next to "Hide state" in the editor (it disappears when the state is always hidden).

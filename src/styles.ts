@@ -7,6 +7,9 @@ export const STYLES = `
   ha-card {
     --tile-color: var(--state-inactive-color);
     -webkit-tap-highlight-color: transparent;
+    transition:
+      box-shadow 180ms ease-in-out,
+      border-color 180ms ease-in-out;
     position: relative;
     height: 100%;
     min-height: var(--row-height, 56px);
@@ -105,26 +108,22 @@ export const STYLES = `
   ha-card.controllable.vertical-slider .background {
     touch-action: pan-x;
   }
-  .background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--tile-color);
-    opacity: 0;
-    transition: opacity 180ms ease-in-out;
-    pointer-events: none;
+  /* Same ripple as the built-in tile card (ha-tile-container) */
+  .background {
+    --ha-ripple-color: var(--tile-color);
+    --ha-ripple-hover-opacity: 0.04;
+    --ha-ripple-pressed-opacity: 0.12;
   }
-  @media (hover: hover) {
-    .background:hover::after {
-      opacity: 0.04;
-    }
+  /* No ripple while sliding: the fill shows what is happening */
+  ha-card.dragging ha-ripple {
+    display: none;
   }
-  :host([pressed]) .background::after {
-    opacity: 0.12;
-  }
-  .background:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--tile-color);
-    border-radius: inherit;
+  /* Same focus as the built-in tile card (tile-card-style.ts) */
+  ha-card:has(.background:focus-visible) {
+    --shadow-default: var(--ha-card-box-shadow, 0 0 0 0 transparent);
+    --shadow-focus: 0 0 0 1px var(--tile-color);
+    border-color: var(--tile-color);
+    box-shadow: var(--shadow-default), var(--shadow-focus);
   }
   .container {
     position: relative;
@@ -249,8 +248,7 @@ export const STYLES = `
     color: var(--warning-color);
   }
   @media (prefers-reduced-motion: reduce) {
-    .fill,
-    .background::after {
+    .fill {
       transition: none;
     }
   }

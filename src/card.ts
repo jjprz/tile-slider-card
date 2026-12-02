@@ -198,7 +198,7 @@ export class TileSliderCard extends HTMLElement {
       <ha-card>
         <div class="main">
           <div class="fill"></div>
-          <div class="background" tabindex="0" aria-labelledby="name"></div>
+          <div class="background" tabindex="0" aria-labelledby="name"><ha-ripple></ha-ripple></div>
           <div class="container">
             <ha-tile-icon>${hasPicture ? '' : '<ha-state-icon slot="icon"></ha-state-icon>'}</ha-tile-icon>
             <ha-tile-info>
@@ -222,6 +222,7 @@ export class TileSliderCard extends HTMLElement {
       secondary: q('.secondary'),
       stateDisplay: q('state-display'),
       label: q('.slider-value'),
+      ripple: q('ha-ripple'),
       inlineFeatures: q('hui-card-features.inline'),
       features: q('hui-card-features.below'),
     };
@@ -302,6 +303,11 @@ export class TileSliderCard extends HTMLElement {
       setProp(element, 'columns', columns);
     }
 
+    // As in the built-in tile card: no ripple when tapping the card does nothing (here, unless it can slide).
+    const tileActions = surfaceActions(config, 'tile');
+    const interactive = controllable || hasAction(tileActions.tap) || hasAction(tileActions.hold) || hasAction(tileActions.double_tap);
+    setProp(el.ripple, 'disabled', !interactive);
+    setStyle(el.background, 'cursor', interactive ? '' : 'default');
     setAttr(el.background, 'role', controllable ? 'slider' : 'button');
     setAttr(el.background, 'aria-orientation', controllable ? (vertical ? 'vertical' : 'horizontal') : null);
     setAttr(el.background, 'aria-valuemin', controllable ? String(slider!.min) : null);
@@ -470,7 +476,6 @@ export class TileSliderCard extends HTMLElement {
       }, HOLD_DELAY);
     }
     this._gesture = gesture;
-    this.toggleAttribute('pressed', true);
   }
 
   private onPointerMove(ev: PointerEvent, element: HTMLElement) {
@@ -532,7 +537,6 @@ export class TileSliderCard extends HTMLElement {
     if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
     this._gesture = undefined;
     this._drag = undefined;
-    this.toggleAttribute('pressed', false);
     this._root.querySelector('ha-card')?.classList.remove('dragging');
   }
 
