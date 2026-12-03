@@ -22,7 +22,7 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
   - Tap, hold and double tap still work on the whole card. A drag that starts on the icon also moves the slider.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
   - Right-to-left languages are supported.
-  - It can slide up and down (`slider.vertical`), with either layout: the part above the value is colored, like a cover coming down from the top. Handy for covers.
+  - It can slide up and down (`slider.vertical`), with either layout: the bar fills from the bottom. Handy for covers.
   - Climate in heat/cool mode: the slider shows the target range, and you drag either end.
 - **Only what the device accepts.** Like Home Assistant, the card reads the entity's supported features: a light that only turns on and off, a fan without speed or a cover without set position get no slider (or a read-only one).
 - Lights and fans that are off can be turned on by sliding.
@@ -85,7 +85,7 @@ The editor is the Tile card's one, with the same **Content**, **Interactions** a
 | Minimum, Maximum, Step | With the unit inside the field (%, °C, W…). Empty means the entity's own value, shown in grey. Values are kept within the device's limits, and a note appears if the maximum is not above the minimum. Step only appears when the card can slide. Brightness and volume are in %. |
 | No slider color when off | Hides the bar while the entity is off. |
 | Show value mark | Optional mark at the end of the fill (`slider.show_handle`). |
-| Slide up and down | Colors the part above the value, like a cover coming down; good for covers. |
+| Slide up and down | Fills from the bottom; good for covers. |
 | Custom action | Picked from the actions of your Home Assistant, with **Action data** once one is chosen. |
 
 Options that don't apply are hidden, and the YAML is kept as clean as the Tile card's: default values are not written.
@@ -109,7 +109,7 @@ Extra options:
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
 | `slider.show_handle` | `false` | While sliding, a mark at the end of the fill in the card's color, like Home Assistant's sliders. |
-| `slider.vertical` | `false` | Slide up and down, with either layout. The part above the value is colored (a cover open 30 % fills the top 70 %). Dragging on the card then doesn't scroll the page sideways. |
+| `slider.vertical` | `false` | Slide up and down, with either layout. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
 | `slider.entity` | the card's entity | Take the value from another entity, e.g. the power sensor of a plug. The card keeps the state, icon and actions of its own entity, and shows the value while that entity is on. |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- The vertical slider fills from the bottom again (the value that is shown), as in 1.12.0.
+
 ## 1.13.0
 
 - `slider.vertical` now works with the horizontal layout too, and colors the part above the value, like a cover coming down from the top.

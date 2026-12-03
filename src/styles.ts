@@ -84,10 +84,9 @@ export const STYLES = `
   ha-card.vertical-slider .fill {
     inset-inline-start: 0;
     inset-inline-end: 0;
-    /* Colors the part above the value, like a cover coming down from the top */
-    top: 0;
-    bottom: calc(var(--tile-slider-end, 0) * 100%);
-    transition: bottom 300ms ease-in-out, background-color 180ms ease-in-out;
+    top: calc((1 - var(--tile-slider-end, 0)) * 100%);
+    bottom: calc(var(--tile-slider-start, 0) * 100%);
+    transition: top 300ms ease-in-out, bottom 300ms ease-in-out, background-color 180ms ease-in-out;
   }
   /* Countdown bar: one step per second, at an even pace. */
   ha-card.countdown-bar .fill {
