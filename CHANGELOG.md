@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+
+- `slider.vertical` now works with the horizontal layout too, and colors the part above the value, like a cover coming down from the top.
+- Smooth dragging: the bar follows your finger continuously; with a step, the text and the value sent still go by steps and the bar settles on the step when you let go.
+
 ## 1.12.0
 
 - `slider.min` and `slider.max` can be the name of an attribute of the entity, e.g. `max: temperature`: a water heater's current temperature fills the card up to its target temperature. The editor keeps the attribute and shows an attribute picker for it.

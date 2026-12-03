@@ -17,12 +17,12 @@ Una tarjeta para Home Assistant que se ve y funciona como la tarjeta **Tile** de
 - **Un deslizador mejor:**
   - Sigue al dedo: el valor se mueve desde donde estaba, nunca salta al punto que tocaste.
   - Deslizar en vertical desplaza la página como siempre; solo el arrastre horizontal mueve el deslizador.
-  - Mientras arrastras, la línea de estado muestra el valor nuevo.
+  - Mientras arrastras, la línea de estado muestra el valor nuevo. La barra sigue al dedo de forma suave; con un paso (p. ej. 5 %), el texto y el valor enviado van por pasos y al soltar la barra se ajusta al paso.
   - Al soltar, la barra y el texto mantienen el valor nuevo hasta que el aparato lo confirma, para que no vuelvan unos segundos al anterior.
   - Tocar, mantener y doble toque siguen funcionando en toda la tarjeta. Arrastrar empezando en el icono también mueve el deslizador.
   - Se puede usar con el teclado (flechas, Re Pág/Av Pág, Inicio/Fin) y con lectores de pantalla (`role="slider"`).
   - Funciona con idiomas de derecha a izquierda.
-  - Con el diseño vertical puede deslizarse de arriba abajo (`slider.vertical`).
+  - Puede deslizarse de arriba abajo (`slider.vertical`), con cualquier diseño: se colorea la parte por encima del valor, como una persiana que baja. Útil para persianas.
   - Climatizador en modo calor/frío: el deslizador muestra el rango y arrastras cualquiera de sus extremos.
 - **Solo lo que el aparato acepta.** Como Home Assistant, la tarjeta mira las funciones que declara cada entidad: una luz que solo enciende y apaga, un ventilador sin velocidad o una persiana sin posición no tienen deslizador (o lo tienen de solo lectura).
 - Las luces y ventiladores apagados se encienden deslizando.
@@ -85,7 +85,7 @@ Es el editor de la tarjeta Tile, con los mismos grupos **Contenido**, **Interacc
 | Mínimo, Máximo, Paso | Con la unidad dentro del campo (%, °C, W…). Vacío es el valor de la propia entidad, que se ve en gris. Los valores se limitan a los del aparato, y sale un aviso si el máximo no es mayor que el mínimo. El paso solo aparece si se puede deslizar. El brillo y el volumen van en %. |
 | Sin color en el deslizador si está apagado | Oculta la barra mientras la entidad está apagada. |
 | Mostrar marca del valor | Rayita opcional al final del relleno (`slider.show_handle`). |
-| Deslizar de arriba abajo | Solo con el diseño vertical. |
+| Deslizar de arriba abajo | Se colorea la parte de arriba; útil para persianas. |
 | Acción personalizada | Se elige de las acciones de tu Home Assistant; al elegir una aparece **Datos de la acción**. |
 
 Lo que no aplica no se muestra, y el YAML queda tan limpio como el de la tarjeta Tile: los valores por defecto no se escriben.
@@ -109,11 +109,11 @@ Opciones propias:
 | `slider.enabled` | `true` | `false` quita el deslizador (editor: Modo → Oculto). |
 | `slider.controllable` | `true` | `false` muestra el valor sin dejar cambiarlo (editor: Modo → Solo mostrar). |
 | `slider.show_handle` | `false` | Mientras deslizas, una rayita al final del relleno con el color de la tarjeta, como en las barras de Home Assistant. |
-| `slider.vertical` | `false` | Con `vertical: true`, desliza de arriba abajo. Arrastrar sobre la tarjeta deja de desplazar la página en horizontal. |
+| `slider.vertical` | `false` | Desliza de arriba abajo, con cualquier diseño. Se colorea la parte por encima del valor (una persiana abierta al 30 % llena el 70 % de arriba). Arrastrar sobre la tarjeta deja de desplazar la página en horizontal. |
 | `slider.value_source` | automático | `state` o `attribute`. |
 | `slider.attribute` | automático | Atributo numérico que se muestra y cambia. |
 | `slider.entity` | la entidad de la tarjeta | Toma el valor de otra entidad, por ejemplo el sensor de potencia de un enchufe. La tarjeta mantiene el estado, el icono y las acciones de su entidad, y muestra el valor mientras está encendida. |
-| `slider.min` / `slider.max` / `slider.step` | de la entidad | Rango del deslizador, en la unidad de la entidad (brillo 0–255, volumen 0–1). El editor muestra brillo y volumen en %. `min` y `max` también pueden ser un atributo de la entidad (YAML), por ejemplo `max: temperature` para que la temperatura actual de un termo se llene hasta la objetivo. |
+| `slider.min` / `slider.max` / `slider.step` | de la entidad | Rango del deslizador, en la unidad de la entidad (brillo 0–255, volumen 0–1). El editor muestra brillo y volumen en %. `step` va en la misma unidad: 5 % de brillo es `12.75` y 5 % de volumen, `0.05`. `min` y `max` también pueden ser un atributo de la entidad (YAML), por ejemplo `max: temperature` para que la temperatura actual de un termo se llene hasta la objetivo. |
 | `slider.service` | – | Acción que se llama en lugar de la predeterminada, como `dominio.acción`. |
 | `slider.service_data` | – | Datos de esa acción. Se sustituyen `{{ value }}` y `{{ entity_id }}`. Sin destino, se usa la entidad de la tarjeta. |
 

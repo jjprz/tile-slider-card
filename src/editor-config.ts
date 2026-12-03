@@ -135,7 +135,7 @@ export function configFromEditorData(
     const n = fromDisplay(value, num(limit));
     if (n !== undefined) slider[key] = n;
   }
-  if (ui.vertical && config.vertical && ui.mode === 'slide') slider.vertical = true;
+  if (ui.vertical && ui.mode === 'slide') slider.vertical = true;
   if (ui.show_handle) slider.show_handle = true;
   if (ui.service && ui.mode === 'slide') {
     slider.service = ui.service;

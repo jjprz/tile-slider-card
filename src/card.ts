@@ -335,7 +335,7 @@ export class TileSliderCard extends HTMLElement {
   }
 
   private verticalSlider(): boolean {
-    return this._config?.vertical === true && this._config?.slider?.vertical === true;
+    return this._config?.slider?.vertical === true;
   }
 
   private updateBadge(icon: HTMLElement, entity: HassEntity) {
@@ -398,7 +398,7 @@ export class TileSliderCard extends HTMLElement {
     return slider.values;
   }
 
-  private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity) {
+  private showValues(values: number[] | undefined, slider: SliderInfo | null, entity: HassEntity, fill: number[] | undefined = values) {
     const el = this._els;
     if (!el) return;
     // While sliding, and after letting go until Home Assistant confirms the new value,
@@ -410,8 +410,9 @@ export class TileSliderCard extends HTMLElement {
     if (el.card.classList.contains('editing') !== editing) el.card.classList.toggle('editing', editing);
     setStyle(el.card, '--tile-slider-color', editing ? stateMappedColor(entity, this._config, this._hass?.states) || slidingColor(entity, this._config?.color) || '' : '');
     const ratio = (v: number) => (slider ? Math.min(1, Math.max(0, (v - slider.min) / (slider.max - slider.min))) : 0);
-    setStyle(el.card, '--tile-slider-start', String(values && values.length > 1 ? ratio(values[0]) : 0));
-    setStyle(el.card, '--tile-slider-end', String(values?.length ? ratio(values[values.length - 1]) : 0));
+    // While dragging, the fill follows the finger smoothly; the text shows the value by steps.
+    setStyle(el.card, '--tile-slider-start', String(fill && fill.length > 1 ? ratio(fill[0]) : 0));
+    setStyle(el.card, '--tile-slider-end', String(fill?.length ? ratio(fill[fill.length - 1]) : 0));
 
     // The text is only worked out when the value changes (number formatting is not free).
     const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';
@@ -593,8 +594,10 @@ export class TileSliderCard extends HTMLElement {
     if (!entity || !slider || !gesture.startValues) return;
     // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
     const delta = (along / gesture.size) * (slider.max - slider.min);
-    this._drag = moveThumb(gesture.startValues, gesture.thumb, gesture.startValues[gesture.thumb] + delta, slider);
-    this.showValues(this._drag, slider, entity);
+    const target = gesture.startValues[gesture.thumb] + delta;
+    this._drag = moveThumb(gesture.startValues, gesture.thumb, target, slider);
+    const smooth = moveThumb(gesture.startValues, gesture.thumb, target, { ...slider, step: (slider.max - slider.min) / 10000 });
+    this.showValues(this._drag, slider, entity, smooth);
   }
 
   private onPointerUp(ev: PointerEvent, element: HTMLElement) {

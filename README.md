@@ -17,12 +17,12 @@ A Home Assistant card that looks and behaves like the built-in **Tile** card, bu
 - **A better slider:**
   - It follows your finger: dragging moves the value from where it was, it never jumps to the point you touched.
   - Vertical swipes scroll the page as usual; only horizontal drags move the slider.
-  - While you drag, the state line shows the new value.
+  - While you drag, the state line shows the new value. The bar moves smoothly with your finger; with a step (e.g. 5 %), the text and the value sent go by steps and the bar settles on the step when you let go.
   - After you let go, the bar and the text keep the new value until the device confirms it, so they don't jump back to the old one for a few seconds.
   - Tap, hold and double tap still work on the whole card. A drag that starts on the icon also moves the slider.
   - Keyboard support (arrows, Page Up/Down, Home/End) and screen reader support (`role="slider"`).
   - Right-to-left languages are supported.
-  - With the vertical layout, it can slide up and down (`slider.vertical`).
+  - It can slide up and down (`slider.vertical`), with either layout: the part above the value is colored, like a cover coming down from the top. Handy for covers.
   - Climate in heat/cool mode: the slider shows the target range, and you drag either end.
 - **Only what the device accepts.** Like Home Assistant, the card reads the entity's supported features: a light that only turns on and off, a fan without speed or a cover without set position get no slider (or a read-only one).
 - Lights and fans that are off can be turned on by sliding.
@@ -85,7 +85,7 @@ The editor is the Tile card's one, with the same **Content**, **Interactions** a
 | Minimum, Maximum, Step | With the unit inside the field (%, °C, W…). Empty means the entity's own value, shown in grey. Values are kept within the device's limits, and a note appears if the maximum is not above the minimum. Step only appears when the card can slide. Brightness and volume are in %. |
 | No slider color when off | Hides the bar while the entity is off. |
 | Show value mark | Optional mark at the end of the fill (`slider.show_handle`). |
-| Slide up and down | Only with the vertical layout. |
+| Slide up and down | Colors the part above the value, like a cover coming down; good for covers. |
 | Custom action | Picked from the actions of your Home Assistant, with **Action data** once one is chosen. |
 
 Options that don't apply are hidden, and the YAML is kept as clean as the Tile card's: default values are not written.
@@ -109,11 +109,11 @@ Extra options:
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
 | `slider.show_handle` | `false` | While sliding, a mark at the end of the fill in the card's color, like Home Assistant's sliders. |
-| `slider.vertical` | `false` | With `vertical: true`, slide up and down. Dragging on the card then doesn't scroll the page sideways. |
+| `slider.vertical` | `false` | Slide up and down, with either layout. The part above the value is colored (a cover open 30 % fills the top 70 %). Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
 | `slider.entity` | the card's entity | Take the value from another entity, e.g. the power sensor of a plug. The card keeps the state, icon and actions of its own entity, and shows the value while that entity is on. |
-| `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider, in the entity's unit (brightness 0–255, volume 0–1). The editor shows brightness and volume in %. `min` and `max` can also be an attribute of the entity (YAML), e.g. `max: temperature` so a water heater's current temperature fills up to its target. |
+| `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider, in the entity's unit (brightness 0–255, volume 0–1). The editor shows brightness and volume in %. `step` is in the same unit: 5 % brightness is `12.75`, 5 % volume is `0.05`. `min` and `max` can also be an attribute of the entity (YAML), e.g. `max: temperature` so a water heater's current temperature fills up to its target. |
 | `slider.service` | – | Action called instead of the default one, as `domain.action`. |
 | `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
 
