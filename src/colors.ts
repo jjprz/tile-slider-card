@@ -1,3 +1,5 @@
+// Adapted from the Home Assistant frontend (https://github.com/home-assistant/frontend),
+// licensed under the Apache License 2.0 (see LICENSE-APACHE).
 import { TIMESTAMP_STATE_DOMAINS, UNAVAILABLE_STATES, domainOf } from './const';
 import { HassEntity } from './types';
 

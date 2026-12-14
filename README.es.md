@@ -260,4 +260,4 @@ Los textos propios de la tarjeta están en `src/strings.json`. Se agradecen trad
 
 ## Licencia
 
-MIT
+MIT, salvo `src/colors.ts`, adaptado del frontend de Home Assistant y con licencia Apache 2.0 (ver [LICENSE-APACHE](LICENSE-APACHE)).

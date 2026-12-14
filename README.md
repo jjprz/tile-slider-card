@@ -260,4 +260,4 @@ Texts specific to this card are in `src/strings.json`. Translations are welcome.
 
 ## License
 
-MIT
+MIT, except `src/colors.ts`, which is adapted from the Home Assistant frontend and licensed under the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE)).
