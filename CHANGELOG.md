@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.1
+
+- License: `src/colors.ts` is adapted from the Home Assistant frontend, so the repository now includes the Apache License 2.0 for that file (`LICENSE-APACHE`). The rest of the card stays MIT.
+
 ## 1.15.0
 
 - Touch screens: vertical sliders (`slider.vertical`) no longer block page scrolling. A quick swipe scrolls the page; rest the finger for 200 ms (short vibration) and then slide to move the value. Hold on those cards takes 800 ms.
