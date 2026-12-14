@@ -6,6 +6,10 @@ export const TOUCH_DRAG_THRESHOLD = 12;
 export const TOUCH_DIRECTION_RATIO = 2;
 /** Touches during a scroll, or this long after it, only stop the page: no tap, no drag. */
 export const SCROLL_GUARD = 300;
+/** Vertical sliders on touch: the finger must rest this long before sliding; a quick swipe scrolls the page. */
+export const TOUCH_VERTICAL_ARM_DELAY = 200;
+/** With that wait, hold needs a bit longer so there is time to start sliding. */
+export const TOUCH_VERTICAL_HOLD_DELAY = 800;
 export const PENDING_TIMEOUT = 5000;
 export const KEYBOARD_COMMIT_DELAY = 600;
 

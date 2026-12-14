@@ -2,7 +2,7 @@ import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './a
 import { TileBadge, tileBadge } from './badges';
 import { countdownLeft, countdownRatio, countdownSeconds, formatCountdown } from './countdown';
 import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
-import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, SCROLL_GUARD, TOUCH_DIRECTION_RATIO, TOUCH_DRAG_THRESHOLD, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
+import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, SCROLL_GUARD, TOUCH_DIRECTION_RATIO, TOUCH_DRAG_THRESHOLD, TOUCH_VERTICAL_ARM_DELAY, TOUCH_VERTICAL_HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
 import { languageOf, t } from './i18n';
 import {
@@ -37,6 +37,10 @@ type Gesture = {
   held: boolean;
   touch: boolean;
   holdTimer?: number;
+  /** Vertical slider on touch: waiting for the finger to rest before it can slide. */
+  needsArm: boolean;
+  armed: boolean;
+  armTimer?: number;
 };
 
 export class TileSliderCard extends HTMLElement {
@@ -513,6 +517,8 @@ export class TileSliderCard extends HTMLElement {
     element.addEventListener('pointermove', (ev) => this.onPointerMove(ev, element));
     element.addEventListener('pointerup', (ev) => this.onPointerUp(ev, element));
     element.addEventListener('pointercancel', (ev) => this.onPointerCancel(ev));
+    // Once a vertical slider is armed, the page must not scroll (touch-action lets it pan vertically).
+    element.addEventListener('touchmove', (ev) => { if (this._gesture?.armed && ev.cancelable) ev.preventDefault(); }, { passive: false });
     element.addEventListener('contextmenu', (ev) => {
       if (this._gesture || hasAction(surfaceActions(this._config!, surface).hold)) ev.preventDefault();
     });
@@ -556,18 +562,28 @@ export class TileSliderCard extends HTMLElement {
       rtl: getComputedStyle(this).direction === 'rtl',
       thumb,
       touch: ev.pointerType === 'touch',
+      needsArm: ev.pointerType === 'touch' && vertical && !!startValues,
+      armed: false,
       dragging: false,
       held: false,
       startValues,
     };
     // Mouse and pen are captured straight away; touch waits to know whether the user is scrolling.
     if (ev.pointerType !== 'touch') element.setPointerCapture?.(ev.pointerId);
+    if (gesture.needsArm) {
+      gesture.armTimer = window.setTimeout(() => {
+        if (this._gesture !== gesture) return;
+        gesture.armed = true;
+        this._root.querySelector('ha-card')?.classList.add('armed');
+        navigator.vibrate?.(10);
+      }, TOUCH_VERTICAL_ARM_DELAY);
+    }
     if (hasAction(surfaceActions(this._config!, surface).hold)) {
       gesture.holdTimer = window.setTimeout(() => {
         if (this._gesture !== gesture || gesture.dragging) return;
         gesture.held = true;
         this.fireAction(surface, 'hold');
-      }, HOLD_DELAY);
+      }, gesture.needsArm ? TOUCH_VERTICAL_HOLD_DELAY : HOLD_DELAY);
     }
     this._gesture = gesture;
   }
@@ -582,9 +598,15 @@ export class TileSliderCard extends HTMLElement {
     const across = gesture.vertical ? dx : dy;
 
     if (!gesture.dragging) {
-      const threshold = gesture.touch ? TOUCH_DRAG_THRESHOLD : DRAG_THRESHOLD;
+      const strict = gesture.touch && !gesture.armed;
+      const threshold = strict ? TOUCH_DRAG_THRESHOLD : DRAG_THRESHOLD;
       if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
-      const ratio = gesture.touch ? TOUCH_DIRECTION_RATIO : 1;
+      if (gesture.needsArm && !gesture.armed) {
+        // Moved before resting: the page scrolls.
+        this.endGesture();
+        return;
+      }
+      const ratio = strict ? TOUCH_DIRECTION_RATIO : 1;
       if (!gesture.startValues || Math.abs(along) < Math.abs(across) * ratio) {
         // Scrolling, or nothing to slide: it is no longer a tap.
         element.releasePointerCapture?.(ev.pointerId);
@@ -632,10 +654,13 @@ export class TileSliderCard extends HTMLElement {
   }
 
   private endGesture() {
-    if (this._gesture) window.clearTimeout(this._gesture.holdTimer);
+    if (this._gesture) {
+      window.clearTimeout(this._gesture.holdTimer);
+      window.clearTimeout(this._gesture.armTimer);
+    }
     this._gesture = undefined;
     this._drag = undefined;
-    this._root.querySelector('ha-card')?.classList.remove('dragging', 'sliding');
+    this._root.querySelector('ha-card')?.classList.remove('dragging', 'sliding', 'armed');
   }
 
   private handleTap(surface: ActionSurface) {

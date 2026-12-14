@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0
+
+- Touch screens: vertical sliders (`slider.vertical`) no longer block page scrolling. A quick swipe scrolls the page; rest the finger for 200 ms (short vibration) and then slide to move the value. Hold on those cards takes 800 ms.
+
 ## 1.14.0
 
 - Touch screens: touches while the page is scrolling (or within 300 ms after) only stop the scroll; they no longer tap or slide.

@@ -141,7 +141,7 @@ export const STYLES = `
     touch-action: pan-y;
   }
   ha-card.controllable.vertical-slider .background {
-    touch-action: pan-x;
+    touch-action: pan-y;
   }
   /* Same ripple as the built-in tile card (ha-tile-container) */
   .background {
@@ -209,7 +209,7 @@ export const STYLES = `
     touch-action: pan-y;
   }
   ha-card.controllable.vertical-slider ha-tile-icon[interactive] {
-    touch-action: pan-x;
+    touch-action: pan-y;
   }
   ha-tile-icon.image {
     --tile-icon-border-radius: var(--ha-tile-icon-border-radius, var(--ha-picture-border-radius));
