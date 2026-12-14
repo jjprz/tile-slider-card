@@ -1,6 +1,11 @@
 export const HOLD_DELAY = 500;
 export const DOUBLE_TAP_DELAY = 250;
 export const DRAG_THRESHOLD = 6;
+/** On touch screens a drag must be longer and clearly along the slider, so scrolling never moves it. */
+export const TOUCH_DRAG_THRESHOLD = 12;
+export const TOUCH_DIRECTION_RATIO = 2;
+/** Touches during a scroll, or this long after it, only stop the page: no tap, no drag. */
+export const SCROLL_GUARD = 300;
 export const PENDING_TIMEOUT = 5000;
 export const KEYBOARD_COMMIT_DELAY = 600;
 

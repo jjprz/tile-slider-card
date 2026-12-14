@@ -2,7 +2,7 @@ import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './a
 import { TileBadge, tileBadge } from './badges';
 import { countdownLeft, countdownRatio, countdownSeconds, formatCountdown } from './countdown';
 import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
-import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
+import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, SCROLL_GUARD, TOUCH_DIRECTION_RATIO, TOUCH_DRAG_THRESHOLD, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
 import { languageOf, t } from './i18n';
 import {
@@ -19,6 +19,10 @@ import {
 } from './model';
 import { ActionSurface, HassAction, HassEntity, HomeAssistant, SliderInfo, TileSliderCardConfig } from './types';
 
+// Time of the last scroll anywhere on the page (HA scrolls inside its own containers, hence capture).
+let lastScroll = -Infinity;
+if (typeof document !== 'undefined') document.addEventListener('scroll', () => (lastScroll = performance.now()), { capture: true, passive: true });
+
 type Gesture = {
   pointerId: number;
   surface: ActionSurface;
@@ -31,6 +35,7 @@ type Gesture = {
   thumb: number;
   dragging: boolean;
   held: boolean;
+  touch: boolean;
   holdTimer?: number;
 };
 
@@ -515,6 +520,8 @@ export class TileSliderCard extends HTMLElement {
 
   private onPointerDown(ev: PointerEvent, surface: ActionSurface, element: HTMLElement) {
     if (ev.button !== 0 || this._gesture) return;
+    // A touch while the page is scrolling (or just stopped) is only meant to stop it.
+    if (ev.pointerType === 'touch' && performance.now() - lastScroll < SCROLL_GUARD) return;
     if (surface === 'icon') {
       if (!hasIconAction(this._config!)) return; // the tile below handles it
       ev.stopPropagation();
@@ -548,6 +555,7 @@ export class TileSliderCard extends HTMLElement {
       vertical,
       rtl: getComputedStyle(this).direction === 'rtl',
       thumb,
+      touch: ev.pointerType === 'touch',
       dragging: false,
       held: false,
       startValues,
@@ -574,8 +582,10 @@ export class TileSliderCard extends HTMLElement {
     const across = gesture.vertical ? dx : dy;
 
     if (!gesture.dragging) {
-      if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
-      if (!gesture.startValues || Math.abs(across) > Math.abs(along)) {
+      const threshold = gesture.touch ? TOUCH_DRAG_THRESHOLD : DRAG_THRESHOLD;
+      if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
+      const ratio = gesture.touch ? TOUCH_DIRECTION_RATIO : 1;
+      if (!gesture.startValues || Math.abs(along) < Math.abs(across) * ratio) {
         // Scrolling, or nothing to slide: it is no longer a tap.
         element.releasePointerCapture?.(ev.pointerId);
         this.endGesture();

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0
+
+- Touch screens: touches while the page is scrolling (or within 300 ms after) only stop the scroll; they no longer tap or slide.
+- Touch screens: a drag needs 12 px and must be clearly along the slider (twice as much as across), so scrolling no longer moves it by accident.
+
 ## 1.13.1
 
 - The vertical slider fills from the bottom again (the value that is shown), as in 1.12.0.
