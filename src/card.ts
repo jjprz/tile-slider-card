@@ -352,7 +352,8 @@ export class TileSliderCard extends HTMLElement {
     let spec: TileBadge | undefined;
     let stateEntity: HassEntity | undefined;
     if (config.hide_badge) spec = undefined;
-    else if (config.badge_entity) {
+    // Unavailable always wins, as in the built-in tile card: the badge entity can't hide it.
+    else if (config.badge_entity && entity.state !== 'unavailable') {
       // Like the climate badge: only while the card's entity is on, and only with a known state.
       stateEntity = this._hass?.states?.[config.badge_entity];
       const known = stateEntity && !['unknown', 'unavailable'].includes(stateEntity.state);
