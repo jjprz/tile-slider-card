@@ -245,6 +245,7 @@ Code in `src/`:
 | `model.ts` | Slider values, ranges and the actions that change them (no DOM). |
 | `actions.ts` | Tap, hold and double tap actions (no DOM). |
 | `colors.ts` | Active state and colors, as in Home Assistant's frontend. |
+| `covers.ts` | Drawings of `cover_drawing` by type of cover, adapted from Home Assistant's frontend. |
 | `badges.ts` | Badge on the icon, with the same rules as the built-in tile card. |
 | `countdown.ts` | Countdown: length, time left and the bar (no DOM). |
 | `editor.ts`, `editor-schema.ts`, `editor-config.ts` | Visual editor, its form and the conversion between the form and the YAML. |
@@ -261,4 +262,4 @@ Texts specific to this card are in `src/strings.json`. Translations are welcome.
 
 ## License
 
-MIT, except `src/colors.ts`, which is adapted from the Home Assistant frontend and licensed under the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE)).
+MIT, except `src/colors.ts` and `src/covers.ts`, which are adapted from the Home Assistant frontend and licensed under the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE)).

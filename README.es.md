@@ -245,6 +245,7 @@ Código en `src/`:
 | `model.ts` | Valores, rangos y acciones que los cambian (sin DOM). |
 | `actions.ts` | Acciones de tocar, mantener y doble toque (sin DOM). |
 | `colors.ts` | Estado activo y colores, como en el frontend de Home Assistant. |
+| `covers.ts` | Dibujos de `cover_drawing` por tipo de cubierta, adaptados del frontend de Home Assistant. |
 | `badges.ts` | Insignia del icono, con las mismas reglas que la tarjeta Tile de serie. |
 | `countdown.ts` | Cuenta atrás: duración, tiempo restante y barra (sin DOM). |
 | `editor.ts`, `editor-schema.ts`, `editor-config.ts` | Editor visual, su formulario y la conversión entre el formulario y el YAML. |
@@ -261,4 +262,4 @@ Los textos propios de la tarjeta están en `src/strings.json`. Se agradecen trad
 
 ## Licencia
 
-MIT, salvo `src/colors.ts`, adaptado del frontend de Home Assistant y con licencia Apache 2.0 (ver [LICENSE-APACHE](LICENSE-APACHE)).
+MIT, salvo `src/colors.ts` y `src/covers.ts`, adaptados del frontend de Home Assistant y con licencia Apache 2.0 (ver [LICENSE-APACHE](LICENSE-APACHE)).
