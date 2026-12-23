@@ -107,9 +107,10 @@ export function configFromEditorData(
   }
   if (config.hide_state) delete config.hide_state_when_off;
   if (!stateContentHasTimestamp(entity, config.state_content)) delete config.time_format;
-  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off', 'icon_off', 'hide_badge'] as const) {
+  for (const key of ['show_entity_picture', 'hide_state', 'hide_state_when_off', 'hide_slider_when_off', 'icon_off', 'hide_badge', 'cover_drawing'] as const) {
     if (!config[key]) delete config[key];
   }
+  if (domainOf(valueEntity?.entity_id) !== 'cover' && valueEntity) delete config.cover_drawing;
   for (const key of OPTIONAL_ACTION_KEYS) {
     if (!config[key]?.action) delete config[key];
   }

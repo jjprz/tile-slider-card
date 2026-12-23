@@ -51,6 +51,7 @@ export class TileSliderCardEditor extends HTMLElement {
       (data.slider as SliderEditorData)?.mode,
       (data.slider as SliderEditorData)?.value,
       !!data.slider?.service,
+      !!data.cover_drawing,
       Object.keys((this._hass as any)?.services || {}).length,
       stateContentHasTimestamp(entity, data.state_content),
     ]);

@@ -338,3 +338,37 @@ test('slider limit from an attribute', () => {
   assert.equal(m.configFromEditorData(m.editorData(config, termo), termo).slider.max, 'temperature');
 });
 
+
+test('cover drawing: shape, direction and value by type of cover', () => {
+  const on = { cover_drawing: true };
+  const cover = (device_class, attributes = {}, state = 'open') => e('cover.a', state, { device_class, current_position: 40, ...attributes });
+  const kinds = { blind: 'venetian', shutter: 'shutter', shade: 'roller', awning: 'awning', curtain: 'curtain', garage: 'garage', gate: 'gate', door: 'panel', window: 'panel' };
+  for (const [type, kind] of Object.entries(kinds)) assert.equal(m.coverKind(on, cover(type)), kind);
+  assert.equal(m.coverKind(on, cover(undefined)), 'panel');
+  assert.equal(m.coverKind({}, cover('blind')), undefined);
+  assert.equal(m.coverKind(on, e('light.a', 'on')), undefined);
+  assert.equal(m.coverKind({ ...on, slider: { attribute: 'current_tilt_position' } }, cover('blind')), 'slats');
+  assert.deepEqual(['venetian', 'awning', 'curtain', 'gate'].map(m.coverOpening), ['up', 'down', 'left', 'left']);
+  // Covers without a position use their state
+  assert.equal(m.coverValue(e('cover.a', 'closed'), 'garage'), 0);
+  assert.equal(m.coverValue(e('cover.a', 'open'), 'garage'), 100);
+  assert.equal(m.coverValue(e('cover.a', 'unavailable'), 'garage'), undefined);
+  assert.equal(m.tiltOpenness(cover('blind'), 100), 100);
+  assert.equal(m.tiltOpenness(cover('blind'), 0), 0);
+  // Every shape draws valid numbers in a wide, a tall and a tiny card
+  for (const kind of [...new Set(Object.values(kinds)), 'slats'])
+    for (const [w, h] of [[194, 54], [93, 118], [40, 20]])
+      for (const value of [0, 1, 50, 99, 100]) {
+        const svg = m.coverDrawing(kind, w, h, value, value);
+        assert.ok(svg.length > 0 && !/NaN|Infinity|undefined/.test(svg), `${kind} ${w}x${h} ${value}`);
+      }
+  assert.equal(m.coverDrawing('venetian', 90, 118, undefined), '');
+});
+
+test('editor: cover drawing is kept for covers only', () => {
+  const blind = e('cover.a', 'open', { device_class: 'blind', current_position: 40, supported_features: 15 });
+  const config = { type: 'x', entity: 'cover.a', cover_drawing: true, vertical: true };
+  assert.deepEqual(m.configFromEditorData(m.editorData(config, blind), blind), config);
+  const light = e('light.a', 'on', { brightness: 3 });
+  assert.equal(m.configFromEditorData(m.editorData({ ...config, entity: 'light.a' }, light), light).cover_drawing, undefined);
+});

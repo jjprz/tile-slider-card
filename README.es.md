@@ -109,6 +109,7 @@ Opciones propias:
 | `slider.enabled` | `true` | `false` quita el deslizador (editor: Modo → Oculto). |
 | `slider.controllable` | `true` | `false` muestra el valor sin dejar cambiarlo (editor: Modo → Solo mostrar). |
 | `slider.show_handle` | `false` | Mientras deslizas, una rayita al final del relleno con el color de la tarjeta, como en las barras de Home Assistant. |
+| `cover_drawing` | `false` | Solo para cubiertas. Dibuja la persiana, el toldo, la cortina, el garaje… según su tipo, como Home Assistant, en lugar del relleno liso. El deslizador sigue el movimiento de cada una (se ignora `slider.vertical`). |
 | `slider.vertical` | `false` | Desliza de arriba abajo, con cualquier diseño. Arrastrar sobre la tarjeta deja de desplazar la página en horizontal. |
 | `slider.value_source` | automático | `state` o `attribute`. |
 | `slider.attribute` | automático | Atributo numérico que se muestra y cambia. |

@@ -1,5 +1,6 @@
 import { OPTIONAL_ACTION_KEYS, STATE_COLOR_PREFIX, defaultIconAction, domainOf } from './const';
 import { EditorRange, SliderEditorData, editorRange, isAttributeLimit } from './editor-config';
+import { coverKind } from './covers';
 import { t } from './i18n';
 import { defaultSliderAttribute, num, stateContentHasTimestamp } from './model';
 import { HassEntity, HomeAssistant, TileSliderCardEditorData } from './types';
@@ -103,6 +104,8 @@ export function editorSchema(
   const ui = (data.slider || {}) as SliderEditorData;
   // Sensors are read-only; anything else can slide (with a custom action if needed).
   const slidable = !!valueEntity && domainOf(valueEntity.entity_id) !== 'sensor';
+  // The drawing replaces the fill and sets the direction, so their options are hidden.
+  const drawn = !!coverKind({ ...data, slider: ui.value ? { attribute: ui.value } : {} }, valueEntity);
   const showTimeFormat = stateContentHasTimestamp(entity, data.state_content);
 
   return [
@@ -127,6 +130,7 @@ export function editorSchema(
             ...(data.hide_state ? [] : [{ name: 'hide_state_when_off', selector: { boolean: {} } }]),
           ],
         },
+        ...(domainOf(valueEntity?.entity_id) === 'cover' ? [{ name: 'cover_drawing', label_key: 'cover_drawing', selector: { boolean: {} } }] : []),
         // Color by the state of another entity: one color for each of its states.
         { name: 'color_entity', label_key: 'color_entity', selector: { entity: {} } },
         ...stateColorFields(hass, data),
@@ -238,11 +242,11 @@ export function editorSchema(
                     : []),
                 ],
               },
-              ...(['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
+              ...(drawn || ['sensor', 'number', 'input_number'].includes(domainOf(entity?.entity_id))
                 ? []
                 : [{ name: 'hide_when_off', label_key: 'hide_slider_when_off', selector: { boolean: {} } }]),
-              { name: 'show_handle', label_key: 'show_handle', selector: { boolean: {} } },
-              ...(ui.mode === 'slide'
+              ...(drawn ? [] : [{ name: 'show_handle', label_key: 'show_handle', selector: { boolean: {} } }]),
+              ...(ui.mode === 'slide' && !drawn
                 ? [{ name: 'vertical', label_key: 'vertical_slider', selector: { boolean: {} } }]
                 : []),
               ...(ui.mode === 'slide'

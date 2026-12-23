@@ -109,6 +109,7 @@ Extra options:
 | `slider.enabled` | `true` | `false` hides the slider (editor: Mode → Hidden). |
 | `slider.controllable` | `true` | `false` shows the value without letting you change it (editor: Mode → Show only). |
 | `slider.show_handle` | `false` | While sliding, a mark at the end of the fill in the card's color, like Home Assistant's sliders. |
+| `cover_drawing` | `false` | Covers only. Draws the blind, awning, curtain, garage door… by its device class, like Home Assistant, instead of the plain fill. The slider then follows the way the cover moves (`slider.vertical` is ignored). |
 | `slider.vertical` | `false` | Slide up and down, with either layout. Dragging on the card then doesn't scroll the page sideways. |
 | `slider.value_source` | automatic | `state` or `attribute`. |
 | `slider.attribute` | automatic | Numeric attribute to show and change. |

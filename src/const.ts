@@ -11,6 +11,8 @@ export const TOUCH_VERTICAL_ARM_DELAY = 200;
 /** With that wait, hold needs a bit longer so there is time to start sliding. */
 export const TOUCH_VERTICAL_HOLD_DELAY = 800;
 export const PENDING_TIMEOUT = 5000;
+/** Time the cover drawing takes to reach a new position, like the plain fill. */
+export const COVER_MOVE = 300;
 export const KEYBOARD_COMMIT_DELAY = 600;
 
 export const OPTIONAL_ACTION_KEYS = ['hold_action', 'icon_hold_action', 'double_tap_action', 'icon_double_tap_action'] as const;

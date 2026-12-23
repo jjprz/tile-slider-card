@@ -1,4 +1,6 @@
-export const STYLES = `
+import { COVER_STYLES } from './covers';
+
+export const STYLES = `${COVER_STYLES}
   :host {
     display: block;
     height: 100%;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.0
+
+- New option **Realistic drawing** (`cover_drawing`), for covers: instead of the plain fill, the card draws the blind, shutter, shade, awning, curtain, garage door, gate or door by its device class, with the same shapes and colors as Home Assistant's own cover control. It works with any layout and size, e.g. two tall cards (`vertical: true`, 3 columns) side by side. The slider follows the way each one moves: up for blinds, down for awnings, sideways for curtains and gates.
+- License: `src/covers.ts` is adapted from the Home Assistant frontend (Apache License 2.0, `LICENSE-APACHE`).
+
 ## 1.15.2
 
 - Fix: with `badge_entity`, an unavailable entity now shows the orange unavailable badge, as the built-in tile card does, instead of no badge.

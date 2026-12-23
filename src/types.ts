@@ -18,6 +18,7 @@ export type HomeAssistant = {
   devices?: Record<string, any>;
   areas?: Record<string, any>;
   locale?: { language: string };
+  themes?: { darkMode?: boolean };
   language?: string;
   callService: (domain: string, service: string, data?: Record<string, any>) => Promise<any>;
   localize?: (key: string, ...args: any[]) => string;
@@ -82,6 +83,8 @@ export type TileSliderCardConfig = {
   hide_state_when_off?: boolean;
   hide_slider_when_off?: boolean;
   vertical?: boolean;
+  /** Covers: draw the blind, awning, curtain, door… by its device class, like Home Assistant, instead of the plain fill. */
+  cover_drawing?: boolean;
   state_content?: string | string[];
   time_format?: string;
   slider?: SliderConfig;

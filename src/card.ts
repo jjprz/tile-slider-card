@@ -2,7 +2,8 @@ import { actionEventConfig, hasAction, hasIconAction, surfaceActions } from './a
 import { TileBadge, tileBadge } from './badges';
 import { countdownLeft, countdownRatio, countdownSeconds, formatCountdown } from './countdown';
 import { slidingColor, stateActive, stateMappedColor, tileColor } from './colors';
-import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, SCROLL_GUARD, TOUCH_DIRECTION_RATIO, TOUCH_DRAG_THRESHOLD, TOUCH_VERTICAL_ARM_DELAY, TOUCH_VERTICAL_HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, domainOf } from './const';
+import { CoverKind, coverDrawing, coverKind, coverOpening, coverValue, tiltOpenness } from './covers';
+import { DOUBLE_TAP_DELAY, DRAG_THRESHOLD, HOLD_DELAY, SCROLL_GUARD, TOUCH_DIRECTION_RATIO, TOUCH_DRAG_THRESHOLD, TOUCH_VERTICAL_ARM_DELAY, TOUCH_VERTICAL_HOLD_DELAY, KEYBOARD_COMMIT_DELAY, PENDING_TIMEOUT, COVER_MOVE, domainOf } from './const';
 import { loadTileElements, setAttr, setProp, setStyle, sharedStyles } from './dom';
 import { languageOf, t } from './i18n';
 import {
@@ -31,6 +32,8 @@ type Gesture = {
   startValues?: number[];
   size: number;
   vertical: boolean;
+  /** The value grows to the left or downwards (curtains, gates, awnings). */
+  inverted: boolean;
   rtl: boolean;
   thumb: number;
   dragging: boolean;
@@ -120,7 +123,8 @@ export class TileSliderCard extends HTMLElement {
       previous.entities !== hass.entities ||
       previous.devices !== hass.devices ||
       previous.areas !== hass.areas ||
-      previous.localize !== hass.localize
+      previous.localize !== hass.localize ||
+      previous.themes?.darkMode !== hass.themes?.darkMode
     ) {
       this.requestRender();
     }
@@ -140,6 +144,10 @@ export class TileSliderCard extends HTMLElement {
     window.clearTimeout(this._pendingTimer);
     window.clearInterval(this._countdownTimer);
     this._countdownTimer = undefined;
+    this._coverResize?.disconnect();
+    this._coverResize = undefined;
+    window.cancelAnimationFrame(this._coverFrame!);
+    this._coverFrame = undefined;
   }
 
   getCardSize() {
@@ -191,8 +199,8 @@ export class TileSliderCard extends HTMLElement {
     const slider = valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     const picture = this._config.show_entity_picture ? entityPictureUrl(this._hass, entity) : undefined;
     const layout = featureLayout(this._config);
-    const structure = JSON.stringify([entity.entity_id, !!picture, layout.inline.length, layout.below.length]);
-    if (structure !== this._structure) this.build(structure, !!picture, layout.inline.length > 0, layout.below.length > 0);
+    const structure = JSON.stringify([entity.entity_id, !!picture, layout.inline.length, layout.below.length, this.cover]);
+    if (structure !== this._structure) this.build(structure, !!picture, layout.inline.length > 0, layout.below.length > 0, this.cover);
     this.update(entity, slider, picture);
   }
 
@@ -208,12 +216,13 @@ export class TileSliderCard extends HTMLElement {
     this._root.querySelector('hui-warning')!.textContent = text;
   }
 
-  private build(structure: string, hasPicture: boolean, hasInline: boolean, hasBelow: boolean) {
+  private build(structure: string, hasPicture: boolean, hasInline: boolean, hasBelow: boolean, cover: CoverKind | undefined) {
     this._structure = structure;
     this._root.innerHTML = `
       ${sharedStyles(this._root)}
       <ha-card>
         <div class="main">
+          ${cover ? `<div class="cover ${coverOpening(cover) === 'left' ? 'sideways' : ''}"><svg aria-hidden="true"></svg></div>` : ''}
           <div class="fill"></div>
           <div class="handle"></div>
           <div class="background" tabindex="0" aria-labelledby="name"><ha-ripple></ha-ripple></div>
@@ -233,6 +242,8 @@ export class TileSliderCard extends HTMLElement {
     this._els = {
       card: q('ha-card'),
       fill: q('.fill'),
+      cover: q('.cover'),
+      coverSvg: q('.cover svg'),
       background: q('.background'),
       icon: q('ha-tile-icon'),
       stateIcon: q('ha-state-icon'),
@@ -245,6 +256,14 @@ export class TileSliderCard extends HTMLElement {
       inlineFeatures: q('hui-card-features.inline'),
       features: q('hui-card-features.below'),
     };
+    this._coverResize?.disconnect();
+    this._coverResize = undefined;
+    this._coverShown = undefined;
+    this._coverTarget = undefined;
+    if (cover) {
+      this._coverResize = new ResizeObserver(() => this.paintCover());
+      this._coverResize.observe(this._els.cover);
+    }
     this._textKey = undefined;
     const background = this._els.background as HTMLElement;
     const icon = this._els.icon as HTMLElement;
@@ -279,6 +298,7 @@ export class TileSliderCard extends HTMLElement {
       // "When off" means any inactive state (off, closed, idle…), the same rule as the grey color.
       'no-slider-color': config.hide_slider_when_off === true && !stateActive(entity),
       'vertical-slider': vertical,
+      'has-cover': !!this.cover,
       'show-handle': config.slider?.show_handle === true && !!slider,
       'has-features': !!featureLayout(config).below.length,
       'has-inline-feature': !!featureLayout(config).inline.length,
@@ -344,7 +364,65 @@ export class TileSliderCard extends HTMLElement {
   }
 
   private verticalSlider(): boolean {
-    return this._config?.slider?.vertical === true;
+    // A drawn cover slides the way it moves, whatever slider.vertical says.
+    const cover = this.cover;
+    return cover ? coverOpening(cover) !== 'left' : this._config?.slider?.vertical === true;
+  }
+
+  private invertedSlider(): boolean {
+    const cover = this.cover;
+    return !!cover && coverOpening(cover) !== 'up';
+  }
+
+  /* --------------------------- cover drawing ------------------------- */
+
+  private _coverShown?: number;
+  private _coverTarget?: number;
+  private _coverFrame?: number;
+  private _coverResize?: ResizeObserver;
+
+  /** Drawing used instead of the plain fill (cover_drawing), by the type of cover. */
+  private get cover(): CoverKind | undefined {
+    return coverKind(this._config, this.valueEntity);
+  }
+
+  /** Follows the finger as it is; any other change moves the cover smoothly, like the plain fill. */
+  private moveCover(value: number | undefined) {
+    const el = this._els?.cover as HTMLElement | undefined;
+    if (!el) return;
+    const dark = this._hass?.themes?.darkMode === true;
+    if (el.classList.contains('dark') !== dark) el.classList.toggle('dark', dark);
+    const unavailable = this.valueEntity?.state === 'unavailable';
+    if (el.classList.contains('unavailable') !== unavailable) el.classList.toggle('unavailable', unavailable);
+    if (value === this._coverTarget && this._drag === undefined) return;
+    this._coverTarget = value;
+    window.cancelAnimationFrame(this._coverFrame!);
+    const from = this._coverShown;
+    const still = this._drag !== undefined || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (value === undefined || from === undefined || still) {
+      this._coverShown = value;
+      this.paintCover();
+      return;
+    }
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / COVER_MOVE));
+      this._coverShown = from + (value - from) * (t * t * (3 - 2 * t));
+      this.paintCover();
+      this._coverFrame = t < 1 ? window.requestAnimationFrame(step) : undefined;
+    };
+    this._coverFrame = window.requestAnimationFrame(step);
+  }
+
+  private paintCover() {
+    const el = this._els?.cover as HTMLElement | undefined;
+    const kind = this.cover;
+    const entity = this.valueEntity;
+    if (!el || !kind || !entity) return;
+    // Tilt being changed, or the current one; a cover without tilt has its slats closed.
+    const tilt = kind === 'slats' ? this._coverShown : (entity.attributes?.current_tilt_position as number | undefined);
+    const openness = typeof tilt === 'number' ? tiltOpenness(entity, tilt) : 0;
+    this._els!.coverSvg.innerHTML = coverDrawing(kind, el.clientWidth, el.clientHeight, this._coverShown, openness);
   }
 
   private updateBadge(icon: HTMLElement, entity: HassEntity) {
@@ -423,6 +501,9 @@ export class TileSliderCard extends HTMLElement {
     // While dragging, the fill follows the finger smoothly; the text shows the value by steps.
     setStyle(el.card, '--tile-slider-start', String(fill && fill.length > 1 ? ratio(fill[0]) : 0));
     setStyle(el.card, '--tile-slider-end', String(fill?.length ? ratio(fill[fill.length - 1]) : 0));
+
+    const cover = this.cover;
+    if (cover) this.moveCover(fill?.length ? fill[fill.length - 1] : coverValue(this.valueEntity!, cover));
 
     // The text is only worked out when the value changes (number formatting is not free).
     const key = slider && values?.length ? `${slider.attribute}:${values.join(',')}:${languageOf(this._hass)}` : '';
@@ -560,6 +641,7 @@ export class TileSliderCard extends HTMLElement {
       startY: ev.clientY,
       size: (vertical ? rect.height : rect.width) || 1,
       vertical,
+      inverted: this.invertedSlider(),
       rtl: getComputedStyle(this).direction === 'rtl',
       thumb,
       touch: ev.pointerType === 'touch',
@@ -595,7 +677,7 @@ export class TileSliderCard extends HTMLElement {
     const rtl = gesture.rtl;
     const dx = ev.clientX - gesture.startX;
     const dy = ev.clientY - gesture.startY;
-    const along = gesture.vertical ? -dy : rtl ? -dx : dx;
+    const along = (gesture.vertical ? -dy : rtl ? -dx : dx) * (gesture.inverted ? -1 : 1);
     const across = gesture.vertical ? dx : dy;
 
     if (!gesture.dragging) {
