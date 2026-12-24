@@ -17,6 +17,7 @@ import {
   showState,
   sliderControllable,
   stateContent,
+  sliderSensitivity,
 } from './model';
 import { ActionSurface, HassAction, HassEntity, HomeAssistant, SliderInfo, TileSliderCardConfig } from './types';
 
@@ -708,7 +709,8 @@ export class TileSliderCard extends HTMLElement {
     const slider = entity && valueEntity ? readSliderInfo(this._config, valueEntity) : null;
     if (!entity || !slider || !gesture.startValues) return;
     // Relative drag: the value moves with the finger, it never jumps to where the card was touched.
-    const delta = (along / gesture.size) * (slider.max - slider.min);
+    // slider.sensitivity below 1 needs a longer drag for the same change (finer control).
+    const delta = (along / gesture.size) * (slider.max - slider.min) * sliderSensitivity(this._config);
     const target = gesture.startValues[gesture.thumb] + delta;
     this._drag = moveThumb(gesture.startValues, gesture.thumb, target, slider);
     const smooth = moveThumb(gesture.startValues, gesture.thumb, target, { ...slider, step: (slider.max - slider.min) / 10000 });

@@ -115,6 +115,7 @@ Extra options:
 | `slider.attribute` | automatic | Numeric attribute to show and change. |
 | `slider.entity` | the card's entity | Take the value from another entity, e.g. the power sensor of a plug. The card keeps the state, icon and actions of its own entity, and shows the value while that entity is on. |
 | `slider.min` / `slider.max` / `slider.step` | from the entity | Range of the slider, in the entity's unit (brightness 0–255, volume 0–1). The editor shows brightness and volume in %. `step` is in the same unit: 5 % brightness is `12.75`, 5 % volume is `0.05`. `min` and `max` can also be an attribute of the entity (YAML), e.g. `max: temperature` so a water heater's current temperature fills up to its target. |
+| `slider.sensitivity` | `1` | How fast the value follows the finger. `1`: dragging across the whole card goes through the whole range. `0.5`: twice as far for the same change, for finer control on small cards. From `0.1` to `3`. |
 | `slider.service` | – | Action called instead of the default one, as `domain.action`. |
 | `slider.service_data` | – | Data for that action. `{{ value }}` and `{{ entity_id }}` are replaced. Without a target, the card's entity is used. |
 

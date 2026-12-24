@@ -321,3 +321,13 @@ export function featureRows(config: TileSliderCardConfig | undefined): number {
   const { below, columns } = featureLayout(config);
   return Math.ceil(below.length / Math.max(columns, 1));
 }
+
+export const SENSITIVITY_MIN = 0.1;
+export const SENSITIVITY_MAX = 3;
+
+/** Drag speed factor (slider.sensitivity): 1 by default, kept between 0.1 and 3. */
+export function sliderSensitivity(config: TileSliderCardConfig | undefined): number {
+  const value = Number(config?.slider?.sensitivity);
+  if (!isFinite(value) || value <= 0) return 1;
+  return Math.min(SENSITIVITY_MAX, Math.max(SENSITIVITY_MIN, value));
+}

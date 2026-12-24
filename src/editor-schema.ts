@@ -238,7 +238,10 @@ export function editorSchema(
                       : { name, default: range[name], selector: { number: numberField(range, range.lower, range.upper) } }
                   ),
                   ...(ui.mode === 'slide'
-                    ? [{ name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } }]
+                    ? [
+                        { name: 'step', default: range.step, selector: { number: { ...numberField(range, undefined, undefined), min: 0 } } },
+                        { name: 'sensitivity', default: 1, selector: { number: { min: 0.1, max: 3, step: 0.1, mode: 'box' } } },
+                      ]
                     : []),
                 ],
               },

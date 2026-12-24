@@ -28,6 +28,7 @@ export type SliderEditorData = {
   min?: number | string;
   max?: number | string;
   step?: number;
+  sensitivity?: number;
   hide_when_off?: boolean;
   show_handle?: boolean;
   vertical?: boolean;
@@ -53,6 +54,7 @@ export function editorData(
     min: isAttributeLimit(cfg.min) ? cfg.min : toDisplay(value, num(cfg.min)),
     max: isAttributeLimit(cfg.max) ? cfg.max : toDisplay(value, num(cfg.max)),
     step: toDisplay(value, num(cfg.step)),
+    sensitivity: num(cfg.sensitivity),
     hide_when_off: config.hide_slider_when_off === true,
     show_handle: cfg.show_handle === true,
     vertical: cfg.vertical === true,
@@ -136,6 +138,8 @@ export function configFromEditorData(
     const n = fromDisplay(value, num(limit));
     if (n !== undefined) slider[key] = n;
   }
+  const sensitivity = num(ui.sensitivity);
+  if (ui.mode === 'slide' && sensitivity !== undefined && sensitivity > 0 && sensitivity !== 1) slider.sensitivity = sensitivity;
   if (ui.vertical && ui.mode === 'slide') slider.vertical = true;
   if (ui.show_handle) slider.show_handle = true;
   if (ui.service && ui.mode === 'slide') {

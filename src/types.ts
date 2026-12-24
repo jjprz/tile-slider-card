@@ -49,6 +49,8 @@ export type SliderConfig = {
   show_handle?: boolean;
   /** Entity the slider reads and changes, when it is not the card's entity. */
   entity?: string;
+  /** How fast the value follows the finger: 1 = the whole card is the whole range, 0.5 = half as fast. */
+  sensitivity?: number;
 };
 
 export type ActionConfig = {

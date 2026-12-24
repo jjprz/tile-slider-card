@@ -31,7 +31,9 @@
     "countdown_duration": "Countdown",
     "countdown_duration_helper": "Optional. Entity with the length (e.g. an input_number in minutes). While on, the state line shows the time left, counted from when it turned on.",
     "cover_drawing": "Realistic drawing",
-    "cover_drawing_helper": "Draws the blind, awning, curtain or door by its type, like Home Assistant, and moves it with the value."
+    "cover_drawing_helper": "Draws the blind, awning, curtain or door by its type, like Home Assistant, and moves it with the value.",
+    "sensitivity": "Sensitivity",
+    "sensitivity_helper": "How fast the value follows your finger. 1: the whole card is the whole range. 0.5: you have to drag twice as far, for finer control."
   },
   "es": {
     "service": "Acción personalizada",
@@ -61,7 +63,9 @@
     "countdown_duration": "Cuenta atrás",
     "countdown_duration_helper": "Opcional. Entidad con la duración (por ejemplo, un input_number en minutos). Encendida, la línea de estado muestra el tiempo que queda, contado desde que se encendió.",
     "cover_drawing": "Dibujo realista",
-    "cover_drawing_helper": "Dibuja la persiana, el toldo, la cortina o la puerta según su tipo, como Home Assistant, y lo mueve con el valor."
+    "cover_drawing_helper": "Dibuja la persiana, el toldo, la cortina o la puerta según su tipo, como Home Assistant, y lo mueve con el valor.",
+    "sensitivity": "Sensibilidad",
+    "sensitivity_helper": "Lo rápido que el valor sigue al dedo. 1: toda la tarjeta es todo el recorrido. 0,5: hay que arrastrar el doble, para afinar más."
   },
   "ca": {
     "service": "Acció personalitzada",
@@ -91,7 +95,9 @@
     "countdown_duration": "Compte enrere",
     "countdown_duration_helper": "Opcional. Entitat amb la durada (per exemple, un input_number en minuts). Quan està encesa, la línia d'estat mostra el temps que queda, comptat des que es va encendre.",
     "cover_drawing": "Dibuix realista",
-    "cover_drawing_helper": "Dibuixa la persiana, el tendal, la cortina o la porta segons el tipus, com Home Assistant, i el mou amb el valor."
+    "cover_drawing_helper": "Dibuixa la persiana, el tendal, la cortina o la porta segons el tipus, com Home Assistant, i el mou amb el valor.",
+    "sensitivity": "Sensibilitat",
+    "sensitivity_helper": "La velocitat amb què el valor segueix el dit. 1: tota la targeta és tot el recorregut. 0,5: cal arrossegar el doble, per afinar més."
   },
   "fr": {
     "service": "Action personnalisée",
@@ -121,7 +127,9 @@
     "countdown_duration": "Compte à rebours",
     "countdown_duration_helper": "Facultatif. Entité avec la durée (par exemple, un input_number en minutes). Allumée, la ligne d'état affiche le temps restant, compté depuis l'allumage.",
     "cover_drawing": "Dessin réaliste",
-    "cover_drawing_helper": "Dessine le store, l'auvent, le rideau ou la porte selon son type, comme Home Assistant, et le déplace avec la valeur."
+    "cover_drawing_helper": "Dessine le store, l'auvent, le rideau ou la porte selon son type, comme Home Assistant, et le déplace avec la valeur.",
+    "sensitivity": "Sensibilité",
+    "sensitivity_helper": "Vitesse à laquelle la valeur suit le doigt. 1 : toute la carte couvre toute la plage. 0,5 : il faut glisser deux fois plus loin, pour plus de précision."
   },
   "de": {
     "service": "Eigene Aktion",
@@ -151,7 +159,9 @@
     "countdown_duration": "Countdown",
     "countdown_duration_helper": "Optional. Entität mit der Dauer (z. B. ein input_number in Minuten). Eingeschaltet zeigt die Statuszeile die verbleibende Zeit, gezählt ab dem Einschalten.",
     "cover_drawing": "Realistische Darstellung",
-    "cover_drawing_helper": "Zeichnet Jalousie, Markise, Vorhang oder Tor je nach Typ, wie Home Assistant, und bewegt sie mit dem Wert."
+    "cover_drawing_helper": "Zeichnet Jalousie, Markise, Vorhang oder Tor je nach Typ, wie Home Assistant, und bewegt sie mit dem Wert.",
+    "sensitivity": "Empfindlichkeit",
+    "sensitivity_helper": "Wie schnell der Wert dem Finger folgt. 1: die ganze Karte ist der ganze Bereich. 0,5: doppelt so weit ziehen, für feinere Einstellung."
   },
   "it": {
     "service": "Azione personalizzata",
@@ -181,7 +191,9 @@
     "countdown_duration": "Conto alla rovescia",
     "countdown_duration_helper": "Facoltativo. Entità con la durata (ad esempio un input_number in minuti). Da accesa, la riga di stato mostra il tempo rimanente, contato dall'accensione.",
     "cover_drawing": "Disegno realistico",
-    "cover_drawing_helper": "Disegna la tapparella, la tenda da sole, la tenda o la porta in base al tipo, come Home Assistant, e la muove con il valore."
+    "cover_drawing_helper": "Disegna la tapparella, la tenda da sole, la tenda o la porta in base al tipo, come Home Assistant, e la muove con il valore.",
+    "sensitivity": "Sensibilità",
+    "sensitivity_helper": "Quanto velocemente il valore segue il dito. 1: tutta la scheda è tutto l'intervallo. 0,5: bisogna trascinare il doppio, per regolare con più precisione."
   },
   "pt": {
     "service": "Ação personalizada",
@@ -211,7 +223,9 @@
     "countdown_duration": "Contagem decrescente",
     "countdown_duration_helper": "Opcional. Entidade com a duração (por exemplo, um input_number em minutos). Ligada, a linha de estado mostra o tempo restante, contado desde que foi ligada.",
     "cover_drawing": "Desenho realista",
-    "cover_drawing_helper": "Desenha o estore, o toldo, a cortina ou a porta conforme o tipo, como o Home Assistant, e move-o com o valor."
+    "cover_drawing_helper": "Desenha o estore, o toldo, a cortina ou a porta conforme o tipo, como o Home Assistant, e move-o com o valor.",
+    "sensitivity": "Sensibilidade",
+    "sensitivity_helper": "A rapidez com que o valor segue o dedo. 1: todo o cartão é todo o intervalo. 0,5: é preciso arrastar o dobro, para afinar mais."
   },
   "nl": {
     "service": "Aangepaste actie",
@@ -241,7 +255,9 @@
     "countdown_duration": "Aftellen",
     "countdown_duration_helper": "Optioneel. Entiteit met de duur (bijvoorbeeld een input_number in minuten). Als die aan is, toont de statusregel de resterende tijd, geteld vanaf het inschakelen.",
     "cover_drawing": "Realistische tekening",
-    "cover_drawing_helper": "Tekent de jaloezie, het zonnescherm, het gordijn of de deur naar type, zoals Home Assistant, en beweegt mee met de waarde."
+    "cover_drawing_helper": "Tekent de jaloezie, het zonnescherm, het gordijn of de deur naar type, zoals Home Assistant, en beweegt mee met de waarde.",
+    "sensitivity": "Gevoeligheid",
+    "sensitivity_helper": "Hoe snel de waarde je vinger volgt. 1: de hele kaart is het hele bereik. 0,5: twee keer zo ver slepen, voor fijnere bediening."
   },
   "pl": {
     "service": "Własna akcja",
@@ -271,7 +287,9 @@
     "countdown_duration": "Odliczanie",
     "countdown_duration_helper": "Opcjonalnie. Encja z czasem trwania (np. input_number w minutach). Po włączeniu wiersz stanu pokazuje pozostały czas, liczony od włączenia.",
     "cover_drawing": "Realistyczny rysunek",
-    "cover_drawing_helper": "Rysuje roletę, markizę, zasłonę lub bramę zależnie od typu, jak Home Assistant, i porusza nią zgodnie z wartością."
+    "cover_drawing_helper": "Rysuje roletę, markizę, zasłonę lub bramę zależnie od typu, jak Home Assistant, i porusza nią zgodnie z wartością.",
+    "sensitivity": "Czułość",
+    "sensitivity_helper": "Jak szybko wartość podąża za palcem. 1: cała karta to cały zakres. 0,5: trzeba przesunąć dwa razy dalej, dla dokładniejszej regulacji."
   },
   "sv": {
     "service": "Egen åtgärd",
@@ -301,7 +319,9 @@
     "countdown_duration": "Nedräkning",
     "countdown_duration_helper": "Valfritt. Entitet med längden (t.ex. ett input_number i minuter). När den är på visar statusraden återstående tid, räknat från när den slogs på.",
     "cover_drawing": "Realistisk bild",
-    "cover_drawing_helper": "Ritar persiennen, markisen, gardinen eller porten efter typ, som Home Assistant, och flyttar den med värdet."
+    "cover_drawing_helper": "Ritar persiennen, markisen, gardinen eller porten efter typ, som Home Assistant, och flyttar den med värdet.",
+    "sensitivity": "Känslighet",
+    "sensitivity_helper": "Hur snabbt värdet följer fingret. 1: hela kortet är hela intervallet. 0,5: dra dubbelt så långt, för finare kontroll."
   },
   "da": {
     "service": "Egen handling",
@@ -331,7 +351,9 @@
     "countdown_duration": "Nedtælling",
     "countdown_duration_helper": "Valgfrit. Entitet med varigheden (f.eks. et input_number i minutter). Når den er tændt, viser statuslinjen den resterende tid, talt fra den blev tændt.",
     "cover_drawing": "Realistisk tegning",
-    "cover_drawing_helper": "Tegner persiennen, markisen, gardinet eller porten efter type, som Home Assistant, og flytter den med værdien."
+    "cover_drawing_helper": "Tegner persiennen, markisen, gardinet eller porten efter type, som Home Assistant, og flytter den med værdien.",
+    "sensitivity": "Følsomhed",
+    "sensitivity_helper": "Hvor hurtigt værdien følger fingeren. 1: hele kortet er hele området. 0,5: træk dobbelt så langt, for finere styring."
   },
   "nb": {
     "service": "Egen handling",
@@ -361,7 +383,9 @@
     "countdown_duration": "Nedtelling",
     "countdown_duration_helper": "Valgfritt. Entitet med varigheten (f.eks. et input_number i minutter). Når den er på, viser statuslinjen gjenstående tid, regnet fra den ble slått på.",
     "cover_drawing": "Realistisk tegning",
-    "cover_drawing_helper": "Tegner persiennen, markisen, gardinen eller porten etter type, som Home Assistant, og flytter den med verdien."
+    "cover_drawing_helper": "Tegner persiennen, markisen, gardinen eller porten etter type, som Home Assistant, og flytter den med verdien.",
+    "sensitivity": "Følsomhet",
+    "sensitivity_helper": "Hvor raskt verdien følger fingeren. 1: hele kortet er hele området. 0,5: dra dobbelt så langt, for finere kontroll."
   },
   "fi": {
     "service": "Oma toiminto",
@@ -391,7 +415,9 @@
     "countdown_duration": "Lähtölaskenta",
     "countdown_duration_helper": "Valinnainen. Entiteetti, jossa on kesto (esim. input_number minuutteina). Päällä ollessa tilarivi näyttää jäljellä olevan ajan päällekytkennästä laskien.",
     "cover_drawing": "Realistinen piirros",
-    "cover_drawing_helper": "Piirtää kaihtimen, markiisin, verhon tai oven tyypin mukaan kuten Home Assistant ja liikuttaa sitä arvon mukana."
+    "cover_drawing_helper": "Piirtää kaihtimen, markiisin, verhon tai oven tyypin mukaan kuten Home Assistant ja liikuttaa sitä arvon mukana.",
+    "sensitivity": "Herkkyys",
+    "sensitivity_helper": "Kuinka nopeasti arvo seuraa sormea. 1: koko kortti on koko alue. 0,5: vedä kaksi kertaa pidemmälle tarkempaa säätöä varten."
   },
   "cs": {
     "service": "Vlastní akce",
@@ -421,7 +447,9 @@
     "countdown_duration": "Odpočet",
     "countdown_duration_helper": "Volitelné. Entita s délkou trvání (např. input_number v minutách). Když je zapnutá, řádek stavu ukazuje zbývající čas počítaný od zapnutí.",
     "cover_drawing": "Realistická kresba",
-    "cover_drawing_helper": "Nakreslí žaluzii, markýzu, závěs nebo vrata podle typu, jako Home Assistant, a pohybuje jimi podle hodnoty."
+    "cover_drawing_helper": "Nakreslí žaluzii, markýzu, závěs nebo vrata podle typu, jako Home Assistant, a pohybuje jimi podle hodnoty.",
+    "sensitivity": "Citlivost",
+    "sensitivity_helper": "Jak rychle hodnota sleduje prst. 1: celá karta je celý rozsah. 0,5: je třeba táhnout dvakrát dál, pro jemnější ovládání."
   },
   "sk": {
     "service": "Vlastná akcia",
@@ -451,7 +479,9 @@
     "countdown_duration": "Odpočítavanie",
     "countdown_duration_helper": "Voliteľné. Entita s dĺžkou trvania (napr. input_number v minútach). Keď je zapnutá, riadok stavu ukazuje zostávajúci čas počítaný od zapnutia.",
     "cover_drawing": "Realistická kresba",
-    "cover_drawing_helper": "Nakreslí žalúziu, markízu, záves alebo bránu podľa typu, ako Home Assistant, a pohybuje nimi podľa hodnoty."
+    "cover_drawing_helper": "Nakreslí žalúziu, markízu, záves alebo bránu podľa typu, ako Home Assistant, a pohybuje nimi podľa hodnoty.",
+    "sensitivity": "Citlivosť",
+    "sensitivity_helper": "Ako rýchlo hodnota sleduje prst. 1: celá karta je celý rozsah. 0,5: treba ťahať dvakrát ďalej, pre jemnejšie ovládanie."
   },
   "hu": {
     "service": "Egyéni művelet",
@@ -481,7 +511,9 @@
     "countdown_duration": "Visszaszámlálás",
     "countdown_duration_helper": "Opcionális. Az időtartamot tartalmazó entitás (pl. input_number percben). Bekapcsolva az állapotsor a hátralévő időt mutatja, a bekapcsolástól számítva.",
     "cover_drawing": "Valósághű rajz",
-    "cover_drawing_helper": "A redőnyt, napellenzőt, függönyt vagy kaput a típusa szerint rajzolja meg, mint a Home Assistant, és az értékkel együtt mozgatja."
+    "cover_drawing_helper": "A redőnyt, napellenzőt, függönyt vagy kaput a típusa szerint rajzolja meg, mint a Home Assistant, és az értékkel együtt mozgatja.",
+    "sensitivity": "Érzékenység",
+    "sensitivity_helper": "Milyen gyorsan követi az érték az ujjat. 1: a teljes kártya a teljes tartomány. 0,5: kétszer olyan messzire kell húzni a finomabb vezérléshez."
   },
   "ro": {
     "service": "Acțiune personalizată",
@@ -511,7 +543,9 @@
     "countdown_duration": "Numărătoare inversă",
     "countdown_duration_helper": "Opțional. Entitate cu durata (de ex. un input_number în minute). Când este pornită, linia de stare arată timpul rămas, numărat de la pornire.",
     "cover_drawing": "Desen realist",
-    "cover_drawing_helper": "Desenează jaluzeaua, copertina, draperia sau ușa după tip, ca Home Assistant, și o mișcă odată cu valoarea."
+    "cover_drawing_helper": "Desenează jaluzeaua, copertina, draperia sau ușa după tip, ca Home Assistant, și o mișcă odată cu valoarea.",
+    "sensitivity": "Sensibilitate",
+    "sensitivity_helper": "Cât de repede urmează valoarea degetul. 1: tot cardul este tot intervalul. 0,5: trebuie să glisați de două ori mai mult, pentru control mai fin."
   },
   "ru": {
     "service": "Своё действие",
@@ -541,7 +575,9 @@
     "countdown_duration": "Обратный отсчёт",
     "countdown_duration_helper": "Необязательно. Объект с длительностью (например, input_number в минутах). Во включённом состоянии строка статуса показывает оставшееся время с момента включения.",
     "cover_drawing": "Реалистичный рисунок",
-    "cover_drawing_helper": "Рисует жалюзи, маркизу, штору или ворота по типу, как Home Assistant, и двигает их вместе со значением."
+    "cover_drawing_helper": "Рисует жалюзи, маркизу, штору или ворота по типу, как Home Assistant, и двигает их вместе со значением.",
+    "sensitivity": "Чувствительность",
+    "sensitivity_helper": "Как быстро значение следует за пальцем. 1: вся карточка — весь диапазон. 0,5: нужно провести вдвое дальше, для более точной настройки."
   },
   "uk": {
     "service": "Власна дія",
@@ -571,7 +607,9 @@
     "countdown_duration": "Зворотний відлік",
     "countdown_duration_helper": "Необовʼязково. Обʼєкт із тривалістю (наприклад, input_number у хвилинах). Коли увімкнено, рядок стану показує час, що залишився, від моменту увімкнення.",
     "cover_drawing": "Реалістичний малюнок",
-    "cover_drawing_helper": "Малює жалюзі, маркізу, штору або ворота за типом, як Home Assistant, і рухає їх разом зі значенням."
+    "cover_drawing_helper": "Малює жалюзі, маркізу, штору або ворота за типом, як Home Assistant, і рухає їх разом зі значенням.",
+    "sensitivity": "Чутливість",
+    "sensitivity_helper": "Як швидко значення слідує за пальцем. 1: уся картка — увесь діапазон. 0,5: треба провести вдвічі далі, для точнішого керування."
   },
   "tr": {
     "service": "Özel eylem",
@@ -601,7 +639,9 @@
     "countdown_duration": "Geri sayım",
     "countdown_duration_helper": "İsteğe bağlı. Süreyi içeren varlık (örn. dakika cinsinden bir input_number). Açıkken durum satırı, açıldığı andan itibaren kalan süreyi gösterir.",
     "cover_drawing": "Gerçekçi çizim",
-    "cover_drawing_helper": "Panjuru, tenteyi, perdeyi veya kapıyı Home Assistant gibi türüne göre çizer ve değerle birlikte hareket ettirir."
+    "cover_drawing_helper": "Panjuru, tenteyi, perdeyi veya kapıyı Home Assistant gibi türüne göre çizer ve değerle birlikte hareket ettirir.",
+    "sensitivity": "Hassasiyet",
+    "sensitivity_helper": "Değerin parmağı ne kadar hızlı izlediği. 1: kartın tamamı aralığın tamamıdır. 0,5: daha hassas kontrol için iki kat uzağa sürükleyin."
   },
   "el": {
     "service": "Προσαρμοσμένη ενέργεια",
@@ -631,7 +671,9 @@
     "countdown_duration": "Αντίστροφη μέτρηση",
     "countdown_duration_helper": "Προαιρετικό. Οντότητα με τη διάρκεια (π.χ. ένα input_number σε λεπτά). Όταν είναι ενεργή, η γραμμή κατάστασης δείχνει τον χρόνο που απομένει από την ενεργοποίηση.",
     "cover_drawing": "Ρεαλιστικό σχέδιο",
-    "cover_drawing_helper": "Σχεδιάζει το στόρι, την τέντα, την κουρτίνα ή την πόρτα ανάλογα με τον τύπο, όπως το Home Assistant, και το κινεί με την τιμή."
+    "cover_drawing_helper": "Σχεδιάζει το στόρι, την τέντα, την κουρτίνα ή την πόρτα ανάλογα με τον τύπο, όπως το Home Assistant, και το κινεί με την τιμή.",
+    "sensitivity": "Ευαισθησία",
+    "sensitivity_helper": "Πόσο γρήγορα η τιμή ακολουθεί το δάχτυλο. 1: όλη η κάρτα είναι όλο το εύρος. 0,5: σύρετε διπλάσια απόσταση, για πιο λεπτό έλεγχο."
   },
   "ja": {
     "service": "カスタムアクション",
@@ -661,7 +703,9 @@
     "countdown_duration": "カウントダウン",
     "countdown_duration_helper": "任意。長さを持つエンティティ（例: 分単位の input_number）。オンの間、状態行にオンになってからの残り時間を表示します。",
     "cover_drawing": "リアルな描画",
-    "cover_drawing_helper": "Home Assistant と同じように、ブラインド、オーニング、カーテン、ドアを種類に応じて描画し、値に合わせて動かします。"
+    "cover_drawing_helper": "Home Assistant と同じように、ブラインド、オーニング、カーテン、ドアを種類に応じて描画し、値に合わせて動かします。",
+    "sensitivity": "感度",
+    "sensitivity_helper": "値が指に追従する速さ。1: カード全体で全範囲。0.5: 同じ変化に2倍の距離が必要で、細かく調整できます。"
   },
   "ko": {
     "service": "사용자 지정 동작",
@@ -691,7 +735,9 @@
     "countdown_duration": "카운트다운",
     "countdown_duration_helper": "선택 사항. 지속 시간이 담긴 엔터티(예: 분 단위 input_number). 켜져 있는 동안 상태 줄에 켜진 시점부터의 남은 시간을 표시합니다.",
     "cover_drawing": "사실적인 그림",
-    "cover_drawing_helper": "Home Assistant처럼 블라인드, 어닝, 커튼, 문을 유형에 맞게 그리고 값에 따라 움직입니다."
+    "cover_drawing_helper": "Home Assistant처럼 블라인드, 어닝, 커튼, 문을 유형에 맞게 그리고 값에 따라 움직입니다.",
+    "sensitivity": "감도",
+    "sensitivity_helper": "값이 손가락을 따라가는 속도. 1: 카드 전체가 전체 범위. 0.5: 두 배로 끌어야 하며 더 세밀하게 조절됩니다."
   },
   "zh-hans": {
     "service": "自定义动作",
@@ -721,7 +767,9 @@
     "countdown_duration": "倒计时",
     "countdown_duration_helper": "可选。包含时长的实体（例如以分钟为单位的 input_number）。开启时，状态行显示自开启起的剩余时间。",
     "cover_drawing": "拟真图形",
-    "cover_drawing_helper": "像 Home Assistant 一样，按类型绘制百叶窗、遮阳篷、窗帘或门，并随数值移动。"
+    "cover_drawing_helper": "像 Home Assistant 一样，按类型绘制百叶窗、遮阳篷、窗帘或门，并随数值移动。",
+    "sensitivity": "灵敏度",
+    "sensitivity_helper": "数值跟随手指的速度。1：整张卡片对应整个范围。0.5：需要拖动两倍距离，控制更精细。"
   },
   "zh-hant": {
     "service": "自訂動作",
@@ -751,7 +799,9 @@
     "countdown_duration": "倒數計時",
     "countdown_duration_helper": "選用。包含時長的實體（例如以分鐘為單位的 input_number）。開啟時，狀態列顯示自開啟起的剩餘時間。",
     "cover_drawing": "擬真圖形",
-    "cover_drawing_helper": "像 Home Assistant 一樣，依類型繪製百葉窗、遮陽篷、窗簾或門，並隨數值移動。"
+    "cover_drawing_helper": "像 Home Assistant 一樣，依類型繪製百葉窗、遮陽篷、窗簾或門，並隨數值移動。",
+    "sensitivity": "靈敏度",
+    "sensitivity_helper": "數值跟隨手指的速度。1：整張卡片對應整個範圍。0.5：需要拖動兩倍距離，控制更精細。"
   },
   "gl": {
     "service": "Acción personalizada",
@@ -781,7 +831,9 @@
     "countdown_duration": "Conta atrás",
     "countdown_duration_helper": "Opcional. Entidade coa duración (por exemplo, un input_number en minutos). Acendida, a liña de estado mostra o tempo que queda, contado desde que se acendeu.",
     "cover_drawing": "Debuxo realista",
-    "cover_drawing_helper": "Debuxa a persiana, o toldo, a cortina ou a porta segundo o tipo, como Home Assistant, e móveo co valor."
+    "cover_drawing_helper": "Debuxa a persiana, o toldo, a cortina ou a porta segundo o tipo, como Home Assistant, e móveo co valor.",
+    "sensitivity": "Sensibilidade",
+    "sensitivity_helper": "A rapidez coa que o valor segue o dedo. 1: toda a tarxeta é todo o percorrido. 0,5: hai que arrastrar o dobre, para afinar máis."
   },
   "eu": {
     "service": "Ekintza pertsonalizatua",
@@ -811,7 +863,9 @@
     "countdown_duration": "Atzera kontaketa",
     "countdown_duration_helper": "Aukerakoa. Iraupena duen entitatea (adibidez, minututan input_number bat). Piztuta dagoenean, egoera-lerroak geratzen den denbora erakusten du, piztu zenetik zenbatuta.",
     "cover_drawing": "Marrazki errealista",
-    "cover_drawing_helper": "Pertsiana, olana, gortina edo atea motaren arabera marrazten du, Home Assistant-ek bezala, eta balioarekin mugitzen du."
+    "cover_drawing_helper": "Pertsiana, olana, gortina edo atea motaren arabera marrazten du, Home Assistant-ek bezala, eta balioarekin mugitzen du.",
+    "sensitivity": "Sentikortasuna",
+    "sensitivity_helper": "Balioak hatza zein azkar jarraitzen duen. 1: txartel osoa tarte osoa da. 0,5: bikoitza arrastatu behar da, doiago kontrolatzeko."
   },
   "af": {
     "mode_slide": "Kan skuif",
@@ -841,7 +895,9 @@
     "countdown_duration": "Aftelling",
     "countdown_duration_helper": "Opsioneel. Entiteit met die tydsduur (bv. 'n input_number in minute). Terwyl dit aan is, wys die statusreël die oorblywende tyd vandat dit aangeskakel is.",
     "cover_drawing": "Realistiese tekening",
-    "cover_drawing_helper": "Teken die blinding, sonskerm, gordyn of deur volgens tipe, soos Home Assistant, en beweeg dit saam met die waarde."
+    "cover_drawing_helper": "Teken die blinding, sonskerm, gordyn of deur volgens tipe, soos Home Assistant, en beweeg dit saam met die waarde.",
+    "sensitivity": "Sensitiwiteit",
+    "sensitivity_helper": "Hoe vinnig die waarde jou vinger volg. 1: die hele kaart is die hele bereik. 0,5: sleep twee keer so ver, vir fyner beheer."
   },
   "ar": {
     "mode_slide": "قابل للسحب",
@@ -871,7 +927,9 @@
     "countdown_duration": "عد تنازلي",
     "countdown_duration_helper": "اختياري. كيان يحمل المدة (مثل input_number بالدقائق). أثناء التشغيل يعرض سطر الحالة الوقت المتبقي محسوبًا من لحظة التشغيل.",
     "cover_drawing": "رسم واقعي",
-    "cover_drawing_helper": "يرسم الستارة أو المظلة أو الباب حسب النوع، مثل Home Assistant، ويحركه مع القيمة."
+    "cover_drawing_helper": "يرسم الستارة أو المظلة أو الباب حسب النوع، مثل Home Assistant، ويحركه مع القيمة.",
+    "sensitivity": "الحساسية",
+    "sensitivity_helper": "مدى سرعة تتبع القيمة لإصبعك. 1: البطاقة كاملة هي النطاق كاملاً. 0.5: يجب السحب ضعف المسافة لتحكم أدق."
   },
   "bg": {
     "mode_slide": "Може да се плъзга",
@@ -901,7 +959,9 @@
     "countdown_duration": "Обратно броене",
     "countdown_duration_helper": "По избор. Обект с продължителността (напр. input_number в минути). Докато е включен, редът на състоянието показва оставащото време от включването.",
     "cover_drawing": "Реалистична рисунка",
-    "cover_drawing_helper": "Рисува щората, сенника, завесата или вратата според типа, както Home Assistant, и я движи със стойността."
+    "cover_drawing_helper": "Рисува щората, сенника, завесата или вратата според типа, както Home Assistant, и я движи със стойността.",
+    "sensitivity": "Чувствителност",
+    "sensitivity_helper": "Колко бързо стойността следва пръста. 1: цялата карта е целият диапазон. 0,5: трябва да плъзнете двойно повече, за по-фин контрол."
   },
   "bn": {
     "mode_slide": "স্লাইড করা যায়",
@@ -931,7 +991,9 @@
     "countdown_duration": "কাউন্টডাউন",
     "countdown_duration_helper": "ঐচ্ছিক। সময়কাল সহ সত্তা (যেমন মিনিটে একটি input_number)। চালু থাকাকালীন অবস্থার লাইনে চালু হওয়ার পর থেকে বাকি সময় দেখায়।",
     "cover_drawing": "বাস্তবসম্মত অঙ্কন",
-    "cover_drawing_helper": "Home Assistant-এর মতো ধরন অনুযায়ী ব্লাইন্ড, শামিয়ানা, পর্দা বা দরজা আঁকে এবং মানের সঙ্গে নড়ায়।"
+    "cover_drawing_helper": "Home Assistant-এর মতো ধরন অনুযায়ী ব্লাইন্ড, শামিয়ানা, পর্দা বা দরজা আঁকে এবং মানের সঙ্গে নড়ায়।",
+    "sensitivity": "সংবেদনশীলতা",
+    "sensitivity_helper": "মান কত দ্রুত আঙুল অনুসরণ করে। 1: পুরো কার্ড পুরো পরিসর। 0.5: সূক্ষ্ম নিয়ন্ত্রণের জন্য দ্বিগুণ টানতে হবে।"
   },
   "bs": {
     "mode_slide": "Može se pomjerati",
@@ -961,7 +1023,9 @@
     "countdown_duration": "Odbrojavanje",
     "countdown_duration_helper": "Opcionalno. Entitet s trajanjem (npr. input_number u minutama). Dok je uključen, red stanja prikazuje preostalo vrijeme od uključivanja.",
     "cover_drawing": "Realističan crtež",
-    "cover_drawing_helper": "Crta roletnu, tendu, zavjesu ili vrata prema tipu, kao Home Assistant, i pomjera ih s vrijednošću."
+    "cover_drawing_helper": "Crta roletnu, tendu, zavjesu ili vrata prema tipu, kao Home Assistant, i pomjera ih s vrijednošću.",
+    "sensitivity": "Osjetljivost",
+    "sensitivity_helper": "Koliko brzo vrijednost prati prst. 1: cijela kartica je cijeli raspon. 0,5: treba povući dvostruko dalje, za finiju kontrolu."
   },
   "cy": {
     "mode_slide": "Gellir llithro",
@@ -991,7 +1055,9 @@
     "countdown_duration": "Cyfrif i lawr",
     "countdown_duration_helper": "Dewisol. Endid gyda'r hyd (e.e. input_number mewn munudau). Tra mae ymlaen, mae'r llinell gyflwr yn dangos yr amser sy'n weddill ers ei droi ymlaen.",
     "cover_drawing": "Darlun realistig",
-    "cover_drawing_helper": "Yn darlunio'r bleind, yr adlen, y llen neu'r drws yn ôl ei fath, fel Home Assistant, ac yn ei symud gyda'r gwerth."
+    "cover_drawing_helper": "Yn darlunio'r bleind, yr adlen, y llen neu'r drws yn ôl ei fath, fel Home Assistant, ac yn ei symud gyda'r gwerth.",
+    "sensitivity": "Sensitifrwydd",
+    "sensitivity_helper": "Pa mor gyflym mae'r gwerth yn dilyn eich bys. 1: y cerdyn cyfan yw'r ystod gyfan. 0.5: llusgwch ddwywaith mor bell, am reolaeth fanylach."
   },
   "eo": {
     "mode_slide": "Ŝovebla",
@@ -1021,7 +1087,9 @@
     "countdown_duration": "Retronombrado",
     "countdown_duration_helper": "Nedeviga. Ento kun la daŭro (ekz. input_number en minutoj). Dum ŝaltita, la stata linio montras la restantan tempon ekde la ŝalto.",
     "cover_drawing": "Realisma desegno",
-    "cover_drawing_helper": "Desegnas la ŝutron, markezon, kurtenon aŭ pordon laŭ ĝia tipo, kiel Home Assistant, kaj movas ĝin kun la valoro."
+    "cover_drawing_helper": "Desegnas la ŝutron, markezon, kurtenon aŭ pordon laŭ ĝia tipo, kiel Home Assistant, kaj movas ĝin kun la valoro.",
+    "sensitivity": "Sentemo",
+    "sensitivity_helper": "Kiom rapide la valoro sekvas la fingron. 1: la tuta karto estas la tuta intervalo. 0,5: trenu duoble pli, por pli fajna regado."
   },
   "et": {
     "mode_slide": "Saab libistada",
@@ -1051,7 +1119,9 @@
     "countdown_duration": "Pöördloendus",
     "countdown_duration_helper": "Valikuline. Kestusega olem (nt input_number minutites). Sisselülitatuna näitab olekurida sisselülitamisest järelejäänud aega.",
     "cover_drawing": "Realistlik joonis",
-    "cover_drawing_helper": "Joonistab ruloo, markiisi, kardina või ukse tüübi järgi nagu Home Assistant ja liigutab seda koos väärtusega."
+    "cover_drawing_helper": "Joonistab ruloo, markiisi, kardina või ukse tüübi järgi nagu Home Assistant ja liigutab seda koos väärtusega.",
+    "sensitivity": "Tundlikkus",
+    "sensitivity_helper": "Kui kiiresti väärtus sõrme järgib. 1: kogu kaart on kogu vahemik. 0,5: lohista kaks korda kaugemale täpsemaks juhtimiseks."
   },
   "fa": {
     "mode_slide": "قابل کشیدن",
@@ -1081,7 +1151,9 @@
     "countdown_duration": "شمارش معکوس",
     "countdown_duration_helper": "اختیاری. موجودیتی با مدت زمان (مثلاً input_number به دقیقه). هنگام روشن بودن، خط وضعیت زمان باقی‌مانده از لحظهٔ روشن شدن را نشان می‌دهد.",
     "cover_drawing": "طرح واقع‌گرایانه",
-    "cover_drawing_helper": "پرده، سایبان یا در را مانند Home Assistant بر اساس نوعش رسم می‌کند و با مقدار حرکت می‌دهد."
+    "cover_drawing_helper": "پرده، سایبان یا در را مانند Home Assistant بر اساس نوعش رسم می‌کند و با مقدار حرکت می‌دهد.",
+    "sensitivity": "حساسیت",
+    "sensitivity_helper": "سرعت دنبال کردن انگشت توسط مقدار. 1: کل کارت کل بازه است. 0.5: برای کنترل دقیق‌تر باید دو برابر بکشید."
   },
   "fy": {
     "mode_slide": "Kin skowe",
@@ -1111,7 +1183,9 @@
     "countdown_duration": "Ôftelle",
     "countdown_duration_helper": "Opsjoneel. Entiteit mei de doer (bygelyks in input_number yn minuten). As dy oan is, toant de statusrigel de oerbleaune tiid, teld fanôf it ynskeakeljen.",
     "cover_drawing": "Realistyske tekening",
-    "cover_drawing_helper": "Tekenet de jaloezy, it sinneskerm, it gerdyn of de doar neffens type, lykas Home Assistant, en beweecht mei de wearde mei."
+    "cover_drawing_helper": "Tekenet de jaloezy, it sinneskerm, it gerdyn of de doar neffens type, lykas Home Assistant, en beweecht mei de wearde mei.",
+    "sensitivity": "Gefoelichheid",
+    "sensitivity_helper": "Hoe fluch de wearde jo finger folget. 1: de hiele kaart is it hiele berik. 0,5: twa kear sa fier slepe, foar fynere betsjinning."
   },
   "ga": {
     "mode_slide": "Is féidir sleamhnú",
@@ -1141,7 +1215,9 @@
     "countdown_duration": "Comhaireamh síos",
     "countdown_duration_helper": "Roghnach. Aonán leis an bhfad (m.sh. input_number i nóiméid). Fad atá sé ar siúl, taispeánann líne na staide an t-am atá fágtha ó cuireadh ar siúl é.",
     "cover_drawing": "Líníocht réalaíoch",
-    "cover_drawing_helper": "Tarraingíonn sé an dallóg, an scáthbhrat, an cuirtín nó an doras de réir a chineáil, cosúil le Home Assistant, agus bogann sé leis an luach."
+    "cover_drawing_helper": "Tarraingíonn sé an dallóg, an scáthbhrat, an cuirtín nó an doras de réir a chineáil, cosúil le Home Assistant, agus bogann sé leis an luach.",
+    "sensitivity": "Íogaireacht",
+    "sensitivity_helper": "Cé chomh tapa a leanann an luach do mhéar. 1: an cárta ar fad an raon ar fad. 0.5: tarraing faoi dhó chomh fada, le haghaidh rialú níos míne."
   },
   "gsw": {
     "mode_slide": "Cha verschobe wärde",
@@ -1171,7 +1247,9 @@
     "countdown_duration": "Countdown",
     "countdown_duration_helper": "Optional. Entität mit de Duur (z. B. es input_number i Minute). Iigschaltet zeigt d Statuszile d Restziit, zellt ab em Iischalte.",
     "cover_drawing": "Realistischi Zeichnig",
-    "cover_drawing_helper": "Zeichnet Store, Markise, Vorhang oder Tor je nach Typ, wie Home Assistant, und bewegt si mit em Wert."
+    "cover_drawing_helper": "Zeichnet Store, Markise, Vorhang oder Tor je nach Typ, wie Home Assistant, und bewegt si mit em Wert.",
+    "sensitivity": "Empfindlichkeit",
+    "sensitivity_helper": "Wie schnäll dr Wärt em Finger folgt. 1: di ganzi Charte isch dr ganz Beriich. 0,5: doppelt so wiit zieh, für feineri Iistellig."
   },
   "he": {
     "mode_slide": "ניתן להחלקה",
@@ -1201,7 +1279,9 @@
     "countdown_duration": "ספירה לאחור",
     "countdown_duration_helper": "אופציונלי. ישות עם משך הזמן (למשל input_number בדקות). כשהיא פועלת, שורת המצב מציגה את הזמן שנותר מרגע ההפעלה.",
     "cover_drawing": "ציור מציאותי",
-    "cover_drawing_helper": "מצייר את התריס, הסוכך, הווילון או הדלת לפי הסוג, כמו Home Assistant, ומזיז אותם עם הערך."
+    "cover_drawing_helper": "מצייר את התריס, הסוכך, הווילון או הדלת לפי הסוג, כמו Home Assistant, ומזיז אותם עם הערך.",
+    "sensitivity": "רגישות",
+    "sensitivity_helper": "כמה מהר הערך עוקב אחרי האצבע. 1: כל הכרטיס הוא כל הטווח. 0.5: צריך לגרור פי שניים, לשליטה עדינה יותר."
   },
   "hi": {
     "mode_slide": "स्लाइड कर सकते हैं",
@@ -1231,7 +1311,9 @@
     "countdown_duration": "उलटी गिनती",
     "countdown_duration_helper": "वैकल्पिक। अवधि वाली इकाई (जैसे मिनटों में input_number)। चालू रहने पर स्थिति पंक्ति चालू होने के समय से बचा समय दिखाती है।",
     "cover_drawing": "वास्तविक चित्र",
-    "cover_drawing_helper": "Home Assistant की तरह प्रकार के अनुसार ब्लाइंड, शामियाना, पर्दा या दरवाज़ा बनाता है और मान के साथ हिलाता है।"
+    "cover_drawing_helper": "Home Assistant की तरह प्रकार के अनुसार ब्लाइंड, शामियाना, पर्दा या दरवाज़ा बनाता है और मान के साथ हिलाता है।",
+    "sensitivity": "संवेदनशीलता",
+    "sensitivity_helper": "मान उंगली का कितनी तेज़ी से अनुसरण करता है। 1: पूरा कार्ड पूरी सीमा है। 0.5: बारीक नियंत्रण के लिए दोगुना खींचना होगा।"
   },
   "hr": {
     "mode_slide": "Može se pomicati",
@@ -1261,7 +1343,9 @@
     "countdown_duration": "Odbrojavanje",
     "countdown_duration_helper": "Neobavezno. Entitet s trajanjem (npr. input_number u minutama). Dok je uključen, redak stanja prikazuje preostalo vrijeme od uključivanja.",
     "cover_drawing": "Realističan crtež",
-    "cover_drawing_helper": "Crta roletu, tendu, zavjesu ili vrata prema vrsti, kao Home Assistant, i pomiče ih s vrijednošću."
+    "cover_drawing_helper": "Crta roletu, tendu, zavjesu ili vrata prema vrsti, kao Home Assistant, i pomiče ih s vrijednošću.",
+    "sensitivity": "Osjetljivost",
+    "sensitivity_helper": "Koliko brzo vrijednost prati prst. 1: cijela kartica je cijeli raspon. 0,5: treba povući dvostruko dalje, za finiju kontrolu."
   },
   "hy": {
     "mode_slide": "Կարելի է սահեցնել",
@@ -1291,7 +1375,9 @@
     "countdown_duration": "Հետհաշվարկ",
     "countdown_duration_helper": "Ըստ ցանկության։ Տևողությամբ օբյեկտ (օր.՝ input_number րոպեներով)։ Միացված ժամանակ վիճակի տողը ցույց է տալիս մնացած ժամանակը՝ միացման պահից։",
     "cover_drawing": "Իրատեսական պատկեր",
-    "cover_drawing_helper": "Գծում է շերտավարագույրը, հովհարը, վարագույրը կամ դուռը ըստ տեսակի, ինչպես Home Assistant-ը, և շարժում է արժեքի հետ։"
+    "cover_drawing_helper": "Գծում է շերտավարագույրը, հովհարը, վարագույրը կամ դուռը ըստ տեսակի, ինչպես Home Assistant-ը, և շարժում է արժեքի հետ։",
+    "sensitivity": "Զգայունություն",
+    "sensitivity_helper": "Որքան արագ է արժեքը հետևում մատին։ 1՝ ամբողջ քարտը ամբողջ միջակայքն է։ 0,5՝ պետք է քաշել կրկնակի ավելի, ավելի նուրբ կառավարման համար։"
   },
   "id": {
     "mode_slide": "Dapat digeser",
@@ -1321,7 +1407,9 @@
     "countdown_duration": "Hitung mundur",
     "countdown_duration_helper": "Opsional. Entitas dengan durasi (mis. input_number dalam menit). Saat menyala, baris status menampilkan sisa waktu sejak dinyalakan.",
     "cover_drawing": "Gambar realistis",
-    "cover_drawing_helper": "Menggambar kerai, awning, tirai, atau pintu sesuai jenisnya, seperti Home Assistant, dan menggerakkannya mengikuti nilai."
+    "cover_drawing_helper": "Menggambar kerai, awning, tirai, atau pintu sesuai jenisnya, seperti Home Assistant, dan menggerakkannya mengikuti nilai.",
+    "sensitivity": "Sensitivitas",
+    "sensitivity_helper": "Seberapa cepat nilai mengikuti jari. 1: seluruh kartu adalah seluruh rentang. 0,5: seret dua kali lebih jauh, untuk kontrol lebih halus."
   },
   "is": {
     "mode_slide": "Hægt að renna",
@@ -1351,7 +1439,9 @@
     "countdown_duration": "Niðurtalning",
     "countdown_duration_helper": "Valfrjálst. Eining með tímalengdinni (t.d. input_number í mínútum). Meðan kveikt er sýnir stöðulínan tímann sem eftir er frá því kveikt var.",
     "cover_drawing": "Raunveruleg teikning",
-    "cover_drawing_helper": "Teiknar rúllugardínuna, skyggnið, gluggatjaldið eða hurðina eftir gerð, eins og Home Assistant, og hreyfir með gildinu."
+    "cover_drawing_helper": "Teiknar rúllugardínuna, skyggnið, gluggatjaldið eða hurðina eftir gerð, eins og Home Assistant, og hreyfir með gildinu.",
+    "sensitivity": "Næmi",
+    "sensitivity_helper": "Hversu hratt gildið fylgir fingrinum. 1: allt spjaldið er allt sviðið. 0,5: dragðu tvöfalt lengra, fyrir nákvæmari stjórn."
   },
   "ka": {
     "mode_slide": "შესაძლებელია გადაწევა",
@@ -1381,7 +1471,9 @@
     "countdown_duration": "უკუთვლა",
     "countdown_duration_helper": "არასავალდებულო. ობიექტი ხანგრძლივობით (მაგ. input_number წუთებში). ჩართულისას მდგომარეობის ხაზი აჩვენებს ჩართვიდან დარჩენილ დროს.",
     "cover_drawing": "რეალისტური ნახატი",
-    "cover_drawing_helper": "ხატავს ჟალუზს, ტენტს, ფარდას ან კარს ტიპის მიხედვით, როგორც Home Assistant, და ამოძრავებს მნიშვნელობასთან ერთად."
+    "cover_drawing_helper": "ხატავს ჟალუზს, ტენტს, ფარდას ან კარს ტიპის მიხედვით, როგორც Home Assistant, და ამოძრავებს მნიშვნელობასთან ერთად.",
+    "sensitivity": "მგრძნობელობა",
+    "sensitivity_helper": "რამდენად სწრაფად მიჰყვება მნიშვნელობა თითს. 1: მთელი ბარათი მთელი დიაპაზონია. 0,5: ორჯერ მეტი უნდა გადაათრიოთ, უფრო ზუსტი მართვისთვის."
   },
   "lb": {
     "mode_slide": "Ka geréckelt ginn",
@@ -1411,7 +1503,9 @@
     "countdown_duration": "Countdown",
     "countdown_duration_helper": "Optional. Entitéit mat der Dauer (z. B. en input_number a Minutten). Wann se un ass, weist d'Statuslinn déi verbleiwend Zäit zënter dem Uschalten un.",
     "cover_drawing": "Realistesch Zeechnung",
-    "cover_drawing_helper": "Zeechent d'Jalousie, d'Markis, de Rideau oder d'Dier no Typ, wéi Home Assistant, a beweegt se mam Wäert."
+    "cover_drawing_helper": "Zeechent d'Jalousie, d'Markis, de Rideau oder d'Dier no Typ, wéi Home Assistant, a beweegt se mam Wäert.",
+    "sensitivity": "Empfindlechkeet",
+    "sensitivity_helper": "Wéi séier de Wäert dem Fanger follegt. 1: déi ganz Kaart ass de ganze Beräich. 0,5: duebel sou wäit zéien, fir méi fein Kontroll."
   },
   "lt": {
     "mode_slide": "Galima slinkti",
@@ -1441,7 +1535,9 @@
     "countdown_duration": "Atgalinis skaičiavimas",
     "countdown_duration_helper": "Neprivaloma. Objektas su trukme (pvz., input_number minutėmis). Kai įjungta, būsenos eilutė rodo likusį laiką nuo įjungimo.",
     "cover_drawing": "Tikroviškas piešinys",
-    "cover_drawing_helper": "Piešia žaliuzes, markizę, užuolaidą ar vartus pagal tipą, kaip „Home Assistant“, ir judina juos pagal reikšmę."
+    "cover_drawing_helper": "Piešia žaliuzes, markizę, užuolaidą ar vartus pagal tipą, kaip „Home Assistant“, ir judina juos pagal reikšmę.",
+    "sensitivity": "Jautrumas",
+    "sensitivity_helper": "Kaip greitai reikšmė seka pirštą. 1: visa kortelė yra visas intervalas. 0,5: reikia vilkti dvigubai toliau, tikslesniam valdymui."
   },
   "lv": {
     "mode_slide": "Var bīdīt",
@@ -1471,7 +1567,9 @@
     "countdown_duration": "Atpakaļskaitīšana",
     "countdown_duration_helper": "Neobligāti. Entītija ar ilgumu (piem., input_number minūtēs). Kad ieslēgta, stāvokļa rindā redzams atlikušais laiks kopš ieslēgšanas.",
     "cover_drawing": "Reālistisks zīmējums",
-    "cover_drawing_helper": "Zīmē žalūziju, markīzi, aizkaru vai vārtus pēc veida, tāpat kā Home Assistant, un kustina tos līdz ar vērtību."
+    "cover_drawing_helper": "Zīmē žalūziju, markīzi, aizkaru vai vārtus pēc veida, tāpat kā Home Assistant, un kustina tos līdz ar vērtību.",
+    "sensitivity": "Jutīgums",
+    "sensitivity_helper": "Cik ātri vērtība seko pirkstam. 1: visa kartīte ir viss diapazons. 0,5: jāvelk divreiz tālāk, precīzākai vadībai."
   },
   "mk": {
     "mode_slide": "Може да се лизга",
@@ -1501,7 +1599,9 @@
     "countdown_duration": "Одбројување",
     "countdown_duration_helper": "Изборно. Ентитет со траењето (на пр. input_number во минути). Додека е вклучен, редот на состојба го прикажува преостанатото време од вклучувањето.",
     "cover_drawing": "Реалистичен цртеж",
-    "cover_drawing_helper": "Ја црта ролетната, тендата, завесата или вратата според типот, како Home Assistant, и ја движи со вредноста."
+    "cover_drawing_helper": "Ја црта ролетната, тендата, завесата или вратата според типот, како Home Assistant, и ја движи со вредноста.",
+    "sensitivity": "Чувствителност",
+    "sensitivity_helper": "Колку брзо вредноста го следи прстот. 1: целата картичка е целиот опсег. 0,5: треба да повлечете двојно подалеку, за пофина контрола."
   },
   "ml": {
     "mode_slide": "സ്ലൈഡ് ചെയ്യാം",
@@ -1531,7 +1631,9 @@
     "countdown_duration": "കൗണ്ട്ഡൗൺ",
     "countdown_duration_helper": "ഓപ്ഷണൽ. ദൈർഘ്യമുള്ള എന്റിറ്റി (ഉദാ. മിനിറ്റിലുള്ള input_number). ഓണായിരിക്കുമ്പോൾ, ഓണായതുമുതൽ ബാക്കിയുള്ള സമയം നിലയുടെ വരിയിൽ കാണിക്കും.",
     "cover_drawing": "യഥാർത്ഥ രൂപത്തിലുള്ള ചിത്രം",
-    "cover_drawing_helper": "Home Assistant പോലെ, തരം അനുസരിച്ച് ബ്ലൈൻഡ്, ഓണിംഗ്, കർട്ടൻ അല്ലെങ്കിൽ വാതിൽ വരയ്ക്കുകയും മൂല്യത്തിനൊപ്പം ചലിപ്പിക്കുകയും ചെയ്യുന്നു."
+    "cover_drawing_helper": "Home Assistant പോലെ, തരം അനുസരിച്ച് ബ്ലൈൻഡ്, ഓണിംഗ്, കർട്ടൻ അല്ലെങ്കിൽ വാതിൽ വരയ്ക്കുകയും മൂല്യത്തിനൊപ്പം ചലിപ്പിക്കുകയും ചെയ്യുന്നു.",
+    "sensitivity": "സംവേദനക്ഷമത",
+    "sensitivity_helper": "മൂല്യം വിരലിനെ എത്ര വേഗത്തിൽ പിന്തുടരുന്നു. 1: കാർഡ് മുഴുവൻ മുഴുവൻ പരിധി. 0.5: കൂടുതൽ കൃത്യതയ്ക്ക് ഇരട്ടി വലിക്കണം."
   },
   "ms": {
     "mode_slide": "Boleh dileret",
@@ -1561,7 +1663,9 @@
     "countdown_duration": "Kira detik",
     "countdown_duration_helper": "Pilihan. Entiti dengan tempoh (cth. input_number dalam minit). Semasa hidup, baris keadaan menunjukkan baki masa sejak dihidupkan.",
     "cover_drawing": "Lukisan realistik",
-    "cover_drawing_helper": "Melukis bidai, awning, langsir atau pintu mengikut jenisnya, seperti Home Assistant, dan menggerakkannya mengikut nilai."
+    "cover_drawing_helper": "Melukis bidai, awning, langsir atau pintu mengikut jenisnya, seperti Home Assistant, dan menggerakkannya mengikut nilai.",
+    "sensitivity": "Kepekaan",
+    "sensitivity_helper": "Betapa pantas nilai mengikut jari. 1: seluruh kad ialah seluruh julat. 0.5: seret dua kali lebih jauh, untuk kawalan lebih halus."
   },
   "nn": {
     "mode_slide": "Kan dragast",
@@ -1591,7 +1695,9 @@
     "countdown_duration": "Nedteljing",
     "countdown_duration_helper": "Valfritt. Entitet med varigheita (t.d. eit input_number i minutt). Når ho er på, viser statuslinja attverande tid, rekna frå ho vart slått på.",
     "cover_drawing": "Realistisk teikning",
-    "cover_drawing_helper": "Teiknar persienna, markisa, gardina eller porten etter type, som Home Assistant, og flyttar ho med verdien."
+    "cover_drawing_helper": "Teiknar persienna, markisa, gardina eller porten etter type, som Home Assistant, og flyttar ho med verdien.",
+    "sensitivity": "Følsemd",
+    "sensitivity_helper": "Kor raskt verdien følgjer fingeren. 1: heile kortet er heile området. 0,5: dra dobbelt så langt, for finare kontroll."
   },
   "pt-br": {
     "mode_slide": "Pode deslizar",
@@ -1621,7 +1727,9 @@
     "countdown_duration": "Contagem regressiva",
     "countdown_duration_helper": "Opcional. Entidade com a duração (por exemplo, um input_number em minutos). Ligada, a linha de estado mostra o tempo restante, contado desde que foi ligada.",
     "cover_drawing": "Desenho realista",
-    "cover_drawing_helper": "Desenha a persiana, o toldo, a cortina ou a porta conforme o tipo, como o Home Assistant, e move com o valor."
+    "cover_drawing_helper": "Desenha a persiana, o toldo, a cortina ou a porta conforme o tipo, como o Home Assistant, e move com o valor.",
+    "sensitivity": "Sensibilidade",
+    "sensitivity_helper": "A rapidez com que o valor segue o dedo. 1: todo o cartão é todo o intervalo. 0,5: é preciso arrastar o dobro, para afinar mais."
   },
   "sl": {
     "mode_slide": "Lahko se drsi",
@@ -1651,7 +1759,9 @@
     "countdown_duration": "Odštevanje",
     "countdown_duration_helper": "Izbirno. Entiteta s trajanjem (npr. input_number v minutah). Ko je vklopljena, vrstica stanja prikaže preostali čas od vklopa.",
     "cover_drawing": "Realistična risba",
-    "cover_drawing_helper": "Nariše žaluzijo, tendo, zaveso ali vrata glede na vrsto, kot Home Assistant, in jih premika z vrednostjo."
+    "cover_drawing_helper": "Nariše žaluzijo, tendo, zaveso ali vrata glede na vrsto, kot Home Assistant, in jih premika z vrednostjo.",
+    "sensitivity": "Občutljivost",
+    "sensitivity_helper": "Kako hitro vrednost sledi prstu. 1: vsa kartica je ves razpon. 0,5: povleči je treba dvakrat dlje, za natančnejši nadzor."
   },
   "sq": {
     "mode_slide": "Mund të rrëshqitet",
@@ -1681,7 +1791,9 @@
     "countdown_duration": "Numërim mbrapsht",
     "countdown_duration_helper": "Opsionale. Entitet me kohëzgjatjen (p.sh. një input_number në minuta). Kur është i ndezur, rreshti i gjendjes tregon kohën e mbetur që nga ndezja.",
     "cover_drawing": "Vizatim realist",
-    "cover_drawing_helper": "Vizaton grilën, tendën, perden ose derën sipas llojit, si Home Assistant, dhe e lëviz bashkë me vlerën."
+    "cover_drawing_helper": "Vizaton grilën, tendën, perden ose derën sipas llojit, si Home Assistant, dhe e lëviz bashkë me vlerën.",
+    "sensitivity": "Ndjeshmëria",
+    "sensitivity_helper": "Sa shpejt vlera ndjek gishtin. 1: e gjithë karta është i gjithë diapazoni. 0,5: duhet tërhequr dyfish më larg, për kontroll më të imët."
   },
   "sr": {
     "mode_slide": "Може да се помера",
@@ -1711,7 +1823,9 @@
     "countdown_duration": "Одбројавање",
     "countdown_duration_helper": "Опционо. Ентитет са трајањем (нпр. input_number у минутима). Док је укључен, ред стања приказује преостало време од укључивања.",
     "cover_drawing": "Реалистичан цртеж",
-    "cover_drawing_helper": "Црта ролетну, тенду, завесу или врата према типу, као Home Assistant, и помера их са вредношћу."
+    "cover_drawing_helper": "Црта ролетну, тенду, завесу или врата према типу, као Home Assistant, и помера их са вредношћу.",
+    "sensitivity": "Осетљивост",
+    "sensitivity_helper": "Колико брзо вредност прати прст. 1: цела картица је цео опсег. 0,5: треба повући двоструко даље, за финију контролу."
   },
   "sr-latn": {
     "mode_slide": "Može da se pomera",
@@ -1741,7 +1855,9 @@
     "countdown_duration": "Odbrojavanje",
     "countdown_duration_helper": "Opciono. Entitet sa trajanjem (npr. input_number u minutima). Dok je uključen, red stanja prikazuje preostalo vreme od uključivanja.",
     "cover_drawing": "Realističan crtež",
-    "cover_drawing_helper": "Crta roletnu, tendu, zavesu ili vrata prema tipu, kao Home Assistant, i pomera ih sa vrednošću."
+    "cover_drawing_helper": "Crta roletnu, tendu, zavesu ili vrata prema tipu, kao Home Assistant, i pomera ih sa vrednošću.",
+    "sensitivity": "Osetljivost",
+    "sensitivity_helper": "Koliko brzo vrednost prati prst. 1: cela kartica je ceo opseg. 0,5: treba povući dvostruko dalje, za finiju kontrolu."
   },
   "ta": {
     "mode_slide": "நகர்த்தலாம்",
@@ -1771,7 +1887,9 @@
     "countdown_duration": "கவுண்ட்டவுன்",
     "countdown_duration_helper": "விருப்பத்தேர்வு. கால அளவு கொண்ட உருப்படி (எ.கா. நிமிடங்களில் input_number). இயக்கத்தில் இருக்கும்போது, இயக்கப்பட்டதிலிருந்து மீதமுள்ள நேரத்தை நிலை வரி காட்டும்.",
     "cover_drawing": "யதார்த்தமான வரைபடம்",
-    "cover_drawing_helper": "Home Assistant போல, வகைக்கு ஏற்ப பிளைண்ட், வெய்யில் மறைப்பு, திரை அல்லது கதவை வரைந்து, மதிப்புடன் நகர்த்துகிறது."
+    "cover_drawing_helper": "Home Assistant போல, வகைக்கு ஏற்ப பிளைண்ட், வெய்யில் மறைப்பு, திரை அல்லது கதவை வரைந்து, மதிப்புடன் நகர்த்துகிறது.",
+    "sensitivity": "உணர்திறன்",
+    "sensitivity_helper": "மதிப்பு விரலை எவ்வளவு வேகமாகப் பின்தொடர்கிறது. 1: முழு அட்டை முழு வரம்பு. 0.5: நுணுக்கமான கட்டுப்பாட்டுக்கு இருமடங்கு இழுக்க வேண்டும்."
   },
   "te": {
     "mode_slide": "స్లైడ్ చేయవచ్చు",
@@ -1801,7 +1919,9 @@
     "countdown_duration": "కౌంట్‌డౌన్",
     "countdown_duration_helper": "ఐచ్ఛికం. వ్యవధి ఉన్న ఎంటిటీ (ఉదా. నిమిషాల్లో input_number). ఆన్‌లో ఉన్నప్పుడు, ఆన్ అయినప్పటి నుండి మిగిలిన సమయాన్ని స్థితి వరుస చూపుతుంది.",
     "cover_drawing": "వాస్తవిక చిత్రం",
-    "cover_drawing_helper": "Home Assistant లాగా, రకాన్ని బట్టి బ్లైండ్, ఆనింగ్, కర్టెన్ లేదా తలుపును గీసి, విలువతో పాటు కదిలిస్తుంది."
+    "cover_drawing_helper": "Home Assistant లాగా, రకాన్ని బట్టి బ్లైండ్, ఆనింగ్, కర్టెన్ లేదా తలుపును గీసి, విలువతో పాటు కదిలిస్తుంది.",
+    "sensitivity": "సున్నితత్వం",
+    "sensitivity_helper": "విలువ వేలిని ఎంత వేగంగా అనుసరిస్తుంది. 1: మొత్తం కార్డు మొత్తం పరిధి. 0.5: సూక్ష్మ నియంత్రణ కోసం రెట్టింపు లాగాలి."
   },
   "th": {
     "mode_slide": "เลื่อนได้",
@@ -1831,7 +1951,9 @@
     "countdown_duration": "นับถอยหลัง",
     "countdown_duration_helper": "ไม่บังคับ เอนทิตีที่มีระยะเวลา (เช่น input_number หน่วยนาที) ขณะเปิด บรรทัดสถานะจะแสดงเวลาที่เหลือนับจากตอนเปิด",
     "cover_drawing": "ภาพวาดสมจริง",
-    "cover_drawing_helper": "วาดมู่ลี่ กันสาด ม่าน หรือประตูตามประเภท เหมือน Home Assistant และเลื่อนตามค่า"
+    "cover_drawing_helper": "วาดมู่ลี่ กันสาด ม่าน หรือประตูตามประเภท เหมือน Home Assistant และเลื่อนตามค่า",
+    "sensitivity": "ความไว",
+    "sensitivity_helper": "ค่าตามนิ้วเร็วแค่ไหน 1: ทั้งการ์ดคือทั้งช่วง 0.5: ต้องลากไกลขึ้นสองเท่า เพื่อปรับได้ละเอียดขึ้น"
   },
   "ur": {
     "mode_slide": "سلائیڈ کیا جا سکتا ہے",
@@ -1861,7 +1983,9 @@
     "countdown_duration": "الٹی گنتی",
     "countdown_duration_helper": "اختیاری۔ دورانیے والی ہستی (مثلاً منٹوں میں input_number)۔ آن ہونے پر حالت کی سطر آن ہونے کے وقت سے باقی وقت دکھاتی ہے۔",
     "cover_drawing": "حقیقت نما خاکہ",
-    "cover_drawing_helper": "Home Assistant کی طرح قسم کے مطابق بلائنڈ، سائبان، پردہ یا دروازہ بناتا ہے اور قدر کے ساتھ حرکت دیتا ہے۔"
+    "cover_drawing_helper": "Home Assistant کی طرح قسم کے مطابق بلائنڈ، سائبان، پردہ یا دروازہ بناتا ہے اور قدر کے ساتھ حرکت دیتا ہے۔",
+    "sensitivity": "حساسیت",
+    "sensitivity_helper": "قدر انگلی کے ساتھ کتنی تیزی سے چلتی ہے۔ 1: پورا کارڈ پوری حد ہے۔ 0.5: باریک کنٹرول کے لیے دگنا کھینچنا ہوگا۔"
   },
   "vi": {
     "mode_slide": "Có thể trượt",
@@ -1891,6 +2015,8 @@
     "countdown_duration": "Đếm ngược",
     "countdown_duration_helper": "Tùy chọn. Thực thể chứa thời lượng (vd. input_number tính bằng phút). Khi bật, dòng trạng thái hiển thị thời gian còn lại tính từ lúc bật.",
     "cover_drawing": "Hình vẽ chân thực",
-    "cover_drawing_helper": "Vẽ rèm lá, mái hiên, rèm vải hoặc cửa theo loại, giống Home Assistant, và di chuyển theo giá trị."
+    "cover_drawing_helper": "Vẽ rèm lá, mái hiên, rèm vải hoặc cửa theo loại, giống Home Assistant, và di chuyển theo giá trị.",
+    "sensitivity": "Độ nhạy",
+    "sensitivity_helper": "Tốc độ giá trị đi theo ngón tay. 1: toàn bộ thẻ là toàn bộ phạm vi. 0,5: phải kéo xa gấp đôi, để điều chỉnh tinh hơn."
   }
 }

@@ -372,3 +372,17 @@ test('editor: cover drawing is kept for covers only', () => {
   const light = e('light.a', 'on', { brightness: 3 });
   assert.equal(m.configFromEditorData(m.editorData({ ...config, entity: 'light.a' }, light), light).cover_drawing, undefined);
 });
+
+test('slider sensitivity: 1 by default, kept in range, saved only when not 1', () => {
+  assert.equal(m.sliderSensitivity({}), 1);
+  assert.equal(m.sliderSensitivity({ slider: { sensitivity: 0.5 } }), 0.5);
+  assert.equal(m.sliderSensitivity({ slider: { sensitivity: 0 } }), 1);
+  assert.equal(m.sliderSensitivity({ slider: { sensitivity: 0.01 } }), 0.1);
+  assert.equal(m.sliderSensitivity({ slider: { sensitivity: 9 } }), 3);
+  const cover = e('cover.a', 'open', { current_position: 50, supported_features: 15 });
+  const half = m.configFromEditorData({ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { mode: 'slide', sensitivity: 0.5 } }, cover);
+  assert.equal(half.slider.sensitivity, 0.5);
+  const normal = m.configFromEditorData({ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { mode: 'slide', sensitivity: 1 } }, cover);
+  assert.equal(normal.slider?.sensitivity, undefined);
+  assert.equal(m.editorData({ type: 'custom:tile-slider-card', entity: 'cover.a', slider: { sensitivity: 0.5 } }, cover).slider.sensitivity, 0.5);
+});
